@@ -5,12 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  Calendar,
   CheckCircle2,
   ClipboardList,
+  Clock,
+  CreditCard,
+  FileCheck,
   HeartHandshake,
   Loader2,
   LogOut,
+  Ticket,
   UserRound,
+  Users,
 } from "lucide-react";
 import {
   createPerfilVoluntario,
@@ -29,6 +35,12 @@ import {
   type MinhaCandidaturaItem,
 } from "@/lib/gestor-candidaturas";
 import { consumirRetornoCandidatura } from "@/lib/oportunidades";
+import {
+  calcularSegundosRestantesReserva,
+  listarMinhasReservas,
+  type Reserva,
+  type StatusReserva,
+} from "@/lib/reservas";
 import { VoluntarioFields, validarVoluntario, type VoluntarioFormValues } from "@/components/voluntario-fields";
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -141,14 +153,36 @@ export default function MinhaConta() {
   const [candidaturas, setCandidaturas] = useState<MinhaCandidaturaItem[]>([]);
   const [loadingCandidaturas, setLoadingCandidaturas] = useState(false);
 
-  const loadProfile = useCallback(async () => {
-    setLoadingPage(true);
-    setPageError("");
+  // Estado de "Minhas reservas" (US08 / US09 / US10)
+  const [reservas, setReservas] = useState<Reserva[]>([]);
+  const [loadingReservas, setLoadingReservas] = useState(false);
+  const [erroReservas, setErroReservas] = useState("");
+  const [filtroReserva, setFiltroReserva] = useState<"TODAS" | StatusReserva>("TODAS");
+
+  const loadProfile = useCallback(async (showLoading = true) => {
+    if (showLoading) {
+      setLoadingPage(true);
+      setPageError("");
+    }
     try {
       const data = await getMe();
       setProfile(data);
       setPersonalForm(buildPersonalState(data));
       setVoluntarioForm(buildVoluntarioState(data));
+
+      setLoadingReservas(true);
+      setErroReservas("");
+      listarMinhasReservas(data.id)
+        .then((lista) => setReservas(lista))
+        .catch((err: unknown) => {
+          setReservas([]);
+          setErroReservas(
+            err instanceof Error
+              ? err.message
+              : "Não foi possível carregar suas reservas.",
+          );
+        })
+        .finally(() => setLoadingReservas(false));
 
       if (data.perfilVoluntario) {
         setLoadingCandidaturas(true);
@@ -171,7 +205,7 @@ export default function MinhaConta() {
   }, []);
 
   useEffect(() => {
-    loadProfile();
+    void Promise.resolve().then(() => loadProfile(false));
   }, [loadProfile]);
 
   async function handleSavePersonal(e: FormEvent<HTMLFormElement>) {
@@ -311,7 +345,7 @@ export default function MinhaConta() {
             Olá, {firstName}. Este é o seu espaço.
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Seus dados, voluntariado e pacotes em um só lugar. Uma conta única para todas as suas formas de participar.
+            Seus dados, voluntariado e experiências em um só lugar. Uma conta única para todas as suas formas de participar.
           </p>
         </div>
       </section>
@@ -337,7 +371,7 @@ export default function MinhaConta() {
                 <p className="mt-1 text-sm">{pageError}</p>
                 <button
                   type="button"
-                  onClick={loadProfile}
+                  onClick={() => void loadProfile()}
                   className="mt-4 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 cursor-pointer"
                 >
                   Tentar novamente
@@ -377,6 +411,15 @@ export default function MinhaConta() {
                     >
                       <UserRound className="size-4 text-primary" />
                       <span>Dados pessoais</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#minhas-reservas"
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 font-medium text-foreground transition-colors hover:bg-background/70"
+                    >
+                      <Ticket className="size-4 text-primary" />
+                      <span>Minhas reservas</span>
                     </a>
                   </li>
                   <li>
@@ -717,6 +760,200 @@ export default function MinhaConta() {
                   )}
                 </section>
               )}
+
+              {/* CARD 4: Minhas reservas (US08 / US09 / US10) */}
+              <section
+                id="minhas-reservas"
+                className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-serif text-2xl font-bold text-foreground">
+                      Minhas reservas
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Acompanhe o status das suas reservas de ecoturismo e retome reservas pendentes.
+                    </p>
+                  </div>
+                  <Link
+                    href="/ecoturismo"
+                    className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Explorar pacotes →
+                  </Link>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {(
+                    [
+                      { key: "TODAS", label: `Todas (${reservas.length})` },
+                      {
+                        key: "PENDING",
+                        label: `Pendentes (${reservas.filter((r) => r.status === "PENDING").length})`,
+                      },
+                      {
+                        key: "CONFIRMED",
+                        label: `Confirmadas (${reservas.filter((r) => r.status === "CONFIRMED").length})`,
+                      },
+                      {
+                        key: "CANCELED",
+                        label: `Canceladas (${reservas.filter((r) => r.status === "CANCELED").length})`,
+                      },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setFiltroReserva(tab.key)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                        filtroReserva === tab.key
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-secondary/60 text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {loadingReservas ? (
+                  <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+                    <Loader2 className="size-4 animate-spin text-primary" />
+                    <span>Carregando suas reservas...</span>
+                  </div>
+                ) : erroReservas ? (
+                  <div
+                    role="alert"
+                    className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+                  >
+                    <p>{erroReservas}</p>
+                    <p className="mt-1 text-xs">
+                      O back-end precisa disponibilizar a listagem autenticada de reservas para
+                      carregar este painel.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void loadProfile()}
+                      className="mt-3 rounded-lg border border-amber-700 px-3 py-1.5 text-xs font-semibold hover:bg-amber-100"
+                    >
+                      Tentar novamente
+                    </button>
+                  </div>
+                ) : reservas.filter((r) => filtroReserva === "TODAS" || r.status === filtroReserva)
+                    .length === 0 ? (
+                  <div className="mt-6 rounded-xl border border-dashed border-border p-6 text-center">
+                    <p className="text-sm text-muted-foreground">
+                      {reservas.length === 0
+                        ? "Você ainda não possui reservas registradas."
+                        : "Nenhuma reserva encontrada para o filtro selecionado."}
+                    </p>
+                    <Link
+                      href="/ecoturismo"
+                      className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                    >
+                      Explorar ecoturismo
+                    </Link>
+                  </div>
+                ) : (
+                  <ul className="mt-6 divide-y divide-border rounded-xl border border-border">
+                    {reservas
+                      .filter((r) => filtroReserva === "TODAS" || r.status === filtroReserva)
+                      .map((res) => {
+                        const minutosRestantes = Math.floor(
+                          calcularSegundosRestantesReserva(res.status, res.expiresAt) / 60,
+                        );
+                        return (
+                          <li
+                            key={res.id}
+                            className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+                          >
+                            <div className="space-y-1.5">
+                              <div className="flex flex-wrap items-center gap-2">
+                                {res.status === "CONFIRMED" ? (
+                                  <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-semibold text-emerald-900">
+                                    Confirmada
+                                  </span>
+                                ) : res.status === "PENDING" ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-900">
+                                    <Clock className="size-3" />
+                                    Pendente ({minutosRestantes} min restantes)
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center rounded-full bg-muted px-3 py-0.5 text-xs font-semibold text-muted-foreground">
+                                    Expirada / Cancelada
+                                  </span>
+                                )}
+                                <span className="text-xs font-mono text-muted-foreground">
+                                  #{res.id}
+                                </span>
+                              </div>
+
+                              <Link
+                                href={
+                                  res.experienceSlug
+                                    ? `/ecoturismo/${encodeURIComponent(res.experienceSlug)}`
+                                    : "/ecoturismo"
+                                }
+                                className="block text-base font-semibold text-foreground hover:text-primary hover:underline"
+                              >
+                                {res.experienceTitle}
+                              </Link>
+
+                              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                                <span className="inline-flex items-center gap-1">
+                                  <Calendar className="size-3.5 text-primary" />
+                                  {formatShortDate(res.experienceStartsAt)}
+                                </span>
+                                <span className="inline-flex items-center gap-1">
+                                  <Users className="size-3.5 text-primary" />
+                                  {res.seats} {res.seats === 1 ? "vaga" : "vagas"}
+                                </span>
+                                <span className="font-semibold text-foreground">
+                                  {res.totalAmountFormatted}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex shrink-0 flex-wrap items-center gap-2">
+                              {res.status === "PENDING" && (
+                                <Link
+                                  href={`/reservas/${encodeURIComponent(res.id)}/pagamento`}
+                                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                                >
+                                  <CreditCard className="size-3.5" />
+                                  Retomar pagamento
+                                </Link>
+                              )}
+
+                              {res.status === "CONFIRMED" && (
+                                <Link
+                                  href={`/reservas/${encodeURIComponent(res.id)}/comprovante`}
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-primary px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5"
+                                >
+                                  <FileCheck className="size-3.5" />
+                                  Ver comprovante
+                                </Link>
+                              )}
+
+                              {res.status === "CANCELED" && (
+                                <Link
+                                  href={
+                                    res.experienceSlug
+                                      ? `/ecoturismo/${encodeURIComponent(res.experienceSlug)}`
+                                      : "/ecoturismo"
+                                  }
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
+                                >
+                                  Reservar novamente
+                                </Link>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })}
+                  </ul>
+                )}
+              </section>
             </div>
           </div>
         )}
