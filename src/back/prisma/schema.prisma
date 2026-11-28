@@ -174,18 +174,37 @@ model Booking {
 
 // Uma reserva pode ter várias tentativas de pagamento (falhou, tentou de novo).
 model Payment {
-  id         String        @id @default(cuid())
-  bookingId  String
-  amount     Decimal       @db.Decimal(10, 2)
-  method     String // "PIX", "CARD"... (vira enum quando o gateway for definido)
-  status     PaymentStatus @default(PENDING)
-  externalId String? // id da transação no gateway
-  paidAt     DateTime?
-  createdAt  DateTime      @default(now())
+  id             String        @id @default(cuid())
+  bookingId      String
+  amount         Decimal       @db.Decimal(10, 2)
+  method         String // "PIX", "CREDIT_CARD", "DEBIT_CARD", "CHECKOUT_PAGBANK"
+  status         PaymentStatus @default(PENDING)
+  externalId     String?       @unique // ID da transação/pedido no gateway
+  checkoutId     String?       @unique // ID do checkout gerado no PagBank (CHEC_...)
+  checkoutUrl    String?       @db.Text // URL de redirecionamento do PagBank
+  chargeId       String? // ID da cobrança no PagBank (CHAR_...) para estornos
+  installments   Int           @default(1) // 1 a 3 parcelas sem juros
+  refundedAmount Decimal?      @db.Decimal(10, 2) // Valor estornado (100% ou 90%)
+  retainedAmount Decimal?      @db.Decimal(10, 2) // Valor retido (0% ou 10%)
+  failureReason  String? // Motivo de recusa retornado pelo gateway
+  paidAt         DateTime?
+  refundedAt     DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 
   booking Booking @relation(fields: [bookingId], references: [id])
 
   @@index([bookingId])
+}
+
+// RNF05: Registro de eventos de webhook já processados para garantir idempotência.
+model PaymentWebhookLog {
+  id          String   @id @default(cuid())
+  eventKey    String   @unique
+  externalId  String?
+  status      String
+  rawPayload  Json
+  processedAt DateTime @default(now())
 }
 
 model PedidoParceria {
