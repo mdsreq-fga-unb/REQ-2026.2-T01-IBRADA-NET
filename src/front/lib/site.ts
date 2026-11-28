@@ -22,7 +22,7 @@ export const navItems = [
   },
   {
     href: '/ecoturismo',
-    label: 'Ecoturismo',
+    label: 'Ecoturismo Comunitário',
     description: 'Vivências no Cerrado e trilhas ecológicas',
   },
   {

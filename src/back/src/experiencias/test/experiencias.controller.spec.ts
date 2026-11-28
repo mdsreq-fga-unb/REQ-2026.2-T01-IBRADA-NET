@@ -10,7 +10,6 @@ describe('ExperienciasController', () => {
 
   const mockService = {
     findAllPublic: vi.fn(),
-    findAllGestor: vi.fn(),
     findBySlug: vi.fn(),
     create: vi.fn(),
     updateDisponibilidade: vi.fn(),
@@ -29,15 +28,6 @@ describe('ExperienciasController', () => {
 
     expect(result).toHaveLength(1);
     expect(mockService.findAllPublic).toHaveBeenCalled();
-  });
-
-  it('deve delegar chamada findAllGestor para o service', async () => {
-    mockService.findAllGestor.mockResolvedValue([{ id: 'exp-1', createdBy: { id: 'g1', name: 'Ana' } }]);
-
-    const result = await controller.findAllGestor();
-
-    expect(result[0].createdBy.name).toBe('Ana');
-    expect(mockService.findAllGestor).toHaveBeenCalled();
   });
 
   it('deve delegar chamada findBySlug para o service com o slug correto', async () => {
@@ -60,26 +50,13 @@ describe('ExperienciasController', () => {
       capacity: 5,
       isAvailable: true,
       photos: ['https://exemplo.com/capa.jpg'],
-      location: 'Planaltina/DF',
-      community: 'Assentamento Pequeno William',
-      biome: 'Cerrado',
-      difficulty: 'MODERADA',
-      meetingPoint: 'Sede do assentamento',
-      meetingTime: '07h30',
-      includedItems: ['Guia local', 'Almoço'],
-      rules: ['Permaneça na trilha'],
-      clothingTips: ['Calçado fechado'],
-      communityImpact: 'Parte do valor fica com as famílias anfitriãs.',
-      guideName: 'Seu Raimundo',
-      guideRole: 'Guia local',
-      maxPerBooking: 6,
     };
     mockService.create.mockResolvedValue({ message: 'Criado', data: dto });
 
-    const result = await controller.create(dto, { user: { sub: 'gestor-1', email: 'g@ibrada.org' } } as never);
+    const result = await controller.create(dto);
 
     expect(result.message).toBe('Criado');
-    expect(mockService.create).toHaveBeenCalledWith(dto, 'gestor-1');
+    expect(mockService.create).toHaveBeenCalledWith(dto);
   });
 
   it('deve delegar chamada updateDisponibilidade para o service com id e dto', async () => {
