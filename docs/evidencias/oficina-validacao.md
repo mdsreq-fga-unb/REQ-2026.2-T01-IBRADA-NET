@@ -1,6 +1,8 @@
 # Oficinas de Validação
 
-Como essas validações visuais e de fluxo dependem da interação real com os representantes do IBRADA, o documento abaixo estabelece a estrutura oficial de registro e já mapeia o planejamento para as sessões dos quatro fluxos críticos levantados na análise de domínio, ainda não temos protótipos, por isso não temos registros ainda.
+As validações visuais e de fluxo são realizadas com os representantes do IBRADA a partir dos protótipos apresentados pela equipe. Esta página preserva o registro da oficina de 01/11/2026, com as decisões, ressalvas e encaminhamentos daquela sessão para os fluxos críticos levantados na [análise de domínio](analise-dominio.md).
+
+As validações posteriores estão registradas nas atas de [08/11/2026](../atas-reuniao/unidade-3/08-11.md) e [15/11/2026](../atas-reuniao/unidade-3/15-11.md). O resultado da oficina abaixo deve ser lido como registro histórico da sessão, sem representar a conclusão de todas as histórias envolvidas.
 
 Identificação|Participantes|US|Observações|Decisão|Impacto|Registro|
 |-|-|-|-|-|-|-|
