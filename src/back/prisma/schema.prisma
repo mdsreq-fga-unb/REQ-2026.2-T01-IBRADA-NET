@@ -108,8 +108,9 @@ model Experiencia {
   price       Decimal  @db.Decimal(10, 2) // dinheiro: nunca Float
   startsAt    DateTime
   endsAt      DateTime
-  capacity    Int // vagas totais
-  isAvailable Boolean  @default(true) // US12: gestor liga/desliga a oferta
+  capacity       Int // vagas totais
+  availableSeats Int // vagas restantes (debitadas na reserva e devolvidas se expirar/cancelar)
+  isAvailable    Boolean @default(true) // US12: gestor liga/desliga a oferta
 
   // Informações exibidas no catálogo e no detalhe (US02/US03). Nulos só em pacotes antigos.
   location        String? // local de atuação, ex.: Planaltina/DF
@@ -124,7 +125,7 @@ model Experiencia {
   communityImpact String? @db.Text // como o valor beneficia a comunidade
   guideName       String? // guia local (opcional)
   guideRole       String?
-  maxPerBooking   Int      @default(6) // máximo de pessoas por reserva
+  maxPerBooking   Int     @default(6) // máximo de pessoas por reserva
 
   // Gestor que cadastrou o pacote (nulo em pacotes antigos ou se a conta for removida).
   createdById String?
@@ -159,6 +160,7 @@ model Booking {
   seats        Int           @default(1)
   totalAmount  Decimal       @db.Decimal(10, 2)
   status       BookingStatus @default(PENDING)
+  expiresAt    DateTime
   createdAt    DateTime      @default(now())
 
   user       User        @relation(fields: [userId], references: [id])
@@ -167,6 +169,7 @@ model Booking {
 
   @@index([userId])
   @@index([experienceId])
+  @@index([status, expiresAt])
 }
 
 // Uma reserva pode ter várias tentativas de pagamento (falhou, tentou de novo).
