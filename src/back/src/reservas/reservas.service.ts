@@ -29,6 +29,7 @@ const summaryInclude = {
       id: true,
       title: true,
       startsAt: true,
+      endsAt: true,
       isAvailable: true,
       capacity: true,
       availableSeats: true,
@@ -111,9 +112,9 @@ function paymentDetails(payment: BookingSummary['payments'][number]) {
 }
 
 function bookingDetails(booking: BookingSummary) {
-  const { id, title, startsAt } = booking.experience;
+  const { id, title, startsAt, endsAt } = booking.experience;
   return {
-    experience: { id, title, startsAt },
+    experience: { id, title, startsAt, endsAt },
     seats: booking.seats,
     unitAmount: booking.totalAmount.div(booking.seats).toFixed(2),
     totalAmount: booking.totalAmount.toFixed(2),

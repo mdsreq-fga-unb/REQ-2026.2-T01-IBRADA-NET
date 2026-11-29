@@ -8,7 +8,6 @@ import {
   Param,
   Patch,
   Post,
-  Request,
   Req,
 } from '@nestjs/common';
 import type { AuthenticatedRequest } from '../auth/auth.types.js';
@@ -28,7 +27,7 @@ export class ReservasController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async create(@Request() req: AuthenticatedRequest, @Body() dto: CreateReservaDto) {
+  async create(@Req() req: AuthenticatedRequest, @Body() dto: CreateReservaDto) {
     this.logger.log(
       `Usuário ${req.user.email} solicitou reserva de ${dto.seats} vaga(s) na experiência ${dto.experienceId} (US08)`,
     );
