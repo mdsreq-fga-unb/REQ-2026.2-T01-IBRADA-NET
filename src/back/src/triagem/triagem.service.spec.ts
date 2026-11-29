@@ -68,6 +68,16 @@ describe('TriagemService', () => {
     expect(create).not.toHaveBeenCalled();
   });
 
+  it('prepara o contato sem registrar a triagem', async () => {
+    const resultado = await service.encaminhamento({
+      perfil: 'voluntariado',
+      tipoSolicitacao: 'projeto',
+      escolha: 'vaga-1',
+    });
+    expect(resultado.assunto).toBe('Projeto (Oficinas de Agroecologia)');
+    expect(create).not.toHaveBeenCalled();
+  });
+
   it('rejeita trilha que deixou de estar disponível', async () => {
     findFirst.mockResolvedValue(null);
     await expect(service.criar({

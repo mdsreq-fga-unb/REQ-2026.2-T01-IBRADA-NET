@@ -8,7 +8,7 @@ import { FormularioContato, type Contato } from "@/components/formulario-contato
 import { Button } from "@/components/ui/button";
 import { listarExperiencias } from "@/lib/experiencias";
 import { listarOportunidades } from "@/lib/oportunidades";
-import { fluxos, registrarTriagem, acoesInstitucionais, situacoes, type PerfilTriagem } from "@/lib/triagem";
+import { fluxos, consultarEncaminhamento, registrarTriagem, acoesInstitucionais, situacoes, type PerfilTriagem, type SelecaoTriagem } from "@/lib/triagem";
 
 const icones = {
   ecoturismo: Trees,
@@ -55,7 +55,7 @@ export function TriagemModal({ dialog }: { dialog: RefObject<HTMLDialogElement |
   const [erroEnvio, setErroEnvio] = useState("");
   const [erroLista, setErroLista] = useState("");
   const [tentativa, setTentativa] = useState(0);
-  const [contato, setContato] = useState<Contato>();
+  const [contato, setContato] = useState<Contato & { selecao: SelecaoTriagem }>();
   const etapa = contato || tipo ? 3 : perfil ? 2 : 1;
 
   useEffect(() => {
@@ -109,10 +109,12 @@ export function TriagemModal({ dialog }: { dialog: RefObject<HTMLDialogElement |
     setEnviando(true);
     setErroEnvio("");
     try {
-      const { href, assunto, mensagem } = await registrarTriagem(perfil, solicitacao, escolha);
+      const selecao = { perfil, tipoSolicitacao: solicitacao, escolha };
+      const { href, assunto, mensagem } = await consultarEncaminhamento(selecao);
       if (assunto) {
-        setContato({ href, assunto, mensagem });
+        setContato({ href, assunto, mensagem, selecao });
       } else if (href) {
+        await registrarTriagem(selecao);
         dialog.current?.close();
         router.push(href);
       }
@@ -165,7 +167,25 @@ export function TriagemModal({ dialog }: { dialog: RefObject<HTMLDialogElement |
           {etapa === 1 ? "Quem é você?" : etapa === 2 && perfil ? fluxos[perfil].pergunta : perguntaFinal}
         </h3>
 
-        {contato ? <FormularioContato contato={contato} mensagemObrigatoria={tipo === "projeto" || perfil === "parcerias"} onNavigate={() => dialog.current?.close()} /> : <div className="triagem-opcoes">
+        {contato ? <FormularioContato
+          contato={contato}
+          mensagemObrigatoria={contato.selecao.tipoSolicitacao === "projeto" || perfil === "parcerias"}
+          enviando={enviando}
+          onNavigate={() => dialog.current?.close()}
+          onConfirmar={async () => {
+            setEnviando(true);
+            setErroEnvio("");
+            try {
+              await registrarTriagem(contato.selecao);
+              return true;
+            } catch (erro) {
+              setErroEnvio(erro instanceof Error ? erro.message : "Não foi possível concluir a triagem. Tente novamente.");
+              return false;
+            } finally {
+              setEnviando(false);
+            }
+          }}
+        /> : <div className="triagem-opcoes">
           {etapa === 1 && perfis.map((id) => (
             <div key={id}><OpcaoTriagem rotulo={fluxos[id].rotulo} onClick={() => setPerfil(id)} Icon={icones[id]} /></div>
           ))}

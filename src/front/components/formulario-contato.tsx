@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { listarMunicipios, unidadesFederativas, type Municipio } from "@/lib/localidades";
@@ -18,12 +18,17 @@ const estiloCampo = "min-w-0 rounded-md border bg-background px-2 py-1";
 export function FormularioContato({
   contato,
   onNavigate,
+  onConfirmar,
+  enviando,
   mensagemObrigatoria = false,
 }: {
   contato: Contato;
   onNavigate?: () => void;
+  onConfirmar: () => Promise<boolean>;
+  enviando: boolean;
   mensagemObrigatoria?: boolean;
 }) {
+  const registrado = useRef(false);
   const [uf, setUf] = useState("");
   const [municipio, setMunicipio] = useState("");
   const [municipios, setMunicipios] = useState<Municipio[]>([]);
@@ -46,8 +51,9 @@ export function FormularioContato({
     return () => consulta.abort();
   }, [uf, exigeMunicipio, tentativaMunicipios]);
 
-  function abrirMensagem(event: FormEvent<HTMLFormElement>) {
+  async function abrirMensagem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (enviando) return;
     const unidadeFederativa = unidadesFederativas.find(([sigla]) => sigla === uf);
     if (!unidadeFederativa || (exigeMunicipio && !localidade)) return;
     const [sigla, nomeUf] = unidadeFederativa;
@@ -74,7 +80,23 @@ export function FormularioContato({
     const projeto = String(dados.get("projeto") ?? "").trim();
     const assunto = projeto ? `Projeto (${projeto})` : contato.assunto;
 
-    if (botao?.getAttribute("value") === "whatsapp" && whatsappDisponivel) {
+    const canal = botao?.getAttribute("value") ?? "gmail";
+    // Reserve a aba durante o clique para evitar o bloqueio de pop-ups após o POST.
+    const abaGmail = canal === "gmail" ? window.open("about:blank", "_blank") : null;
+    if (abaGmail) abaGmail.opener = null;
+
+    if (!registrado.current && !(await onConfirmar())) {
+      abaGmail?.close();
+      return;
+    }
+    registrado.current = true;
+
+    if (canal === "mailto") {
+      window.location.assign(`mailto:${site.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`);
+      return;
+    }
+
+    if (canal === "whatsapp" && whatsappDisponivel) {
       window.location.assign(`https://wa.me/${whatsapp}?text=${encodeURIComponent(`${assunto}\r\n\r\n${mensagem}`)}`);
       return;
     }
@@ -87,12 +109,13 @@ export function FormularioContato({
       su: assunto,
       body: mensagem,
     }).toString();
-    window.open(gmail.toString(), "_blank", "noopener,noreferrer");
+    if (abaGmail) abaGmail.location.replace(gmail.toString());
+    else window.location.assign(gmail.toString());
   }
 
   return (
     <form onSubmit={abrirMensagem} className="grid gap-3">
-      {contato.href && <Link href={contato.href} onNavigate={onNavigate} className="text-sm underline">Ver informações sobre o assunto</Link>}
+      {contato.href && !enviando && <Link href={contato.href} onNavigate={onNavigate} className="text-sm underline">Ver informações sobre o assunto</Link>}
       <p>Assunto do contato: <strong>{contato.assunto}</strong></p>
       <p className="text-sm">O prazo de resposta varia conforme o assunto. Pedidos de serviços e projetos passam por análise inicial.</p>
       <div className="grid grid-cols-2 gap-3">
@@ -153,8 +176,9 @@ export function FormularioContato({
         />
       </label>
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" disabled={carregandoMunicipios || erroMunicipios}>Abrir no Gmail</Button>
-        {whatsappDisponivel && <Button type="submit" value="whatsapp" variant="outline" disabled={carregandoMunicipios || erroMunicipios}>Abrir WhatsApp</Button>}
+        {whatsappDisponivel && <Button type="submit" value="whatsapp" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir WhatsApp</Button>}
+        <Button type="submit" value="gmail" variant="outline" className="bg-white" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir no Gmail</Button>
+        <Button type="submit" value="mailto" variant="outline" className="bg-white" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir em outro aplicativo de e-mail</Button>
       </div>
     </form>
   );

@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import type { CriarTriagemDto } from './dto/criar-triagem.dto.js';
 
 export const perfis = {
   ecoturismo: { departamento: 'Ecoturismo', opcoes: ['disponiveis', 'trilha'] },
@@ -33,31 +34,29 @@ const mensagens = {
 export class TriagemService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async criar({
-    perfil,
-    tipoSolicitacao,
-    escolha,
-  }: {
-    perfil: keyof typeof perfis;
-    tipoSolicitacao: string;
-    escolha?: string;
-  }) {
+  async encaminhamento({ perfil, tipoSolicitacao, escolha }: CriarTriagemDto) {
     const { departamento, opcoes } = perfis[perfil];
     if (!opcoes.includes(tipoSolicitacao)) {
       throw new BadRequestException('Selecione um tipo de solicitação compatível com o seu perfil.');
     }
 
     const { href, assunto, mensagem } = await this.destino(perfil, tipoSolicitacao, escolha);
+    return { departamento, href, assunto, mensagem };
+  }
+
+  async criar(dto: CriarTriagemDto) {
+    const { perfil, tipoSolicitacao, escolha } = dto;
+    const destino = await this.encaminhamento(dto);
     const registro = await this.prisma.triagem.create({
       data: {
         perfil,
         tipoSolicitacao,
-        departamento,
+        departamento: destino.departamento,
         respostas: { tipoSolicitacao, ...(escolha === undefined ? {} : { escolha }) },
       },
     });
 
-    return { id: registro.id, departamento, href, assunto, mensagem };
+    return { id: registro.id, ...destino };
   }
 
   private async destino(

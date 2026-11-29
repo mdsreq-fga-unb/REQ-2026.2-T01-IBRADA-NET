@@ -68,9 +68,18 @@ export const acoesInstitucionais: Record<string, string> = {
 
 export type PerfilTriagem = keyof typeof fluxos;
 
-export function registrarTriagem(perfil: PerfilTriagem, tipoSolicitacao: string, escolha?: string) {
-  return api<{ id: string; href?: string; departamento: string; assunto?: string; mensagem?: string }>("/triagem", {
-    method: "POST",
-    body: { perfil, tipoSolicitacao, escolha },
-  });
+export type SelecaoTriagem = {
+  perfil: PerfilTriagem;
+  tipoSolicitacao: string;
+  escolha?: string;
+};
+
+type Encaminhamento = { href?: string; departamento: string; assunto?: string; mensagem?: string };
+
+export function consultarEncaminhamento(body: SelecaoTriagem) {
+  return api<Encaminhamento>("/triagem/encaminhamento", { method: "POST", body });
+}
+
+export function registrarTriagem(body: SelecaoTriagem) {
+  return api<Encaminhamento & { id: string }>("/triagem", { method: "POST", body });
 }

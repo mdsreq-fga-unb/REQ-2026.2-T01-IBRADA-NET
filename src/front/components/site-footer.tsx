@@ -2,7 +2,11 @@ import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { navItems, site } from '@/lib/site'
 
-const instagram = process.env.NEXT_PUBLIC_IBRADA_INSTAGRAM_URL?.trim()
+const redesSociais = [
+  { label: 'Instagram', href: 'https://www.instagram.com/ibrada.ambiental?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@voicevideobsb/videos' },
+  { label: 'WhatsApp', href: `https://wa.me/${site.whatsappNumber}` },
+]
 
 export function SiteFooter() {
   return (
@@ -52,19 +56,23 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        {instagram && (
-          <div>
-            <h2 className="mb-4 font-sans text-sm font-semibold tracking-wide uppercase">Redes sociais</h2>
-            <a
-              href={instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex rounded-full border border-primary-foreground/25 px-3 py-1.5 text-sm transition-colors hover:bg-primary-foreground/10"
-            >
-              Instagram
-            </a>
-          </div>
-        )}
+        <div>
+          <h2 className="mb-4 font-sans text-sm font-semibold tracking-wide uppercase">Redes sociais</h2>
+          <ul className="flex flex-wrap gap-2">
+            {redesSociais.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex rounded-full border border-primary-foreground/25 px-3 py-1.5 text-sm transition-colors hover:bg-primary-foreground/10"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="border-t border-primary-foreground/15">
