@@ -1,12 +1,11 @@
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { IbradaMark } from '@/components/brand-icons'
 import { navItems, site } from '@/lib/site'
 
-const socials = [
-  { label: 'Instagram', href: 'https://instagram.com' },
-  // { label: 'Facebook', href: 'https://facebook.com' },
-  { label: 'YouTube', href: 'https://youtube.com' },
+const redesSociais = [
+  { label: 'Instagram', href: 'https://www.instagram.com/ibrada.ambiental?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@voicevideobsb/videos' },
+  { label: 'WhatsApp', href: `https://wa.me/${site.whatsappNumber}` },
 ]
 
 export function SiteFooter() {
@@ -14,10 +13,10 @@ export function SiteFooter() {
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4 lg:col-span-1">
-          <div className="flex items-center gap-2.5">
+          <Link href="/" className="flex w-fit items-center gap-2.5" aria-label={`${site.name} – página inicial`}>
             <img src="/logo_retangulo_detalhe.jpg" alt="Logo do IBRADA" width={40} height={40} className="h-15 w-25" />
             {/* <span className="font-serif text-xl font-semibold">{site.name}</span> */}
-          </div>
+          </Link>
           <p className="text-sm leading-relaxed text-primary-foreground/80">
             Organização da Sociedade Civil de Interesse Público (OSCIP) que une direito ambiental, inclusão de
             comunidades e conservação dos biomas brasileiros.
@@ -27,6 +26,11 @@ export function SiteFooter() {
         <div>
           <h2 className="mb-4 font-sans text-sm font-semibold tracking-wide uppercase">Navegação</h2>
           <ul className="flex flex-col gap-2 text-sm text-primary-foreground/80">
+            <li>
+              <Link href="/" className="hover:text-primary-foreground hover:underline">
+                Início
+              </Link>
+            </li>
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-primary-foreground hover:underline">
@@ -59,16 +63,16 @@ export function SiteFooter() {
 
         <div>
           <h2 className="mb-4 font-sans text-sm font-semibold tracking-wide uppercase">Redes sociais</h2>
-          <ul className="flex flex-wrap gap-2 text-sm">
-            {socials.map((s) => (
-              <li key={s.label}>
+          <ul className="flex flex-wrap gap-2">
+            {redesSociais.map(({ label, href }) => (
+              <li key={label}>
                 <a
-                  href={s.href}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex rounded-full border border-primary-foreground/25 px-3 py-1.5 transition-colors hover:bg-primary-foreground/10"
+                  className="inline-flex rounded-full border border-primary-foreground/25 px-3 py-1.5 text-sm transition-colors hover:bg-primary-foreground/10"
                 >
-                  {s.label}
+                  {label}
                 </a>
               </li>
             ))}

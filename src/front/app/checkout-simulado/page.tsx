@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, CreditCard, Loader2, ShieldCheck, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function CheckoutSimuladoPage() {
+function CheckoutSimuladoContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -147,5 +147,19 @@ export default function CheckoutSimuladoPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function CheckoutSimuladoPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-stone-100 text-stone-600">
+          Carregando checkout simulado...
+        </div>
+      }
+    >
+      <CheckoutSimuladoContent />
+    </Suspense>
   );
 }

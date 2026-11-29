@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -14,9 +14,7 @@ import {
   Loader2,
   RefreshCw,
 } from "lucide-react";
-import { Navbar } from "@/components/navbar";
 import { ReservaTimer } from "@/components/reserva-timer";
-import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import {
   baixarComprovantePdf,
@@ -29,7 +27,7 @@ import {
 import { formatarPeriodoExperiencia } from "@/lib/experiencias";
 import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 
-export default function PagamentoReservaPage() {
+function PagamentoReservaContent() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -101,10 +99,7 @@ export default function PagamentoReservaPage() {
     booking?.status === "PENDING" && new Date(booking.expiresAt).getTime() <= Date.now();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <Navbar />
-
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <Link
           href="/minha-conta#minhas-reservas"
           className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
@@ -297,9 +292,20 @@ export default function PagamentoReservaPage() {
             </div>
           )
         )}
-      </main>
-
-      <SiteFooter />
     </div>
+  );
+}
+
+export default function PagamentoReservaPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 py-20 text-center text-muted-foreground">
+          Carregando pagamento...
+        </div>
+      }
+    >
+      <PagamentoReservaContent />
+    </Suspense>
   );
 }

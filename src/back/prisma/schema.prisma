@@ -154,14 +154,16 @@ model MidiaExperiencia {
 }
 
 model Booking {
-  id           String        @id @default(cuid())
-  userId       String
-  experienceId String
-  seats        Int           @default(1)
-  totalAmount  Decimal       @db.Decimal(10, 2)
-  status       BookingStatus @default(PENDING)
-  expiresAt    DateTime
-  createdAt    DateTime      @default(now())
+  id                  String        @id @default(cuid())
+  userId              String
+  experienceId        String
+  seats               Int           @default(1)
+  totalAmount         Decimal       @db.Decimal(10, 2)
+  status              BookingStatus @default(PENDING)
+  expiresAt           DateTime
+  createdAt           DateTime      @default(now())
+  revision            Int           @default(1)
+  checkoutConfirmedAt DateTime?
 
   user       User        @relation(fields: [userId], references: [id])
   experience Experiencia @relation(fields: [experienceId], references: [id])
@@ -180,6 +182,7 @@ model Payment {
   method         String // "PIX", "CREDIT_CARD", "DEBIT_CARD", "CHECKOUT_PAGBANK"
   status         PaymentStatus @default(PENDING)
   externalId     String?       @unique // ID da transação/pedido no gateway
+  provider       String?
   checkoutId     String?       @unique // ID do checkout gerado no PagBank (CHEC_...)
   checkoutUrl    String?       @db.Text // URL de redirecionamento do PagBank
   chargeId       String? // ID da cobrança no PagBank (CHAR_...) para estornos
@@ -195,6 +198,15 @@ model Payment {
   booking Booking @relation(fields: [bookingId], references: [id])
 
   @@index([bookingId])
+  @@unique([provider, externalId])
+}
+
+model PaymentWebhookEvent {
+  provider    String
+  eventId     String
+  processedAt DateTime @default(now())
+
+  @@id([provider, eventId])
 }
 
 // RNF05: Registro de eventos de webhook já processados para garantir idempotência.
@@ -215,6 +227,7 @@ model PedidoParceria {
   contactEmail String
   contactPhone String?
   proposal     String            @db.Text
+  tipoApoio    String?
   status       PartnershipStatus @default(RECEIVED)
   createdAt    DateTime          @default(now())
 }
@@ -328,4 +341,13 @@ model CriterioFunil {
   updatedAt           DateTime       @updatedAt
 
   oportunidade Oportunidade @relation(fields: [oportunidadeId], references: [id], onDelete: Cascade)
+}
+
+model Triagem {
+  id              String   @id @default(cuid())
+  tipoSolicitacao String
+  perfil          String
+  departamento    String
+  respostas       Json
+  createdAt       DateTime @default(now())
 }

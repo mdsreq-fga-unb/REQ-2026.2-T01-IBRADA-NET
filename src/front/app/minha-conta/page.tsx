@@ -165,15 +165,19 @@ export default function MinhaConta() {
 
   const [reservas, setReservas] = useState<ReservaResumo[]>([]);
   const [carregandoReservas, setCarregandoReservas] = useState<boolean>(true);
-  const [processandoReservaId, setProcessandoReservaId] = useState<string | null>(null);
+  const [erroReservas, setErroReservas] = useState<string>("");
+  const [baixandoPdfId, setBaixandoPdfId] = useState<string | null>(null);
+  const [cancelandoReservaId, setCancelandoReservaId] = useState<string | null>(null);
   const [avisoReserva, setAvisoReserva] = useState<{ tipo: "sucesso" | "erro"; texto: string } | null>(null);
   const [filtroReserva, setFiltroReserva] = useState<"TODAS" | StatusReserva>("TODAS");
 
   const carregarReservas = useCallback(async () => {
+    setCarregandoReservas(true);
+    setErroReservas("");
     try {
       setReservas(await listarMinhasReservas());
-    } catch {
-      // Silencia caso o usuário ainda não tenha reservas ou ocorra falha pontual
+    } catch (e) {
+      setErroReservas(mensagemDeErro(e, "Não foi possível carregar suas reservas."));
     } finally {
       setCarregandoReservas(false);
     }
@@ -186,7 +190,7 @@ export default function MinhaConta() {
   }, [user, carregarReservas]);
 
   const handleBaixarComprovante = async (paymentId: string, bookingId: string) => {
-    setProcessandoReservaId(bookingId);
+    setBaixandoPdfId(paymentId);
     setAvisoReserva(null);
     try {
       await baixarComprovantePdf(paymentId, bookingId);
@@ -196,7 +200,7 @@ export default function MinhaConta() {
         texto: mensagemDeErro(e, "Não foi possível baixar o comprovante em PDF."),
       });
     } finally {
-      setProcessandoReservaId(null);
+      setBaixandoPdfId(null);
     }
   };
 
@@ -208,7 +212,7 @@ export default function MinhaConta() {
 
     if (!window.confirm(confirmacao)) return;
 
-    setProcessandoReservaId(reserva.id);
+    setCancelandoReservaId(reserva.id);
     setAvisoReserva(null);
     try {
       const res = await cancelarReserva(reserva.id);
@@ -220,7 +224,7 @@ export default function MinhaConta() {
         texto: mensagemDeErro(e, "Não foi possível cancelar a reserva."),
       });
     } finally {
-      setProcessandoReservaId(null);
+      setCancelandoReservaId(null);
     }
   };
 
@@ -454,7 +458,20 @@ export default function MinhaConta() {
           ))}
         </div>
 
-        {loadingReservas ? (
+        {avisoReserva && (
+          <div
+            role="alert"
+            className={`mt-5 rounded-xl border p-4 text-sm ${
+              avisoReserva.tipo === "sucesso"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                : "border-red-200 bg-red-50 text-red-800"
+            }`}
+          >
+            {avisoReserva.texto}
+          </div>
+        )}
+
+        {carregandoReservas ? (
           <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin text-primary" />
             <span>Carregando suas reservas...</span>
@@ -467,7 +484,7 @@ export default function MinhaConta() {
             <p>{erroReservas}</p>
             <button
               type="button"
-              onClick={() => void loadProfile()}
+              onClick={() => void carregarReservas()}
               className="mt-3 rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold hover:bg-red-100"
             >
               Tentar novamente
@@ -587,7 +604,7 @@ export default function MinhaConta() {
                       {res.status !== "CANCELED" && (
                         <button
                           type="button"
-                          onClick={() => void handleCancelarReserva(res.id)}
+                          onClick={() => void handleCancelarReserva(res)}
                           disabled={cancelandoReservaId === res.id}
                           className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
                         >

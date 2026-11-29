@@ -1,6 +1,5 @@
 ALTER TABLE `Payment`
     ADD COLUMN `checkoutId` VARCHAR(191) NULL,
-    ADD COLUMN `checkoutUrl` TEXT NULL,
     ADD COLUMN `chargeId` VARCHAR(191) NULL,
     ADD COLUMN `installments` INTEGER NOT NULL DEFAULT 1,
     ADD COLUMN `refundedAmount` DECIMAL(10, 2) NULL,

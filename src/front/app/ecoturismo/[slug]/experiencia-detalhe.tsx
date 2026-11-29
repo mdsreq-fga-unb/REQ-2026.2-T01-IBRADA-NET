@@ -39,7 +39,6 @@ import { buildWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
-import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 
 const ESTILO_DIFICULDADE: Record<NivelDificuldade, string> = {
   moderada: "bg-[#f6e7c8] text-[#8a5a14]",
@@ -89,8 +88,6 @@ export function ExperienciaDetalhe({
   const [participantes, setParticipantes] = useState<number>(1);
   const router = useRouter();
   const { user, ready } = useAuth();
-  const [reservando, setReservando] = useState<boolean>(false);
-  const [erroReserva, setErroReserva] = useState<string | null>(null);
 
   const aplicarResultado = useCallback((resultado: ResultadoDetalhe): void => {
     setExperiencia(resultado.experiencia);
@@ -253,24 +250,6 @@ export function ExperienciaDetalhe({
     }
     router.push(destinoReserva);
   };
-
-    setReservando(true);
-    setErroReserva(null);
-    try {
-      const res = await criarReserva({
-        experienceId: experiencia.id,
-        seats: participantesAtivos,
-      });
-      router.push(`/minha-conta/reservas/${res.data.id}/pagamento`);
-    } catch (e) {
-      setErroReserva(mensagemDeErro(e, "Não foi possível iniciar sua reserva."));
-      setReservando(false);
-    }
-  };
-
-  const mensagemReserva = `Olá! Gostaria de reservar ${participantesAtivos} ${
-    participantesAtivos === 1 ? "vaga" : "vagas"
-  } para "${experiencia.title}" no período ${periodoTexto} (Total: ${precoTotalTexto}).`;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -711,7 +690,7 @@ export function ExperienciaDetalhe({
                   type="button"
                   disabled={!ready}
                   onClick={handleReservar}
-                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90 disabled:cursor-wait disabled:opacity-60"
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#e31b1b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c81717] disabled:cursor-wait disabled:opacity-60"
                 >
                   {!ready
                     ? "Verificando sessão..."

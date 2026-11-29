@@ -6,8 +6,9 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { BookingStatus } from '../generated/prisma/enums.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 import {
   centsToDecimalString,
   centsToFormattedBrl,
@@ -19,6 +20,25 @@ import {
   RESERVA_EXPIRACAO_MINUTOS,
   RESERVA_EXPIRACAO_MS,
 } from './reservas.constants.js';
+
+const MAX_TOTAL_AMOUNT = '99999999.99';
+
+const summaryInclude = {
+  experience: {
+    select: {
+      id: true,
+      title: true,
+      startsAt: true,
+      endsAt: true,
+      isAvailable: true,
+      capacity: true,
+      availableSeats: true,
+    },
+  },
+  payments: { orderBy: [{ createdAt: 'desc' as const }, { id: 'desc' as const }], take: 1 },
+} satisfies Prisma.BookingInclude;
+
+type BookingSummary = Prisma.BookingGetPayload<{ include: typeof summaryInclude }>;
 
 interface LockedExperienciaRow {
   id: string;
@@ -32,18 +52,280 @@ interface LockedExperienciaRow {
   isAvailable: boolean | number | bigint;
 }
 
-type ReservaTxClient = Pick<PrismaService, 'booking' | '$executeRaw'>;
+type ReservaTxClient = Pick<Prisma.TransactionClient, 'booking' | '$executeRaw'>;
 
 const TRANSACTION_OPTIONS = {
   maxWait: 10_000,
   timeout: 15_000,
 } as const;
 
+export function bookingDeadline(booking: { expiresAt: Date }): Date {
+  return booking.expiresAt;
+}
+
+export function assertBookingPending(booking: BookingSummary, now: Date) {
+  if (booking.status === 'CONFIRMED') {
+    throw new ConflictException({ code: 'BOOKING_NOT_PENDING', message: 'A reserva já foi paga.' });
+  }
+  if (bookingDeadline(booking) <= now) {
+    throw new ConflictException({ code: 'BOOKING_EXPIRED', message: 'O prazo da reserva terminou.' });
+  }
+  if (booking.status !== 'PENDING') {
+    throw new ConflictException({ code: 'BOOKING_NOT_PENDING', message: 'A reserva foi cancelada.' });
+  }
+}
+
+function assertRevision(booking: BookingSummary, revision: number) {
+  if (booking.revision !== revision) {
+    throw new ConflictException({
+      code: 'STALE_BOOKING_SUMMARY',
+      message: 'A reserva foi atualizada. Revise os dados novamente.',
+    });
+  }
+}
+
+export async function lockExperience(tx: Prisma.TransactionClient, experienceId: string) {
+  await tx.$queryRaw`SELECT id FROM Experiencia WHERE id = ${experienceId} FOR UPDATE`;
+}
+
+export async function findOwnedBooking(tx: Prisma.TransactionClient, id: string, userId: string) {
+  const booking = await tx.booking.findFirst({ where: { id, userId }, include: summaryInclude });
+  if (!booking) throw new NotFoundException('Reserva não encontrada.');
+  return booking;
+}
+
+export async function lockOwnedBooking(tx: Prisma.TransactionClient, id: string, userId: string) {
+  const booking = await tx.booking.findFirst({ where: { id, userId }, select: { experienceId: true } });
+  if (!booking) throw new NotFoundException('Reserva não encontrada.');
+  await lockExperience(tx, booking.experienceId);
+  return findOwnedBooking(tx, id, userId);
+}
+
+function paymentDetails(payment: BookingSummary['payments'][number]) {
+  return {
+    id: payment.id,
+    status: payment.status,
+    method: payment.method,
+    externalId: payment.externalId,
+    paidAt: payment.paidAt,
+  };
+}
+
+function bookingDetails(booking: BookingSummary) {
+  const { id, title, startsAt, endsAt } = booking.experience;
+  return {
+    experience: { id, title, startsAt, endsAt },
+    seats: booking.seats,
+    unitAmount: booking.totalAmount.div(booking.seats).toFixed(2),
+    totalAmount: booking.totalAmount.toFixed(2),
+    currency: 'BRL',
+  };
+}
+
+function summary(booking: BookingSummary) {
+  const now = new Date();
+  const active = booking.status === 'PENDING' && bookingDeadline(booking) > now;
+  return {
+    id: booking.id,
+    ...bookingDetails(booking),
+    conditions: ['Conclua o pagamento até o fim do prazo para garantir as vagas.'],
+    status: booking.status,
+    expiresAt: bookingDeadline(booking),
+    isExpired: booking.status !== 'CONFIRMED' && bookingDeadline(booking) <= now,
+    canEdit: active && booking.checkoutConfirmedAt === null,
+    revision: booking.revision,
+    checkoutConfirmedAt: booking.checkoutConfirmedAt,
+    payment: booking.payments[0] ? paymentDetails(booking.payments[0]) : null,
+  };
+}
+
 @Injectable()
 export class ReservasService {
   private readonly logger = new Logger(ReservasService.name);
 
   constructor(private readonly prisma: PrismaService) {}
+
+  async resumo(id: string, userId: string, isGestor = false) {
+    const booking = await this.prisma.booking.findUnique({
+      where: { id },
+      include: {
+        user: { select: { id: true, name: true, email: true } },
+        experience: {
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            location: true,
+            biome: true,
+            startsAt: true,
+            endsAt: true,
+            meetingPoint: true,
+            meetingTime: true,
+            isAvailable: true,
+            capacity: true,
+            availableSeats: true,
+          },
+        },
+        payments: {
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        },
+      },
+    });
+
+    if (!booking) {
+      throw new NotFoundException('Reserva não encontrada.');
+    }
+
+    if (!isGestor && booking.userId !== userId) {
+      this.logger.warn(
+        `[RNF04] Tentativa de acesso a reserva de terceiros | dataHora=${new Date().toISOString()} | bookingId=${id} | userId=${userId}`,
+      );
+      throw new NotFoundException('Reserva não encontrada.');
+    }
+
+    const now = new Date();
+    const active = booking.status === 'PENDING' && bookingDeadline(booking) > now;
+
+    return {
+      ...booking,
+      totalAmount: Number(booking.totalAmount),
+      totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(booking.totalAmount))),
+      unitAmount: booking.totalAmount.div(booking.seats).toFixed(2),
+      currency: 'BRL',
+      conditions: ['Conclua o pagamento até o fim do prazo para garantir as vagas.'],
+      isExpired: booking.status !== 'CONFIRMED' && bookingDeadline(booking) <= now,
+      canEdit: active && booking.checkoutConfirmedAt === null,
+      payment: booking.payments[0] ? paymentDetails(booking.payments[0]) : null,
+      payments: booking.payments.map((p) => ({
+        ...p,
+        amount: Number(p.amount),
+        amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
+        refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
+        retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
+      })),
+    };
+  }
+
+  async alterarQuantidade(id: string, userId: string, seats: number, revision: number) {
+    return this.prisma.$transaction(async (tx) => {
+      const initialBooking = await lockOwnedBooking(tx, id, userId);
+      const now = new Date();
+      assertBookingPending(initialBooking, now);
+      await this.liberarReservasExpiradasDaExperiencia(tx, initialBooking.experienceId, now);
+      const booking = await findOwnedBooking(tx, id, userId);
+      assertBookingPending(booking, now);
+      assertRevision(booking, revision);
+      if (booking.checkoutConfirmedAt) {
+        throw new ConflictException({
+          code: 'BOOKING_NOT_EDITABLE',
+          message: 'A reserva já foi confirmada para pagamento.',
+        });
+      }
+
+      const extra = seats - booking.seats;
+      if (extra === 0) return summary(booking);
+      if (extra > 0) {
+        this.validateAdditionalSeats(booking, extra, now);
+        const debited = await tx.$executeRaw`
+          UPDATE Experiencia
+          SET availableSeats = availableSeats - ${extra}
+          WHERE id = ${booking.experienceId}
+            AND availableSeats >= ${extra}
+        `;
+        if (Number(debited) !== 1) {
+          throw new ConflictException({
+            code: 'INSUFFICIENT_SEATS',
+            message: 'Não há vagas suficientes para aumentar a reserva.',
+          });
+        }
+      } else {
+        await tx.$executeRaw`
+          UPDATE Experiencia
+          SET availableSeats = LEAST(capacity, availableSeats + ${-extra})
+          WHERE id = ${booking.experienceId}
+        `;
+      }
+
+      const unitAmount = booking.totalAmount.div(booking.seats).toDecimalPlaces(2);
+      const totalAmount = unitAmount.mul(seats);
+      if (totalAmount.gt(MAX_TOTAL_AMOUNT)) {
+        throw new ConflictException({
+          code: 'BOOKING_TOTAL_EXCEEDS_LIMIT',
+          message: 'O total da reserva excede o limite permitido.',
+        });
+      }
+
+      const updated = await tx.booking.update({
+        where: { id },
+        data: { seats, totalAmount, revision: { increment: 1 } },
+        include: summaryInclude,
+      });
+      return summary(updated);
+    }, { isolationLevel: 'ReadCommitted' });
+  }
+
+  async confirmar(id: string, userId: string, revision: number) {
+    return this.prisma.$transaction(async (tx) => {
+      const booking = await lockOwnedBooking(tx, id, userId);
+      const now = new Date();
+      assertBookingPending(booking, now);
+      assertRevision(booking, revision);
+      if (booking.checkoutConfirmedAt) return summary(booking);
+      if (booking.experience.startsAt <= now) {
+        throw new ConflictException({
+          code: 'EXPERIENCE_ALREADY_STARTED',
+          message: 'A experiência já começou.',
+        });
+      }
+
+      const updated = await tx.booking.update({
+        where: { id },
+        data: { checkoutConfirmedAt: now },
+        include: summaryInclude,
+      });
+      return summary(updated);
+    }, { isolationLevel: 'ReadCommitted' });
+  }
+
+  async comprovante(id: string, userId: string) {
+    const booking = await findOwnedBooking(this.prisma, id, userId);
+    const payment = booking.status === 'CONFIRMED' && await this.prisma.payment.findFirst({
+      where: { bookingId: id, status: 'PAID' },
+      orderBy: [{ paidAt: 'asc' }, { id: 'asc' }],
+    });
+    if (!payment) {
+      throw new ConflictException({
+        code: 'RECEIPT_UNAVAILABLE',
+        message: 'O comprovante fica disponível após a aprovação do pagamento.',
+      });
+    }
+    return {
+      bookingId: booking.id,
+      bookingStatus: booking.status,
+      ...bookingDetails(booking),
+      payment: paymentDetails(payment),
+    };
+  }
+
+  private validateAdditionalSeats(
+    booking: BookingSummary,
+    extra: number,
+    now: Date,
+  ) {
+    if (!booking.experience.isAvailable || booking.experience.startsAt <= now) {
+      throw new ConflictException({
+        code: 'EXPERIENCE_UNAVAILABLE',
+        message: 'A experiência não está disponível para acrescentar vagas.',
+      });
+    }
+
+    if (booking.experience.availableSeats < extra) {
+      throw new ConflictException({
+        code: 'INSUFFICIENT_SEATS',
+        message: 'Não há vagas suficientes para aumentar a reserva.',
+      });
+    }
+  }
 
   /**
    * US08: Cria uma reserva em estado PENDING com retenção de 30 minutos (RF12 / RNF02).
@@ -317,88 +599,39 @@ export class ReservasService {
   }
 
   async findByUser(userId: string) {
-  const bookings = await this.prisma.booking.findMany({
-    where: { userId },
-    orderBy: { createdAt: 'desc' },
-    include: {
-      experience: {
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          location: true,
-          startsAt: true,
-          endsAt: true,
-          meetingPoint: true,
-          meetingTime: true,
+    const bookings = await this.prisma.booking.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+      include: {
+        experience: {
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            location: true,
+            startsAt: true,
+            endsAt: true,
+            meetingPoint: true,
+            meetingTime: true,
+          },
+        },
+        payments: {
+          orderBy: { createdAt: 'desc' },
         },
       },
-      payments: {
-        orderBy: { createdAt: 'desc' },
-      },
-    },
-  });
+    });
 
-  return bookings.map((b) => ({
-    ...b,
-    totalAmount: Number(b.totalAmount),
-    totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(b.totalAmount))),
-    payments: b.payments.map((p) => ({
-      ...p,
-      amount: Number(p.amount),
-      amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
-      refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
-      retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
-    })),
-  }));
-}
-
-async findOneForUser(bookingId: string, userId: string, isGestor = false) {
-  const booking = await this.prisma.booking.findUnique({
-    where: { id: bookingId },
-    include: {
-      user: { select: { id: true, name: true, email: true } },
-      experience: {
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          location: true,
-          biome: true,
-          startsAt: true,
-          endsAt: true,
-          meetingPoint: true,
-          meetingTime: true,
-        },
-      },
-      payments: {
-        orderBy: { createdAt: 'desc' },
-      },
-    },
-  });
-
-  if (!booking) {
-    throw new NotFoundException('Reserva não encontrada.');
+    return bookings.map((b) => ({
+      ...b,
+      totalAmount: Number(b.totalAmount),
+      totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(b.totalAmount))),
+      payments: b.payments.map((p) => ({
+        ...p,
+        amount: Number(p.amount),
+        amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
+        refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
+        retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
+      })),
+    }));
   }
-
-  if (!isGestor && booking.userId !== userId) {
-    this.logger.warn(
-      `[RNF04] Tentativa de acesso a reserva de terceiros | dataHora=${new Date().toISOString()} | bookingId=${bookingId} | userId=${userId}`,
-    );
-    throw new UnauthorizedException('Você não tem permissão para acessar esta reserva.');
-  }
-
-  return {
-    ...booking,
-    totalAmount: Number(booking.totalAmount),
-    totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(booking.totalAmount))),
-    payments: booking.payments.map((p) => ({
-      ...p,
-      amount: Number(p.amount),
-      amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
-      refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
-      retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
-    })),
-  };
-}
 }

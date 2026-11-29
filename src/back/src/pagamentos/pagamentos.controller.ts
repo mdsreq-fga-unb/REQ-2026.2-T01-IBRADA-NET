@@ -1,4 +1,6 @@
+import { timingSafeEqual } from 'node:crypto';
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -9,7 +11,11 @@ import {
   Post,
   Request,
   Res,
+  ServiceUnavailableException,
+  UnauthorizedException,
 } from '@nestjs/common';
+import { plainToInstance } from 'class-transformer';
+import { validateSync } from 'class-validator';
 import type { Response } from 'express';
 import { PagamentosService } from './pagamentos.service.js';
 import { CreateCheckoutDto } from './dto/create-checkout.dto.js';
@@ -18,10 +24,15 @@ import { Public } from '../auth/public.decorator.js';
 import { Roles } from '../auth/roles.decorator.js';
 import { UserRole } from '../user/dto/create-user.dto.js';
 import type { AuthenticatedRequest } from '../auth/auth.types.js';
+import { PaymentWebhookDto } from '../reservas/dto/reservas.dto.js';
+import { PagamentosService as ReservasPagamentosService } from '../reservas/pagamentos.service.js';
 
 @Controller('pagamentos')
 export class PagamentosController {
-  constructor(private readonly pagamentosService: PagamentosService) {}
+  constructor(
+    private readonly pagamentosService: PagamentosService,
+    private readonly reservasPagamentosService: ReservasPagamentosService,
+  ) {}
 
   /**
    * US10 / RN03: Inicia checkout externo PagBank com redirecionamento para uma reserva PENDING.
@@ -36,7 +47,7 @@ export class PagamentosController {
   }
 
   /**
-   * RNF05: Webhook público chamado pelo PagBank para notificar mudança de status.
+   * RNF05: Webhook público chamado pelo PagBank (ou gateway simulado) para notificar mudança de status.
    */
   @Public()
   @Post('webhook')
@@ -45,8 +56,35 @@ export class PagamentosController {
     @Body() payload: unknown,
     @Headers('x-authenticity-token') signature?: string,
     @Headers('x-event-id') eventId?: string,
+    @Headers('x-payment-webhook-secret') fakeSecret?: string,
     @Request() req?: { rawBody?: Buffer },
   ) {
+    const isFakeWebhook =
+      fakeSecret !== undefined ||
+      (typeof payload === 'object' &&
+        payload !== null &&
+        (payload as Record<string, unknown>).provider === 'fake');
+
+    if (isFakeWebhook) {
+      const configuredSecret = process.env.PAYMENT_FAKE_WEBHOOK_SECRET;
+      if (!configuredSecret) {
+        throw new ServiceUnavailableException('O webhook simulado não está configurado.');
+      }
+      const expected = Buffer.from(configuredSecret);
+      const received = Buffer.from(fakeSecret ?? '');
+      if (expected.length !== received.length || !timingSafeEqual(expected, received)) {
+        throw new UnauthorizedException('Credencial do webhook inválida.');
+      }
+      const dto = plainToInstance(PaymentWebhookDto, payload);
+      const errors = validateSync(dto, { whitelist: true, forbidNonWhitelisted: true });
+      if (errors.length > 0) {
+        throw new BadRequestException(
+          errors.flatMap((err) => Object.values(err.constraints ?? {})),
+        );
+      }
+      return this.reservasPagamentosService.processarWebhook(dto);
+    }
+
     const rawBody = req?.rawBody ? req.rawBody.toString('utf8') : undefined;
     return this.pagamentosService.processarWebhook(payload, signature, rawBody, eventId);
   }
