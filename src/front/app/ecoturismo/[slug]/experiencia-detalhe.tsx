@@ -678,7 +678,7 @@ export function ExperienciaDetalhe({
                   href={buildWhatsAppLink(mensagemReserva)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#e31b1b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c81717]"
                 >
                   Reservar vagas
                 </a>
