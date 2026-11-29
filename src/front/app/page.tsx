@@ -306,7 +306,7 @@ export default function Home() {
               href="/ecoturismo"
               className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
             >
-              Ver todas as vivências
+              Ver todas os pacotes
               <ArrowRight className="size-4" />
             </Link>
           </div>
