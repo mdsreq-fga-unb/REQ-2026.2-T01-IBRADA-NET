@@ -1,12 +1,11 @@
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { IbradaMark } from '@/components/brand-icons'
 import { navItems, site } from '@/lib/site'
 
-const socials = [
-  { label: 'Instagram', href: 'https://instagram.com' },
-  // { label: 'Facebook', href: 'https://facebook.com' },
-  { label: 'YouTube', href: 'https://youtube.com' },
+const redesSociais = [
+  { label: 'Instagram', href: 'https://www.instagram.com/ibrada.ambiental?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@voicevideobsb/videos' },
+  { label: 'WhatsApp', href: `https://wa.me/${site.whatsappNumber}` },
 ]
 
 export function SiteFooter() {
@@ -59,16 +58,16 @@ export function SiteFooter() {
 
         <div>
           <h2 className="mb-4 font-sans text-sm font-semibold tracking-wide uppercase">Redes sociais</h2>
-          <ul className="flex flex-wrap gap-2 text-sm">
-            {socials.map((s) => (
-              <li key={s.label}>
+          <ul className="flex flex-wrap gap-2">
+            {redesSociais.map(({ label, href }) => (
+              <li key={label}>
                 <a
-                  href={s.href}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex rounded-full border border-primary-foreground/25 px-3 py-1.5 transition-colors hover:bg-primary-foreground/10"
+                  className="inline-flex rounded-full border border-primary-foreground/25 px-3 py-1.5 text-sm transition-colors hover:bg-primary-foreground/10"
                 >
-                  {s.label}
+                  {label}
                 </a>
               </li>
             ))}

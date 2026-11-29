@@ -15,6 +15,8 @@ import { CategoriaModule } from './categoria/categoria.module.js';
 import { CandidaturasModule } from './candidaturas/candidaturas.module.js';
 import { ReservasModule } from './reservas/reservas.module.js';
 
+import { TriagemModule } from './triagem/triagem.module.js';
+
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -38,6 +40,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     CategoriaModule,
     CandidaturasModule,
+    TriagemModule,
     ReservasModule,
   ],
   controllers: [AppController],
