@@ -12,8 +12,10 @@ import {
   formatarContagemRegressiva,
   normalizarReservaCriadaApi,
   normalizarReservaResumoApi,
+  obterAcaoPagamentoPendente,
+  obterEtapaReservaPendente,
+  podeEditarReservaNaExperiencia,
   resolverDestinoPosLogin,
-  validarDonoReserva,
   validarQuantidadeVagas,
 } from "./reservas-helpers.ts";
 
@@ -48,13 +50,6 @@ test("deveExibirAvisoReserva exige motivo=reserva e destino interno válido", ()
   );
   assert.equal(deveExibirAvisoReserva("reserva", "//evil.com"), false);
   assert.equal(deveExibirAvisoReserva("outro", "/ecoturismo/x/reserva"), false);
-});
-
-test("validarDonoReserva exige correspondência exata entre dono e usuário autenticado", () => {
-  assert.equal(validarDonoReserva("user-1", "user-1"), true);
-  assert.equal(validarDonoReserva("user-1", "user-2"), false);
-  assert.equal(validarDonoReserva("user-1", null), false);
-  assert.equal(validarDonoReserva("", "user-1"), false);
 });
 
 test("controle de expiração de 30 minutos calcula tempo restante e expiração", () => {
@@ -100,9 +95,78 @@ test("construirCondicoesReserva usa regras documentadas sem inventar prazos de r
   ]);
   assert.equal(condicoes.retencao, AVISO_RETENCAO_VAGA);
   assert.deepEqual(condicoes.conservacao, ["Permaneça sempre na trilha sinalizada"]);
-  assert.equal(condicoes.pagamento.includes("gateway externo"), true);
+  assert.equal(condicoes.pagamento.includes("provedor"), true);
+  assert.equal(condicoes.pagamento.includes("RN03"), false);
   assert.equal(condicoes.cancelamento.includes("7 dias"), false);
   assert.equal(condicoes.cancelamento.includes("seguro"), false);
+});
+
+test("reserva pendente oferece a ação de pagamento adequada ao estado", () => {
+  assert.equal(
+    obterAcaoPagamentoPendente({ status: "PENDING" }),
+    "iniciar",
+  );
+  assert.equal(
+    obterAcaoPagamentoPendente({
+      status: "PENDING",
+      paymentId: "pay-1",
+      paymentStatus: "FAILED",
+    }),
+    "tentar-novamente",
+  );
+  assert.equal(
+    obterAcaoPagamentoPendente({
+      status: "PENDING",
+      paymentId: "pay-1",
+      paymentStatus: "PENDING",
+    }),
+    "recuperar-link",
+  );
+  assert.equal(
+    obterAcaoPagamentoPendente({
+      status: "PENDING",
+      paymentId: "pay-1",
+      paymentStatus: "PENDING",
+      checkoutUrl: "https://pagamento.example.test/pay-1",
+    }),
+    null,
+  );
+  assert.equal(
+    obterAcaoPagamentoPendente({
+      status: "CANCELED",
+      paymentStatus: "FAILED",
+    }),
+    null,
+  );
+});
+
+test("reserva pendente continua na confirmação ou segue para pagamento conforme já confirmada", () => {
+  assert.equal(obterEtapaReservaPendente({ isConfirmedByCustomer: false }), "confirmacao");
+  assert.equal(obterEtapaReservaPendente({ isConfirmedByCustomer: true }), "pagamento");
+});
+
+test("edição só é permitida para a mesma experiência e reserva ainda editável", () => {
+  assert.equal(
+    podeEditarReservaNaExperiencia(
+      { experienceId: "exp-1", canEdit: true },
+      "exp-1",
+    ),
+    true,
+  );
+  assert.equal(
+    podeEditarReservaNaExperiencia(
+      { experienceId: "exp-1", canEdit: true },
+      "exp-2",
+    ),
+    false,
+  );
+  assert.equal(
+    podeEditarReservaNaExperiencia(
+      { experienceId: "exp-1", canEdit: false },
+      "exp-1",
+    ),
+    false,
+  );
 });
 
 test("construirPayloadCriacaoReserva envia apenas experienceId e seats (alinhado ao CreateReservaDto)", () => {
@@ -136,7 +200,6 @@ test("normalizarReservaCriadaApi mapeia resposta de POST /reservas sem expor dad
       },
     },
     (p) => `R$ ${Number(p).toFixed(2)}`,
-    "10 de dez. de 2026",
   );
 
   assert.equal(reserva.id, "bk-1");

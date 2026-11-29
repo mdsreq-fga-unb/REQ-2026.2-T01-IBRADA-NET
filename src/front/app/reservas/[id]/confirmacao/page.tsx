@@ -265,10 +265,10 @@ function ConfirmacaoContent() {
           </div>
           <ul className="space-y-2 text-xs sm:text-sm text-amber-950 list-disc list-inside leading-relaxed">
             <li>
-              <strong>Prazo informado na US08:</strong> {condicoes.retencao}
+              <strong>Prazo para concluir a reserva:</strong> {condicoes.retencao}
             </li>
             <li>
-              <strong>Pagamento (RN03):</strong> {condicoes.pagamento}
+              <strong>Pagamento:</strong> {condicoes.pagamento}
             </li>
             {condicoes.conservacao.length > 0 && (
               <li>
@@ -338,20 +338,30 @@ function ConfirmacaoContent() {
             </Link>
           )}
 
-          <button
-            type="button"
-            disabled={
-              !concordouCondicoes ||
-              confirmando ||
-              reservaExpirada ||
-              !reserva.canEdit
-            }
-            onClick={handleConfirmarEIrParaPagamento}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
-          >
-            <CreditCard className="size-4" />
-            <span>{confirmando ? "Confirmando..." : "Confirmar e ir para o pagamento"}</span>
-          </button>
+          {reserva.isConfirmedByCustomer ? (
+            <Link
+              href={`/reservas/${encodeURIComponent(reserva.id)}/pagamento`}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all shadow-xs"
+            >
+              <CreditCard className="size-4" />
+              <span>Continuar para o pagamento</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled={
+                !concordouCondicoes ||
+                confirmando ||
+                reservaExpirada ||
+                !reserva.canEdit
+              }
+              onClick={handleConfirmarEIrParaPagamento}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
+            >
+              <CreditCard className="size-4" />
+              <span>{confirmando ? "Confirmando..." : "Confirmar e ir para o pagamento"}</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

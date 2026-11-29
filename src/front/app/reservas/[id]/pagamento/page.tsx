@@ -20,7 +20,10 @@ import {
   processarPagamento,
   type Reserva,
 } from "@/lib/reservas";
-import { estaReservaExpirada } from "@/lib/reservas-helpers";
+import {
+  estaReservaExpirada,
+  obterAcaoPagamentoPendente,
+} from "@/lib/reservas-helpers";
 import { ReservaTimer } from "@/components/reserva-timer";
 
 function PagamentoContent() {
@@ -138,6 +141,7 @@ function PagamentoContent() {
   const reservaExpirada =
     reserva.isExpired ||
     estaReservaExpirada(reserva.status, reserva.expiresAt);
+  const acaoPagamento = obterAcaoPagamentoPendente(reserva);
 
   const handlePagar = async () => {
     if (!user) return;
@@ -268,7 +272,7 @@ function PagamentoContent() {
               A reserva só será considerada paga quando o back-end receber e validar a notificação
               do provedor.
             </p>
-            {reserva.checkoutUrl && (
+            {reserva.paymentStatus === "PENDING" && reserva.checkoutUrl && (
               <a
                 href={reserva.checkoutUrl}
                 target="_blank"
@@ -293,7 +297,7 @@ function PagamentoContent() {
         )}
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          {!reserva.paymentId && (
+          {acaoPagamento && (
             <button
               type="button"
               disabled={
@@ -309,7 +313,13 @@ function PagamentoContent() {
               ) : (
                 <Lock className="size-4" />
               )}
-              <span>Iniciar cobrança ({reserva.totalAmountFormatted})</span>
+              <span>
+                {acaoPagamento === "tentar-novamente"
+                  ? "Tentar pagamento novamente"
+                  : acaoPagamento === "recuperar-link"
+                    ? "Recuperar página de pagamento"
+                    : `Iniciar cobrança (${reserva.totalAmountFormatted})`}
+              </span>
             </button>
           )}
           {reserva.paymentId && (

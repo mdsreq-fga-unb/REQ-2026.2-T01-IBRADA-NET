@@ -33,7 +33,10 @@ import {
   criarReserva,
   obterReserva,
 } from "@/lib/reservas";
-import { validarQuantidadeVagas } from "@/lib/reservas-helpers";
+import {
+  podeEditarReservaNaExperiencia,
+  validarQuantidadeVagas,
+} from "@/lib/reservas-helpers";
 
 function ReservaFormContent() {
   const params = useParams<{ slug: string }>();
@@ -80,7 +83,10 @@ function ReservaFormContent() {
           try {
             const existente = await obterReserva(reservaIdParam, user.id);
             if (!ativo) return;
-            if (!existente) {
+            if (
+              !existente ||
+              !podeEditarReservaNaExperiencia(existente, exp.id)
+            ) {
               setAcessoNegado(true);
               setLoading(false);
               return;
@@ -135,10 +141,10 @@ function ReservaFormContent() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
         <h2 className="text-xl font-bold text-foreground">
-          Reserva não encontrada ou sem permissão
+          Reserva indisponível para edição
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Você só pode editar reservas vinculadas à sua própria conta.
+          Confira se a reserva pertence à sua conta, corresponde a esta experiência e ainda pode ser editada.
         </p>
         <Link
           href="/minha-conta#minhas-reservas"

@@ -41,6 +41,7 @@ import {
   type Reserva,
   type StatusReserva,
 } from "@/lib/reservas";
+import { obterEtapaReservaPendente } from "@/lib/reservas-helpers";
 import { VoluntarioFields, validarVoluntario, type VoluntarioFormValues } from "@/components/voluntario-fields";
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -917,11 +918,13 @@ export default function MinhaConta() {
                             <div className="flex shrink-0 flex-wrap items-center gap-2">
                               {res.status === "PENDING" && (
                                 <Link
-                                  href={`/reservas/${encodeURIComponent(res.id)}/pagamento`}
+                                  href={`/reservas/${encodeURIComponent(res.id)}/${obterEtapaReservaPendente(res)}`}
                                   className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
                                 >
                                   <CreditCard className="size-3.5" />
-                                  Retomar pagamento
+                                  {res.isConfirmedByCustomer
+                                    ? "Retomar pagamento"
+                                    : "Revisar reserva"}
                                 </Link>
                               )}
 

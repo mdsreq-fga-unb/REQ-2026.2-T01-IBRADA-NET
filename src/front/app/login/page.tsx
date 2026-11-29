@@ -63,7 +63,7 @@ export default function Login() {
                         className="h-auto w-full rounded-2xl object-cover"
                     />
                 </div>
-                <span className="mt-3 text-sm text-gray-600">Crescer, cuidar e transformar. Juntos!</span>
+                <span className="mt-3 text-sm text-gray-600">Crescer, cuidar e tranformar. Juntos!</span>
             </div>
 
             <div className="mx-auto w-full max-w-md rounded-md border border-gray-300 p-5 sm:p-8 lg:max-w-none lg:p-10">

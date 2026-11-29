@@ -30,13 +30,6 @@ export function deveExibirAvisoReserva(
   return motivo === "reserva" && resolverDestinoPosLogin(rawNext) !== "/";
 }
 
-export function validarDonoReserva(
-  reservaUserId: string | null | undefined,
-  currentUserId: string | null | undefined,
-): boolean {
-  return Boolean(reservaUserId && currentUserId && reservaUserId === currentUserId);
-}
-
 export function estaReservaExpirada(
   status: StatusReserva,
   expiresAtIso: string,
@@ -118,7 +111,7 @@ export function construirCondicoesReserva(
     retencao: AVISO_RETENCAO_VAGA,
     conservacao: [...regrasConservacao],
     pagamento:
-      "O pagamento é encaminhado para gateway externo (RN03). A vaga é confirmada somente após a aprovação da transação.",
+      "O pagamento é processado por um provedor. A reserva é confirmada após a aprovação da cobrança.",
     cancelamento:
       "O uso da plataforma e o tratamento de dados seguem os Termos de Uso e Política de Privacidade (LGPD). Regras específicas de cancelamento e reembolso seguem a definição do atendimento oficial do IBRADA.",
   };
@@ -239,6 +232,39 @@ export interface ReservaResumoNormalizado {
   checkoutUrl?: string;
   paymentError?: string;
   revision: number;
+}
+
+export type AcaoPagamentoPendente =
+  | "iniciar"
+  | "tentar-novamente"
+  | "recuperar-link";
+
+export function obterAcaoPagamentoPendente(
+  reserva: Pick<
+    ReservaResumoNormalizado,
+    "status" | "paymentId" | "paymentStatus" | "checkoutUrl"
+  >,
+): AcaoPagamentoPendente | null {
+  if (reserva.status !== "PENDING") return null;
+  if (reserva.paymentStatus === "FAILED") return "tentar-novamente";
+  if (!reserva.paymentId) return "iniciar";
+  if (reserva.paymentStatus === "PENDING" && !reserva.checkoutUrl) {
+    return "recuperar-link";
+  }
+  return null;
+}
+
+export function obterEtapaReservaPendente(
+  reserva: Pick<ReservaResumoNormalizado, "isConfirmedByCustomer">,
+): "confirmacao" | "pagamento" {
+  return reserva.isConfirmedByCustomer ? "pagamento" : "confirmacao";
+}
+
+export function podeEditarReservaNaExperiencia(
+  reserva: Pick<ReservaResumoNormalizado, "experienceId" | "canEdit">,
+  experienceId: string,
+): boolean {
+  return reserva.experienceId === experienceId && reserva.canEdit;
 }
 
 function toIsoString(value: string): string {
