@@ -1,7 +1,8 @@
-import { Body, Controller, HttpCode, HttpStatus, Logger, Post, Request } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Logger, Post, Request, Get, Param } from '@nestjs/common';
 import { ReservasService } from './reservas.service.js';
 import { CreateReservaDto } from './dto/create-reserva.dto.js';
 import type { AuthenticatedRequest } from '../auth/auth.types.js';
+import { UserRole } from '../user/dto/create-user.dto.js';
 
 @Controller('reservas')
 export class ReservasController {
@@ -21,4 +22,19 @@ export class ReservasController {
     );
     return this.reservasService.create(req.user.sub, dto);
   }
+
+@Get('minhas')
+async findMinhas(@Request() req: AuthenticatedRequest) {
+  return this.reservasService.findByUser(req.user.sub);
 }
+
+@Get(':id')
+async findOne(@Param('id') id: string, @Request() req: AuthenticatedRequest) {
+  return this.reservasService.findOneForUser(
+    id,
+    req.user.sub,
+    req.user.role === UserRole.GESTOR,
+  );
+}
+}
+

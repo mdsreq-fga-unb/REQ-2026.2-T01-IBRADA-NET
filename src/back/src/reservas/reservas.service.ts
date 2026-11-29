@@ -315,4 +315,90 @@ export class ReservasService {
       restoredSeats: seatsToRestore,
     };
   }
+
+  async findByUser(userId: string) {
+  const bookings = await this.prisma.booking.findMany({
+    where: { userId },
+    orderBy: { createdAt: 'desc' },
+    include: {
+      experience: {
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          location: true,
+          startsAt: true,
+          endsAt: true,
+          meetingPoint: true,
+          meetingTime: true,
+        },
+      },
+      payments: {
+        orderBy: { createdAt: 'desc' },
+      },
+    },
+  });
+
+  return bookings.map((b) => ({
+    ...b,
+    totalAmount: Number(b.totalAmount),
+    totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(b.totalAmount))),
+    payments: b.payments.map((p) => ({
+      ...p,
+      amount: Number(p.amount),
+      amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
+      refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
+      retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
+    })),
+  }));
+}
+
+async findOneForUser(bookingId: string, userId: string, isGestor = false) {
+  const booking = await this.prisma.booking.findUnique({
+    where: { id: bookingId },
+    include: {
+      user: { select: { id: true, name: true, email: true } },
+      experience: {
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          location: true,
+          biome: true,
+          startsAt: true,
+          endsAt: true,
+          meetingPoint: true,
+          meetingTime: true,
+        },
+      },
+      payments: {
+        orderBy: { createdAt: 'desc' },
+      },
+    },
+  });
+
+  if (!booking) {
+    throw new NotFoundException('Reserva não encontrada.');
+  }
+
+  if (!isGestor && booking.userId !== userId) {
+    this.logger.warn(
+      `[RNF04] Tentativa de acesso a reserva de terceiros | dataHora=${new Date().toISOString()} | bookingId=${bookingId} | userId=${userId}`,
+    );
+    throw new UnauthorizedException('Você não tem permissão para acessar esta reserva.');
+  }
+
+  return {
+    ...booking,
+    totalAmount: Number(booking.totalAmount),
+    totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(booking.totalAmount))),
+    payments: booking.payments.map((p) => ({
+      ...p,
+      amount: Number(p.amount),
+      amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
+      refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
+      retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
+    })),
+  };
+}
 }
