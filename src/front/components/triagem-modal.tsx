@@ -164,7 +164,7 @@ export function TriagemModal({ dialog }: { dialog: RefObject<HTMLDialogElement |
         </div>
 
         <h3 ref={titulo} tabIndex={-1}>
-          {etapa === 1 ? "Quem é você?" : etapa === 2 && perfil ? fluxos[perfil].pergunta : perguntaFinal}
+          {etapa === 1 ? "Como podemos ajudar você?" : etapa === 2 && perfil ? fluxos[perfil].pergunta : perguntaFinal}
         </h3>
 
         {contato ? <FormularioContato
