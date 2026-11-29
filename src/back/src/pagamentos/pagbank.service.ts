@@ -90,6 +90,13 @@ export class PagBankService {
     return (process.env.BACKEND_PUBLIC_URL ?? 'http://localhost:3001').replace(/\/$/, '');
   }
 
+  private get isMockMode(): boolean {
+    return (
+      process.env.NODE_ENV !== 'production' &&
+      process.env.PAGBANK_MOCK_MODE === 'true'
+    );
+  }
+
   /**
    * Cria uma sessão de Checkout PagBank com redirecionamento (RN03).
    * Suporta PIX, Cartão de Débito e Cartão de Crédito em até 3x sem juros.
@@ -97,6 +104,25 @@ export class PagBankService {
   async createRedirectCheckout(input: CriarCheckoutPagBankInput): Promise<CheckoutPagBankResult> {
     const redirectUrl = `${this.frontendUrl}/minha-conta/reservas/${encodeURIComponent(input.bookingId)}/pagamento?retorno=gateway`;
     const notificationUrl = `${this.backendPublicUrl}/pagamentos/webhook`;
+
+    if (this.isMockMode) {
+      const checkoutId = `CHEC_DEMO_${Date.now()}`;
+      const totalCents = input.unitPriceCents * input.seats;
+      const params = new URLSearchParams({
+        bookingId: input.bookingId,
+        checkoutId,
+        title: input.experienceTitle,
+        seats: String(input.seats),
+        totalCents: String(totalCents),
+      });
+
+      this.logger.warn(`[DEMO] Gerando checkout simulado ${checkoutId} para reserva ${input.bookingId}`);
+      return {
+        checkoutId,
+        checkoutUrl: `${this.frontendUrl}/checkout-simulado?${params.toString()}`,
+        externalId: checkoutId,
+      };
+    }
 
     if (!this.token) {
       throw new BadGatewayException(
@@ -208,6 +234,12 @@ export class PagBankService {
    * Solicita estorno total (100%) ou parcial (90%) de uma cobrança no PagBank.
    */
   async refundCharge(chargeId: string, amountCents: number): Promise<void> {
+
+    if (this.isMockMode) {
+      this.logger.warn(`[DEMO] Estorno simulado de ${amountCents} centavos para cobrança ${chargeId}`);
+      return;
+    }
+
     if (!this.token) {
       throw new BadGatewayException(
         'Gateway PagBank não configurado no servidor para processar o estorno.',
