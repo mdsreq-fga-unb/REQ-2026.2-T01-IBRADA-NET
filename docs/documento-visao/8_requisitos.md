@@ -19,9 +19,9 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rf09"></span>RF09 | Editar perfil de clientes | Permitir que clientes possam editar seus dados pessoais registrados em suas próprias contas. | CP3 |
 | <span id="rf10"></span>RF10 | Realizar login de cliente | Permitir que clientes cadastrados acessem o sistema mediante validação de credenciais. | CP3 |
 | <span id="rf11"></span>RF11 | Encerrar sessão de cliente | Permitir que clientes encerrem sua sessão ativa no sistema. | CP3 |
-| <span id="rf12"></span>RF12 | Selecionar pacote de ecoturismo | Permitir que o cliente realize a reserva dos pacotes de ecoturismo selecionados. | CP3 |
-| <span id="rf13"></span>RF13 | Confirmar reserva | Permitir que o cliente revise e confirme os dados da reserva antes do checkout. | CP3 |
-| <span id="rf14"></span>RF14 | Pagar reserva | Permitir que o cliente pague a reserva de pacotes de ecoturismo, confirmando sua participação quando o pagamento for aprovado. | CP3 |
+| <span id="rf12"></span>RF12 | Selecionar pacote de ecoturismo | Permitir que o cliente realize a reserva temporária dos pacotes de ecoturismo selecionados. | CP3 |
+| <span id="rf13"></span>RF13 | Revisar reserva | Permitir que o cliente revise e confirme os dados da reserva antes do checkout. | CP3 |
+| <span id="rf14"></span>RF14 | Pagar reserva | Permitir que o cliente pague a reserva temporária de pacotes de ecoturismo, confirmando sua participação quando o pagamento for aprovado. A reserva será assegurada após o pagamento. | CP3 |
 | <span id="rf15"></span>RF15 | Cadastrar pacotes de ecoturismo | Permitir à equipe do IBRADA cadastrar pacotes de ecoturismo no sistema. | CP3 |
 | <span id="rf16"></span>RF16 | Editar pacotes de ecoturismo | Permitir à equipe do IBRADA editar pacotes de ecoturismo no sistema. | CP3 |
 | <span id="rf17"></span>RF17 | Alterar disponibilidade de pacote de ecoturismo | Permitir que o gestor marque um pacote de ecoturismo como disponível ou indisponível para novas reservas. | CP3 |
@@ -35,7 +35,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rf25"></span>RF25 | Candidatar-se a oportunidade | Permitir que o voluntário autenticado se candidate a uma oportunidade de voluntariado aberta. | CP4 |
 | <span id="rf26"></span>RF26 | Realizar login de voluntário | Permitir que voluntários cadastrados acessem o sistema mediante validação de credenciais. | CP4 |
 | <span id="rf27"></span>RF27 | Encerrar sessão de voluntários | Permitir que voluntários encerrem sua sessão ativa no sistema. | CP4 |
-| <span id="rf28"></span>RF28 | Visualizar candidatos | Permitir que gestores visualizem todos os candidatos a uma oportunidade em funil. | CP4 |
+| <span id="rf28"></span>RF28 | Avaliar candidatos | Permitir que gestores altere o estado da candidatura de todos os candidatos a uma oportunidade, filtrados em funil. | CP4 |
 | <span id="rf29"></span>RF29 | Registrar consentimento de uso de dados | Permitir que o usuário visualize o termo de consentimento (LGPD) no momento do cadastro e o aceite explicitamente, registrando data, hora e versão do termo aceito. | CP3, CP4 |
 | <span id="rf30"></span>RF30 | Configurar preferências de notificação | Permitir que o usuário selecione, edite ou desative os alertas de projetos de seu interesse. | CP5 |
 | <span id="rf31"></span>RF31 | Exibir estatísticas de alcance das notificações | Permitir que o gestor visualize estatísticas de alcance das notificações enviadas. | CP5 |
@@ -45,6 +45,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rf35"></span>RF35 | Enviar resposta de solicitação de parceria | Permitir que o gestor escreva uma resposta à solicitação de parceria pelo sistema, que será enviada de forma automática por email para a empresa candidata. | CP6 |
 | <span id="rf36"></span>RF36 | Compartilhar pacotes | Permitir que o usuário compartilhe o conteúdo de um pacote de ecoturismo selecionado, identificando corretamente o pacote compartilhado. | CP3 |
 | <span id="rf37"></span>RF37 | Enviar notificações automatizadas | Enviar notificações automatizadas para usuários cujas preferências correspondem ao seu assunto. | CP5 |
+| <span id="rf38"></span>RF38 | Alterar disponibilidade de oportunidade de voluntariado | Permitir que o gestor marque uma oportunidade de voluntáriado como aberta ou fechada para novas candidaturas. | CP4 |
 
 ## 8.2 Lista de Regras de Negócio
 
@@ -52,9 +53,12 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | :--- | :--- | :--- | :---: |
 | <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico. | CP2 |
 | <span id="rn02"></span>RN02 | Cadastro de email de usuário. | Cada email registrado pode ter apenas um usuário vinculado a ele. | CP3 |
-| <span id="rn03"></span>RN03 | Pagamento via gateway externo | Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento. | CP3 |
+| <span id="rn03"></span>RN03 | Pagamento via gateway externo | Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento. Isso também significa que reembolso não será realizado de forma automatica pelo sistema. | CP3 |
 | <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.  | CP4 |
 | <span id="rn05"></span>RN05 | Notificações de oportunidades e projetos | Notificações do sistema devem ser enviadas via email. | CP5 |
+| <span id="rn06"></span>RN06 | Status da Reserva | A reserva deve ter o status "Pendente" ao ser criada. Após o realizamento do pagamento, seu status deve ser definido como "Confirmada". | CP3 |
+| <span id="rn07"></span>RN07 | Confirmação da Reserva | Reservas com status "Pendente" devem ter seu status alterado para "Cancelado" após 30 minutos de serem criadas. A reserva deve ser liberada, enquanto que o seu registro será mantido. Se a reserva tiver o status "Confirmada" após a experição do prazo, seu status deve ser mantido. Caso um pacote se torne indisponível, as reservas marcadas como "Pendente" devem ser definidas como "Cancelado". | CP3 |
+| <span id="rn08"></span>RN08 | Alteração de Dados da Reserva | Usuários podem alterar os dados da reserva apenas quando seu status estiver como "Pendente". | CP3 |
 
 ## 8.3 Lista de Requisitos Não Funcionais
 
