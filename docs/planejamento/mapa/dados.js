@@ -140,7 +140,7 @@ window.MAPA_DATA = {
    "tema": "T03",
    "cp": "CP4",
    "rn": [
-    "RN05"
+    "RN02"
    ],
    "rnf": [
     "RNF01",
@@ -195,32 +195,32 @@ window.MAPA_DATA = {
    ]
   },
   "RN02": {
-   "nome": "Cadastro de email de usuário.",
+   "nome": "Cadastro de email de usuário",
    "desc": "Cada email registrado pode ter apenas um usuário vinculado a ele.",
-   "rel": "CP3",
-   "cps": [
-    "CP3"
-   ]
-  },
-  "RN03": {
-   "nome": "Pagamento via gateway externo.",
-   "desc": "Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento.",
    "rel": "CP3",
    "cps": [
     "CP3",
     "CP4"
    ]
   },
+  "RN03": {
+   "nome": "Pagamento via gateway externo",
+   "desc": "Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento.",
+   "rel": "CP3",
+   "cps": [
+    "CP3"
+   ]
+  },
   "RN04": {
-   "nome": "Filtro de candidatos.",
+   "nome": "Filtro de candidatos",
    "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.",
    "rel": "CP4",
    "cps": [
-    "CP5"
+    "CP4"
    ]
   },
   "RN05": {
-   "nome": "Notificações de oportunidades e projetos.",
+   "nome": "Notificações de oportunidades e projetos",
    "desc": "Notificações do sistema devem ser enviadas via email.",
    "rel": "CP5",
    "cps": [
@@ -335,7 +335,7 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.",
     "O sistema deve identificar o tipo de solicitação e o perfil do visitante a partir das respostas e armazenar os dados informados.",
-    "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme RN01 e RN02.",
+    "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme RN01.",
     "O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido."
    ],
    "issue": 58,

@@ -10,10 +10,13 @@ O processo de atualização é aplicado de diferentes formas no decorrer do proj
 
 ## Alterações dos Requisitos
 
+!!! info "Registro de alterações"
+    As tabelas desta página registram a evolução dos requisitos. Para consultar a redação e a numeração vigentes, use o [Catálogo de Requisitos](../documento-visao/8_requisitos.md), especialmente a [lista de regras de negócio](../documento-visao/8_requisitos.md#82-lista-de-regras-de-negocio). Referências anteriores à renumeração devem ser interpretadas no contexto de seu registro.
+
 | User Story | RF Relacionada | Tipo de Alteração | Motivo | Status no MVP |
 | ---------- | -------------- | ----------------- | ------ | ------------- |
 | US24 | RF36 | Nova Adição | Separação da funcionalidade da RF07 entre detalhar dados do pacote (US03) e compartilhar o pacote (US24). | Dentro do MVP |
-| US38 | RF37 | Nova Adição | Especificar funcionalidade de envio automatico de emails, anteriormente apenas declarado na regra de negócio RN05. Não entrou no MVP devido à CP5 não estar no escopo do produto atual. | *Fora do MVP* |
+| US38 | RF37 | Nova Adição | Especificar o envio automático de notificações por correspondência de interesses, desmembrado das regras de negócio na [ata de 08/11](../atas-reuniao/unidade-3/08-11.md#56-priorizacao-moscow-e-modelagem-do-banco-de-dados-voluntariado). Na numeração vigente, [RN05](../documento-visao/8_requisitos.md#rn05) define o canal de envio por e-mail. Não entrou no MVP devido à CP5 não estar no escopo do produto atual. | *Fora do MVP* |
 | US36 | RF32 | Atualização | Especificação do termo "gerenciar" usado na descrição do requisito: uso de críterios para manipular o alcance das notificações. | *Fora do MVP* |
 | US02, US03, US11, US12, US24 | RF06, RF07, RF15, RF17, RF36 | Atualização | Substituição do termo "experiência" por "pacote" em todos os artefatos de ecoturismo, a pedido do cliente ([ata de 11/10](../atas-reuniao/unidade-2/11-10.md)), reforçada nas validações de [08/11](../atas-reuniao/unidade-3/08-11.md) e [15/11](../atas-reuniao/unidade-3/15-11.md). | Dentro do MVP |
 | US30 | RF16 | Remoção do escopo | A edição de pacotes ficou fora do MVP; as alterações serão feitas por substituição do cadastro ([ata de 11/10](../atas-reuniao/unidade-2/11-10.md)). Na validação de [08/11](../atas-reuniao/unidade-3/08-11.md) foi esclarecido que o cliente exclui e recria o pacote, ou a equipe altera direto no banco. | *Fora do MVP* |
