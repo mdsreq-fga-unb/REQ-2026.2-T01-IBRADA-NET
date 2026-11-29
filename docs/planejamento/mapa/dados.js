@@ -830,11 +830,11 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic3",
    "valorNegocio": "4 / 1,72",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como voluntário, quero me candidatar a oportunidades de voluntariado que se encaixem no meu perfil, para que o gestor visualize meu interesse em participar do projeto.",
+   "historia": "Como voluntário, quero me candidatar a oportunidades abertas de voluntariado que se encaixem no meu perfil, para que o gestor visualize meu interesse em participar do projeto.",
    "criterios": [
     "O sistema deve permitir a candidatura apenas a voluntários autenticados, direcionando os demais à página de login.",
     "O sistema deve permitir que o voluntário se candidate a uma oportunidade aberta e registrar a candidatura.",
-    "O sistema deve impedir candidatura duplicada ou para oportunidade encerrada, retornando uma mensagem de erro.",
+    "O sistema deve impedir candidatura duplicada ou para oportunidade fechada, retornando uma mensagem de erro.",
     "O sistema deve exibir uma mensagem de sucesso após o envio da candidatura."
    ],
    "issue": 67,
