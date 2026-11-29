@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowLeft,
@@ -15,6 +15,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { ReservaTimer } from "@/components/reserva-timer";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,6 +31,7 @@ import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 
 export default function PagamentoReservaPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const bookingId = params.id;
   const retornoGateway = searchParams.get("retorno") === "gateway";
@@ -49,6 +51,12 @@ export default function PagamentoReservaPage() {
         const res = forcarSincronizacao
           ? await sincronizarPagamentoReserva(bookingId)
           : await consultarStatusPagamentoReserva(bookingId);
+
+        if (forcarSincronizacao && res.latestPayment?.status === "FAILED") {
+          router.replace(`/reservas/${encodeURIComponent(bookingId)}/erro`);
+          return;
+        }
+
         setBooking(res.booking);
         setPayment(res.latestPayment);
       } catch (e) {
@@ -57,7 +65,7 @@ export default function PagamentoReservaPage() {
         setCarregando(false);
       }
     },
-    [bookingId],
+    [bookingId, router],
   );
 
   useEffect(() => {
@@ -96,18 +104,32 @@ export default function PagamentoReservaPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
         <Link
-          href="/minha-conta"
+          href="/minha-conta#minhas-reservas"
           className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Voltar para Minha Conta
+          Voltar para Minhas Reservas
         </Link>
 
-        <h1 className="font-serif text-3xl font-bold text-foreground sm:text-4xl">
-          Pagamento da Reserva
-        </h1>
+        <div className="mb-8 flex items-center justify-between border-b pb-4">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Passo 3 de 3
+            </span>
+            <h1 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+              Pagamento da Reserva
+            </h1>
+          </div>
+          <div className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
+            <span>1. Dados</span>
+            <span>→</span>
+            <span>2. Revisão</span>
+            <span>→</span>
+            <span className="font-semibold text-primary">3. Pagamento</span>
+          </div>
+        </div>
 
         {carregando ? (
           <div className="mt-8 flex items-center gap-3 rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground">
@@ -115,16 +137,24 @@ export default function PagamentoReservaPage() {
             <span>Consultando status do pagamento no gateway...</span>
           </div>
         ) : erro && !booking ? (
-          <div role="alert" className="mt-8 rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-sm text-destructive">
+          <div
+            role="alert"
+            className="mt-8 rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-sm text-destructive"
+          >
             {erro}
           </div>
         ) : (
           booking && (
-            <div className="mt-8 space-y-6">
+            <div className="space-y-6">
+              <ReservaTimer reserva={booking} />
+
               {/* Banner de Status do Gateway (US10) */}
               {statusPagamento === "PAID" && (
                 <div className="flex items-start gap-3 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-950">
-                  <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-emerald-700" />
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="mt-0.5 size-5 shrink-0 text-emerald-700"
+                  />
                   <div className="space-y-1">
                     <p className="font-semibold">Status do gateway: Aprovado</p>
                     <p className="text-sm">
@@ -135,12 +165,16 @@ export default function PagamentoReservaPage() {
               )}
 
               {statusPagamento === "FAILED" && (
-                <div role="alert" className="flex items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/10 p-5 text-destructive">
+                <div
+                  role="alert"
+                  className="flex items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/10 p-5 text-destructive"
+                >
                   <AlertCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
                   <div className="space-y-1">
                     <p className="font-semibold">Status do gateway: Recusado</p>
                     <p className="text-sm">
-                      {payment?.failureReason ?? "O pagamento foi recusado. Sua vaga ainda não foi confirmada."}
+                      {payment?.failureReason ??
+                        "O pagamento foi recusado. Sua vaga ainda não foi confirmada."}
                     </p>
                   </div>
                 </div>
@@ -161,7 +195,10 @@ export default function PagamentoReservaPage() {
               )}
 
               {erro && (
-                <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
+                <div
+                  role="alert"
+                  className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
+                >
                   {erro}
                 </div>
               )}
@@ -179,7 +216,10 @@ export default function PagamentoReservaPage() {
                   <div>
                     <dt className="text-xs text-muted-foreground">Período</dt>
                     <dd className="font-medium">
-                      {formatarPeriodoExperiencia(booking.experience.startsAt, booking.experience.endsAt)}
+                      {formatarPeriodoExperiencia(
+                        booking.experience.startsAt,
+                        booking.experience.endsAt,
+                      )}
                     </dd>
                   </div>
                   <div>
@@ -189,8 +229,12 @@ export default function PagamentoReservaPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted-foreground">Valor total (pagamento único)</dt>
-                    <dd className="text-lg font-bold text-primary">{booking.totalAmountFormatted}</dd>
+                    <dt className="text-xs text-muted-foreground">
+                      Valor total (pagamento único)
+                    </dt>
+                    <dd className="text-lg font-bold text-primary">
+                      {booking.totalAmountFormatted}
+                    </dd>
                   </div>
                 </dl>
 

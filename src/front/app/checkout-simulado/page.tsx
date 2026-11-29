@@ -57,7 +57,7 @@ export default function CheckoutSimuladoPage() {
       }),
     });
 
-    router.push(`/minha-conta/reservas/${encodeURIComponent(bookingId)}/pagamento?retorno=gateway`);
+    router.push(`/reservas/${encodeURIComponent(bookingId)}/pagamento?retorno=gateway`);
   };
 
   return (

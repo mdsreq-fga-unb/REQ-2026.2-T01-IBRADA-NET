@@ -39,7 +39,6 @@ import { buildWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
-import { criarReserva } from "@/lib/pagamentos";
 import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 
 const ESTILO_DIFICULDADE: Record<NivelDificuldade, string> = {
@@ -89,7 +88,7 @@ export function ExperienciaDetalhe({
   const [notFoundState, setNotFoundState] = useState<boolean>(false);
   const [participantes, setParticipantes] = useState<number>(1);
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, ready } = useAuth();
   const [reservando, setReservando] = useState<boolean>(false);
   const [erroReserva, setErroReserva] = useState<string | null>(null);
 
@@ -243,13 +242,17 @@ export function ExperienciaDetalhe({
       ? "Sem vagas disponíveis"
       : `${vagas} de ${capacidadeTotal} vagas disponíveis`;
 
-  const handleReservar = async (): Promise<void> => {
-    if (!experiencia) return;
-
+  const handleReservar = (): void => {
+    if (!experiencia || indisponivel || !ready) return;
+    const destinoReserva = `/ecoturismo/${encodeURIComponent(experiencia.slug)}/reserva?vagas=${participantesAtivos}`;
     if (!user) {
-      router.push(`/login?next=${encodeURIComponent(`/ecoturismo/${experiencia.slug}`)}`);
+      router.push(
+        `/login?next=${encodeURIComponent(destinoReserva)}&motivo=reserva`,
+      );
       return;
     }
+    router.push(destinoReserva);
+  };
 
     setReservando(true);
     setErroReserva(null);
@@ -704,18 +707,17 @@ export function ExperienciaDetalhe({
                     : "Sem vagas disponíveis"}
                 </button>
               ) : (
-                {erroReserva && (
-                  <p role="alert" className="text-xs font-medium text-destructive">
-                    {erroReserva}
-                  </p>
-                )}
                 <button
                   type="button"
-                  onClick={() => void handleReservar()}
-                  disabled={reservando}
-                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90 disabled:cursor-not-allowed disabled:opacity-60"
+                  disabled={!ready}
+                  onClick={handleReservar}
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90 disabled:cursor-wait disabled:opacity-60"
                 >
-                  {reservando ? "Criando reserva..." : "Reservar vagas"}
+                  {!ready
+                    ? "Verificando sessão..."
+                    : user
+                      ? "Reservar vagas"
+                      : "Entrar para reservar"}
                 </button>
               )}
             </div>

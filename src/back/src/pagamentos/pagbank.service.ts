@@ -102,7 +102,7 @@ export class PagBankService {
    * Suporta PIX, Cartão de Débito e Cartão de Crédito em até 3x sem juros.
    */
   async createRedirectCheckout(input: CriarCheckoutPagBankInput): Promise<CheckoutPagBankResult> {
-    const redirectUrl = `${this.frontendUrl}/minha-conta/reservas/${encodeURIComponent(input.bookingId)}/pagamento?retorno=gateway`;
+    const redirectUrl = `${this.frontendUrl}/reservas/${encodeURIComponent(input.bookingId)}/pagamento?retorno=gateway`;
     const notificationUrl = `${this.backendPublicUrl}/pagamentos/webhook`;
 
     if (this.isMockMode) {

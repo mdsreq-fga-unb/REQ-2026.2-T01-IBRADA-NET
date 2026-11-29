@@ -57,6 +57,10 @@ export async function listarMinhasReservas(): Promise<ReservaResumo[]> {
   return api("/reservas/minhas");
 }
 
+export async function obterReservaPorId(bookingId: string): Promise<ReservaResumo> {
+  return api(`/reservas/${encodeURIComponent(bookingId)}`);
+}
+
 export async function iniciarCheckoutPagBank(bookingId: string): Promise<{
   message: string;
   checkoutUrl: string;

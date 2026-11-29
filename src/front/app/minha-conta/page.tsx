@@ -14,7 +14,12 @@ import {
   Calendar,
   Download,
   ExternalLink,
-  XCircle
+  XCircle,
+  Clock,
+  CreditCard,
+  FileDown,
+  Ticket,
+  Users,
 } from "lucide-react";
 import {
   createPerfilVoluntario,
@@ -42,6 +47,10 @@ import {
 } from "@/lib/pagamentos";
 import { formatarPeriodoExperiencia } from "@/lib/experiencias";
 import { mensagemDeErro } from "@/lib/gestor-oportunidades";
+import {
+  calcularSegundosRestantesReserva,
+  type StatusReserva,
+} from "@/lib/reservas-helpers";
 
 const ROLE_LABELS: Record<Role, string> = {
   CLIENTE: "Cliente IBRADA",
@@ -158,6 +167,7 @@ export default function MinhaConta() {
   const [carregandoReservas, setCarregandoReservas] = useState<boolean>(true);
   const [processandoReservaId, setProcessandoReservaId] = useState<string | null>(null);
   const [avisoReserva, setAvisoReserva] = useState<{ tipo: "sucesso" | "erro"; texto: string } | null>(null);
+  const [filtroReserva, setFiltroReserva] = useState<"TODAS" | StatusReserva>("TODAS");
 
   const carregarReservas = useCallback(async () => {
     try {
@@ -389,119 +399,168 @@ export default function MinhaConta() {
         </div>
       </section>
 
+      
       <section
-        aria-label="Minhas reservas de ecoturismo"
-        className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8"
+        id="minhas-reservas"
+        className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8"
       >
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
-                Minhas reservas de ecoturismo
-              </h2>
-              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                Acompanhe seus pagamentos, baixe comprovantes em PDF ou gerencie cancelamentos.
-              </p>
-            </div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-foreground">
+              Minhas reservas
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Acompanhe suas reservas de ecoturismo, baixe comprovantes em PDF ou gerencie cancelamentos.
+            </p>
+          </div>
+          <Link
+            href="/ecoturismo"
+            className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Explorar pacotes →
+          </Link>
+        </div>
+
+        
+        <div className="mt-5 flex flex-wrap gap-2">
+          {(
+            [
+              { key: "TODAS", label: `Todas (${reservas.length})` },
+              {
+                key: "PENDING",
+                label: `Pendentes (${reservas.filter((r) => r.status === "PENDING").length})`,
+              },
+              {
+                key: "CONFIRMED",
+                label: `Confirmadas (${reservas.filter((r) => r.status === "CONFIRMED").length})`,
+              },
+              {
+                key: "CANCELED",
+                label: `Canceladas (${reservas.filter((r) => r.status === "CANCELED").length})`,
+              },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setFiltroReserva(tab.key)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${filtroReserva === tab.key
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary/60 text-muted-foreground hover:text-foreground"
+                }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {loadingReservas ? (
+          <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+            <Loader2 className="size-4 animate-spin text-primary" />
+            <span>Carregando suas reservas...</span>
+          </div>
+        ) : erroReservas ? (
+          <div
+            role="alert"
+            className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          >
+            <p>{erroReservas}</p>
+            <button
+              type="button"
+              onClick={() => void loadProfile()}
+              className="mt-3 rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold hover:bg-red-100"
+            >
+              Tentar novamente
+            </button>
+          </div>
+        ) : reservas.filter((r) => filtroReserva === "TODAS" || r.status === filtroReserva)
+          .length === 0 ? (
+          <div className="mt-6 rounded-xl border border-dashed border-border p-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              {reservas.length === 0
+                ? "Você ainda não possui reservas registradas."
+                : "Nenhuma reserva encontrada para o filtro selecionado."}
+            </p>
             <Link
               href="/ecoturismo"
-              className="text-sm font-medium text-primary hover:underline"
+              className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Ver pacotes disponíveis
+              Explorar ecoturismo
             </Link>
           </div>
-
-          {avisoReserva && (
-            <div
-              role="status"
-              className={`mt-4 rounded-xl border p-4 text-sm ${
-                avisoReserva.tipo === "sucesso"
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-950"
-                  : "border-destructive/40 bg-destructive/10 text-destructive"
-              }`}
-            >
-              {avisoReserva.texto}
-            </div>
-          )}
-
-          {carregandoReservas ? (
-            <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 aria-hidden="true" className="size-4 animate-spin text-primary" />
-              <span>Carregando suas reservas...</span>
-            </div>
-          ) : reservas.length === 0 ? (
-            <p className="mt-6 text-sm text-muted-foreground">
-              Você ainda não possui reservas de ecoturismo.
-            </p>
-          ) : (
-            <ul className="mt-6 space-y-4">
-              {reservas.map((reserva) => {
-                const ultimoPagamento = reserva.payments[0] ?? null;
-                const pagamentoComprovante =
-                  reserva.payments.find((p) => p.status === "PAID" || p.status === "REFUNDED") ?? null;
-                const ocupada = processandoReservaId === reserva.id;
-
-                const labelStatusReserva =
-                  reserva.status === "CONFIRMED"
-                    ? "Confirmada"
-                    : reserva.status === "PENDING"
-                      ? "Aguardando pagamento"
-                      : "Cancelada";
+        ) : (
+          <ul className="mt-6 divide-y divide-border rounded-xl border border-border">
+            {reservas
+              .filter((res) => filtroReserva === "TODAS" || res.status === filtroReserva)
+              .map((res) => {
+                const minutosRestantes = Math.floor(
+                  calcularSegundosRestantesReserva(res.status, res.expiresAt) / 60,
+                );
+                const pagamentoComprovante = res.payments?.find(
+                  (p) => p.status === "PAID" || p.status === "REFUNDED",
+                );
 
                 return (
                   <li
-                    key={reserva.id}
-                    className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-background p-4 sm:flex-row sm:items-center"
+                    key={res.id}
+                    className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
                   >
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-serif text-base font-bold text-foreground">
-                          {reserva.experience.title}
-                        </span>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                            reserva.status === "CONFIRMED"
-                              ? "bg-emerald-100 text-emerald-900"
-                              : reserva.status === "PENDING"
-                                ? "bg-amber-100 text-amber-900"
-                                : "bg-muted text-muted-foreground"
-                          }`}
-                        >
-                          {labelStatusReserva}
-                        </span>
-                        {ultimoPagamento && (
-                          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
-                            Pagamento: {ultimoPagamento.statusLabel}
+                        {res.status === "CONFIRMED" ? (
+                          <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-semibold text-emerald-900">
+                            Confirmada
+                          </span>
+                        ) : res.status === "PENDING" ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-900">
+                            <Clock className="size-3" />
+                            {minutosRestantes > 0
+                              ? `Pendente (${minutosRestantes} min restantes)`
+                              : "Pendente (expirada)"}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center rounded-full bg-muted px-3 py-0.5 text-xs font-semibold text-muted-foreground">
+                            Cancelada / Expirada
                           </span>
                         )}
+                        <span className="text-xs font-mono text-muted-foreground">
+                          #{res.id}
+                        </span>
                       </div>
 
-                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Calendar aria-hidden="true" className="size-3.5 text-primary" />
-                        <span>
-                          {formatarPeriodoExperiencia(
-                            reserva.experience.startsAt,
-                            reserva.experience.endsAt,
-                          )}
+                      <Link
+                        href={
+                          res.experience?.slug
+                            ? `/ecoturismo/${encodeURIComponent(res.experience.slug)}`
+                            : "/ecoturismo"
+                        }
+                        className="block text-base font-semibold text-foreground hover:text-primary hover:underline"
+                      >
+                        {res.experience.title}
+                      </Link>
+
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="size-3.5 text-primary" />
+                          {formatShortDate(res.experience.startsAt)}
                         </span>
-                        <span>·</span>
-                        <span>
-                          {reserva.seats} {reserva.seats === 1 ? "vaga" : "vagas"}
+                        <span className="inline-flex items-center gap-1">
+                          <Users className="size-3.5 text-primary" />
+                          {res.seats} {res.seats === 1 ? "vaga" : "vagas"}
                         </span>
-                        <span>·</span>
                         <span className="font-semibold text-foreground">
-                          {reserva.totalAmountFormatted}
+                          {res.totalAmountFormatted}
                         </span>
-                      </p>
+                      </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                      {reserva.status === "PENDING" && (
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {res.status === "PENDING" && minutosRestantes > 0 && (
                         <Link
-                          href={`/minha-conta/reservas/${reserva.id}/pagamento`}
-                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-destructive px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-destructive/90"
+                          href={`/reservas/${encodeURIComponent(res.id)}/pagamento`}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
                         >
-                          <ExternalLink aria-hidden="true" className="size-3.5" />
+                          <CreditCard className="size-3.5" />
                           Pagar agora
                         </Link>
                       )}
@@ -509,38 +568,57 @@ export default function MinhaConta() {
                       {pagamentoComprovante && (
                         <button
                           type="button"
-                          disabled={ocupada}
                           onClick={() =>
-                            void handleBaixarComprovante(pagamentoComprovante.id, reserva.id)
+                            void handleBaixarComprovante(
+                              pagamentoComprovante.id,
+                              res.id,
+                            )
                           }
-                          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary disabled:opacity-60"
+                          disabled={baixandoPdfId === pagamentoComprovante.id}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-primary px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary/5 disabled:opacity-50"
                         >
-                          <Download aria-hidden="true" className="size-3.5 text-primary" />
-                          Comprovante (PDF)
+                          <FileDown className="size-3.5" />
+                          {baixandoPdfId === pagamentoComprovante.id
+                            ? "Baixando..."
+                            : "Comprovante (PDF)"}
                         </button>
                       )}
 
-                      {reserva.status !== "CANCELED" && (
+                      {res.status !== "CANCELED" && (
                         <button
                           type="button"
-                          disabled={ocupada}
-                          onClick={() => void handleCancelarReserva(reserva)}
-                          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-destructive/40 px-3.5 py-1.5 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
+                          onClick={() => void handleCancelarReserva(res.id)}
+                          disabled={cancelandoReservaId === res.id}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
                         >
-                          <XCircle aria-hidden="true" className="size-3.5" />
-                          Cancelar
+                          <XCircle className="size-3.5" />
+                          {cancelandoReservaId === res.id
+                            ? "Cancelando..."
+                            : "Cancelar"}
                         </button>
+                      )}
+
+                      {res.status === "CANCELED" && (
+                        <Link
+                          href={
+                            res.experience?.slug
+                              ? `/ecoturismo/${encodeURIComponent(res.experience.slug)}`
+                              : "/ecoturismo"
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
+                        >
+                          Reservar novamente
+                        </Link>
                       )}
                     </div>
                   </li>
                 );
               })}
-            </ul>
-          )}
-        </div>
+          </ul>
+        )}
       </section>
 
-      {/* Conteúdo principal */}
+      
       <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
         {loadingPage && (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card py-16 text-muted-foreground">
@@ -601,6 +679,15 @@ export default function MinhaConta() {
                     >
                       <UserRound className="size-4 text-primary" />
                       <span>Dados pessoais</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#minhas-reservas"
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 font-medium text-foreground transition-colors hover:bg-background/70"
+                    >
+                      <Ticket className="size-4 text-primary" />
+                      <span>Minhas reservas</span>
                     </a>
                   </li>
                   <li>
