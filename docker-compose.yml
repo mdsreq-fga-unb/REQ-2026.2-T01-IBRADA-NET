@@ -58,7 +58,6 @@ services:
       PORT: 3000
       NEXT_PUBLIC_API_URL: "http://localhost:3001"
       NEXT_PUBLIC_TRIAGEM_WHATSAPP: ${NEXT_PUBLIC_TRIAGEM_WHATSAPP:-}
-      NEXT_PUBLIC_IBRADA_INSTAGRAM_URL: ${NEXT_PUBLIC_IBRADA_INSTAGRAM_URL:-}
       WATCHPACK_POLLING: "true"
     volumes:
       - ./src/front:/app
