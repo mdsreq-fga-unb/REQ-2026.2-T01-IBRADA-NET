@@ -1,5 +1,8 @@
 # User Stories do Produto
 
+!!! note "Registro anterior das histórias"
+    Esta página preserva uma versão consolidada anterior. Consulte as [páginas individuais das histórias](../planejamento/rastreabilidade.md) para a rastreabilidade atual e o [catálogo](8_requisitos.md#82-lista-de-regras-de-negocio) para a numeração vigente das regras de negócio.
+
 Este documento apresenta as histórias de usuário do produto, distinguindo as histórias selecionadas para o MVP daquelas planejadas para entregas posteriores. Cada história possui identificação própria, requisito funcional de origem, nome, tema e épico relacionados, além de espaços destinados aos critérios de aceitação e à verificação da Definition of Ready (DoR).
 
 As histórias são declaradas preferencialmente no formato:

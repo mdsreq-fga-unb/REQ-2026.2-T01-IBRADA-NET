@@ -48,6 +48,9 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 
 ## 8.2 Lista de Regras de Negócio
 
+!!! info "Fonte vigente das regras de negócio"
+    Esta seção define a numeração e o significado vigentes das regras. O [backlog](10_backlog.md), as [histórias de usuário](../user-stories/us01.md) e o [mapa de rastreabilidade](../planejamento/rastreabilidade.md) devem referenciar este catálogo. As [alterações](../planejamento/atualizacao.md) e as atas preservam o histórico e não substituem as definições abaixo. RN04 identifica a filtragem de candidatos; RN05 identifica o envio de notificações por e-mail, da CP5, fora do MVP.
+
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |
 | <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico. | CP2 |
@@ -80,13 +83,15 @@ A página [Rastreabilidade](../planejamento/rastreabilidade.md), em *Planejament
 | Contribuição Principal | CP | VN | RFs/RNs | RNFs |
 | --- | --- | --- | --- | --- |
 | OE1 | CP1 | VN01 | RF01, RF02, RF03, RF20, RF04 | RNF01, RNF03, RNF04, RNF06, RNF07, RNF10 |
-| OE1 | CP2 | VN02 | RF05, RN01, RN02 | RNF01, RNF07, RNF09, RNF10 |
-| OE2 | CP3 | VN03 | RF06, RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF36, RF20, RF29, RN03, RN04 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF06, RNF07, RNF08, RNF10 |
-| OE3 | CP4 | VN04 | RF18, RF19, RF20, RF21, RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RN03, RN05 | RNF01, RNF04, RNF07, RNF08, RNF10 |
-| OE2 | CP5 | VN05 | RF30, RF31, RF32, RF37, RN06 | RNF01, RNF06, RNF07, RNF10 |
+| OE1 | CP2 | VN02 | RF05, RN01 | RNF01, RNF07, RNF09, RNF10 |
+| OE2 | CP3 | VN03 | RF06, RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF36, RF20, RF29, RN02, RN03 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF06, RNF07, RNF08, RNF10 |
+| OE3 | CP4 | VN04 | RF18, RF19, RF20, RF21, RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RN02, RN04 | RNF01, RNF04, RNF07, RNF08, RNF10 |
+| OE2 | CP5 | VN05 | RF30, RF31, RF32, RF37, RN05 | RNF01, RNF06, RNF07, RNF10 |
 | OE1 | CP6 | VN06 | RF20, RF33, RF34, RF35 | RNF01, RNF04, RNF07, RNF08, RNF10 |
 
 Os vínculos de RF20 com outras CPs representam dependências de gestão de acesso; sua origem permanece na CP4 e sua implementação dinâmica continua fora do MVP. A presença de RNF06 e RNF10 na matriz geral também não os inclui no MVP, conforme a ata de 11/10.
+
+O vínculo de RN02 com CP4 decorre do cadastro único de clientes e voluntários, validado na [ata de 08/11/2026, seção 5.2](../atas-reuniao/unidade-3/08-11.md#52-telas-de-login-cadastro-geral-e-fluxo-de-autenticacao); sua origem no catálogo permanece na CP3.
 
 <!--
 ## 8.5 Árvore de Rastreabilidade
