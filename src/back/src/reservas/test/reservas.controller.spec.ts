@@ -32,6 +32,7 @@ describe('ReservasController (US08/US09/US10)', () => {
 
     const handlers = [
       'create',
+      'findMinhas',
       'resumo',
       'alterar',
       'confirmar',

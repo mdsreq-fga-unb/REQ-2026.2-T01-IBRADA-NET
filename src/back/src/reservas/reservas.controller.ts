@@ -11,6 +11,7 @@ import {
   Req,
 } from '@nestjs/common';
 import type { AuthenticatedRequest } from '../auth/auth.types.js';
+import { UserRole } from '../user/dto/create-user.dto.js';
 import { CreateReservaDto } from './dto/create-reserva.dto.js';
 import { AlterarReservaDto, ConfirmarReservaDto } from './dto/reservas.dto.js';
 import { PagamentosService } from './pagamentos.service.js';
@@ -34,9 +35,14 @@ export class ReservasController {
     return this.reservas.create(req.user.sub, dto);
   }
 
+  @Get('minhas')
+  async findMinhas(@Req() req: AuthenticatedRequest) {
+    return this.reservas.findByUser(req.user.sub);
+  }
+
   @Get(':id')
   resumo(@Param('id') id: string, @Req() request: AuthenticatedRequest) {
-    return this.reservas.resumo(id, request.user.sub);
+    return this.reservas.resumo(id, request.user.sub, request.user.role === UserRole.GESTOR);
   }
 
   @Patch(':id')
@@ -69,3 +75,4 @@ export class ReservasController {
     return this.reservas.comprovante(id, request.user.sub);
   }
 }
+

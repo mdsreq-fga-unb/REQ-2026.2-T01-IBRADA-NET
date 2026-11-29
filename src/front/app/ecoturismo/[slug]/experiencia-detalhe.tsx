@@ -37,6 +37,8 @@ import {
 } from "@/lib/experiencias";
 import { buildWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/auth-context";
 
 const ESTILO_DIFICULDADE: Record<NivelDificuldade, string> = {
   moderada: "bg-[#f6e7c8] text-[#8a5a14]",
@@ -84,6 +86,8 @@ export function ExperienciaDetalhe({
   const [error, setError] = useState<string | null>(null);
   const [notFoundState, setNotFoundState] = useState<boolean>(false);
   const [participantes, setParticipantes] = useState<number>(1);
+  const router = useRouter();
+  const { user, ready } = useAuth();
 
   const aplicarResultado = useCallback((resultado: ResultadoDetalhe): void => {
     setExperiencia(resultado.experiencia);
@@ -235,9 +239,17 @@ export function ExperienciaDetalhe({
       ? "Sem vagas disponíveis"
       : `${vagas} de ${capacidadeTotal} vagas disponíveis`;
 
-  const mensagemReserva = `Olá! Gostaria de reservar ${participantesAtivos} ${
-    participantesAtivos === 1 ? "vaga" : "vagas"
-  } para "${experiencia.title}" no período ${periodoTexto} (Total: ${precoTotalTexto}).`;
+  const handleReservar = (): void => {
+    if (!experiencia || indisponivel || !ready) return;
+    const destinoReserva = `/ecoturismo/${encodeURIComponent(experiencia.slug)}/reserva?vagas=${participantesAtivos}`;
+    if (!user) {
+      router.push(
+        `/login?next=${encodeURIComponent(destinoReserva)}&motivo=reserva`,
+      );
+      return;
+    }
+    router.push(destinoReserva);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -674,14 +686,18 @@ export function ExperienciaDetalhe({
                     : "Sem vagas disponíveis"}
                 </button>
               ) : (
-                <a
-                  href={buildWhatsAppLink(mensagemReserva)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#e31b1b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c81717]"
+                <button
+                  type="button"
+                  disabled={!ready}
+                  onClick={handleReservar}
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#e31b1b] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c81717] disabled:cursor-wait disabled:opacity-60"
                 >
-                  Reservar vagas
-                </a>
+                  {!ready
+                    ? "Verificando sessão..."
+                    : user
+                      ? "Reservar vagas"
+                      : "Entrar para reservar"}
+                </button>
               )}
             </div>
           </aside>

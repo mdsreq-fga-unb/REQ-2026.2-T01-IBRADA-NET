@@ -1,8 +1,29 @@
 "use client";
 
-import { useState, type SubmitEvent } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState, type SubmitEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import {
+    deveExibirAvisoReserva,
+    resolverDestinoPosLogin,
+} from "@/lib/reservas-helpers";
+
+function AvisoReservaLogin() {
+    const searchParams = useSearchParams();
+    const motivo = searchParams.get("motivo");
+    const next = searchParams.get("next") ?? searchParams.get("redirect");
+
+    if (!deveExibirAvisoReserva(motivo, next)) return null;
+
+    return (
+        <div
+            role="status"
+            className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+        >
+            <strong>Atenção:</strong> Faça login para continuar com a sua reserva de ecoturismo.
+        </div>
+    );
+}
 
 export default function Login() {
     const { login } = useAuth();
@@ -19,9 +40,10 @@ export default function Login() {
         const data = new FormData(e.currentTarget);
         try {
             await login(String(data.get("email")), String(data.get("senha")));
-            // Visitante vindo de uma vaga volta para ela; só aceita caminho interno.
-            const next = new URLSearchParams(window.location.search).get("next");
-            router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
+            // Visitante vindo de uma vaga ou reserva volta para ela; só aceita caminho interno.
+            const params = new URLSearchParams(window.location.search);
+            const rawNext = params.get("next") ?? params.get("redirect");
+            router.push(resolverDestinoPosLogin(rawNext));
         } catch (err) {
             setError(err instanceof Error ? err.message : "Não foi possível entrar. Tente novamente.");
         } finally {
@@ -47,6 +69,9 @@ export default function Login() {
             <div className="mx-auto w-full max-w-md rounded-md border border-gray-300 p-5 sm:p-8 lg:max-w-none lg:p-10">
                 <h1 className="text-xl font-semibold">Entrar na sua conta</h1>
                 <span className="text-sm text-gray-600">Preencha os campos abaixo para acessar sua conta</span>
+                <Suspense fallback={null}>
+                    <AvisoReservaLogin />
+                </Suspense>
                 <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4">
                     <input
                         name="email"

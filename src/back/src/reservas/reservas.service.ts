@@ -145,8 +145,65 @@ export class ReservasService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  async resumo(id: string, userId: string) {
-    return summary(await findOwnedBooking(this.prisma, id, userId));
+  async resumo(id: string, userId: string, isGestor = false) {
+    const booking = await this.prisma.booking.findUnique({
+      where: { id },
+      include: {
+        user: { select: { id: true, name: true, email: true } },
+        experience: {
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            location: true,
+            biome: true,
+            startsAt: true,
+            endsAt: true,
+            meetingPoint: true,
+            meetingTime: true,
+            isAvailable: true,
+            capacity: true,
+            availableSeats: true,
+          },
+        },
+        payments: {
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        },
+      },
+    });
+
+    if (!booking) {
+      throw new NotFoundException('Reserva não encontrada.');
+    }
+
+    if (!isGestor && booking.userId !== userId) {
+      this.logger.warn(
+        `[RNF04] Tentativa de acesso a reserva de terceiros | dataHora=${new Date().toISOString()} | bookingId=${id} | userId=${userId}`,
+      );
+      throw new NotFoundException('Reserva não encontrada.');
+    }
+
+    const now = new Date();
+    const active = booking.status === 'PENDING' && bookingDeadline(booking) > now;
+
+    return {
+      ...booking,
+      totalAmount: Number(booking.totalAmount),
+      totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(booking.totalAmount))),
+      unitAmount: booking.totalAmount.div(booking.seats).toFixed(2),
+      currency: 'BRL',
+      conditions: ['Conclua o pagamento até o fim do prazo para garantir as vagas.'],
+      isExpired: booking.status !== 'CONFIRMED' && bookingDeadline(booking) <= now,
+      canEdit: active && booking.checkoutConfirmedAt === null,
+      payment: booking.payments[0] ? paymentDetails(booking.payments[0]) : null,
+      payments: booking.payments.map((p) => ({
+        ...p,
+        amount: Number(p.amount),
+        amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
+        refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
+        retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
+      })),
+    };
   }
 
   async alterarQuantidade(id: string, userId: string, seats: number, revision: number) {
@@ -539,5 +596,42 @@ export class ReservasService {
       canceledCount: updated.count,
       restoredSeats: seatsToRestore,
     };
+  }
+
+  async findByUser(userId: string) {
+    const bookings = await this.prisma.booking.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+      include: {
+        experience: {
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            location: true,
+            startsAt: true,
+            endsAt: true,
+            meetingPoint: true,
+            meetingTime: true,
+          },
+        },
+        payments: {
+          orderBy: { createdAt: 'desc' },
+        },
+      },
+    });
+
+    return bookings.map((b) => ({
+      ...b,
+      totalAmount: Number(b.totalAmount),
+      totalAmountFormatted: centsToFormattedBrl(decimalStringToCents(String(b.totalAmount))),
+      payments: b.payments.map((p) => ({
+        ...p,
+        amount: Number(p.amount),
+        amountFormatted: centsToFormattedBrl(decimalStringToCents(String(p.amount))),
+        refundedAmount: p.refundedAmount ? Number(p.refundedAmount) : null,
+        retainedAmount: p.retainedAmount ? Number(p.retainedAmount) : null,
+      })),
+    }));
   }
 }
