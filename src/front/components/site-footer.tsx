@@ -13,10 +13,10 @@ export function SiteFooter() {
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4 lg:col-span-1">
-          <div className="flex items-center gap-2.5">
+          <Link href="/" className="flex w-fit items-center gap-2.5" aria-label={`${site.name} – página inicial`}>
             <img src="/logo_retangulo_detalhe.jpg" alt="Logo do IBRADA" width={40} height={40} className="h-15 w-25" />
             {/* <span className="font-serif text-xl font-semibold">{site.name}</span> */}
-          </div>
+          </Link>
           <p className="text-sm leading-relaxed text-primary-foreground/80">
             Organização da Sociedade Civil de Interesse Público (OSCIP) que une direito ambiental, inclusão de
             comunidades e conservação dos biomas brasileiros.
@@ -26,6 +26,11 @@ export function SiteFooter() {
         <div>
           <h2 className="mb-4 font-sans text-sm font-semibold tracking-wide uppercase">Navegação</h2>
           <ul className="flex flex-col gap-2 text-sm text-primary-foreground/80">
+            <li>
+              <Link href="/" className="hover:text-primary-foreground hover:underline">
+                Início
+              </Link>
+            </li>
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-primary-foreground hover:underline">
