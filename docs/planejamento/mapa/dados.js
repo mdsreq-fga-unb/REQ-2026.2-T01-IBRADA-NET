@@ -393,7 +393,9 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve permitir o preenchimento dos dados de identificação e contato da organização e do representante interessado.",
     "O sistema deve disponibilizar uma seção de texto livre para que o usuário possa descrever o tipo de parceria que queira sugerir ou trabalhar.",
-    "Deve haver um botão para enviar a proposta. O botão deve ser bloqueado caso algum campo não seja preenchido (Nome, Responsável, Email e Proposta), com exceção do campo do 'CNPJ' e 'Telefone'."
+    "Deve haver um botão para enviar a proposta. O botão deve ser bloqueado caso algum campo não seja preenchido (Nome, Responsável, Email e Proposta), com exceção do campo do 'CNPJ' e 'Telefone'.",
+    "Caso o registro não consiga ser salvo, o sistema deve informar a falha ao usuário com uma mensagem de erro.",
+    "Ao enviar um registro de parceria, o sistema deve salvá-la no estado de 'Nova'."
    ],
    "feitos": [0, 1],
    "issue": 44,
@@ -416,7 +418,9 @@ window.MAPA_DATA = {
    "historia": "Como gestor do IBRADA, quero visualizar as solicitações de parceria recebidas e suas informações, para organizar sua análise e entrar em contato com os potenciais parceiros.",
    "criterios": [
     "O sistema deve disponibilizar um ambiente com uma lista com as propostas enviadas para os gestores. Deve ser possível selecionar um item da lista para sua própria seção.",
-    "Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta)."
+    "Caso não haver registro, o sistema deve informar que a lista está vazia",
+    "Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta).",
+    "O sistema deve permitir que o gester altere o estado do registro (Nova, Em Análise, Respondida ou Arquivada) da parceria de forma livre."
    ],
    "issue": 45,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45",

@@ -25,9 +25,9 @@ O processo de atualização é aplicado de diferentes formas no decorrer do proj
 | US18 | RF28 | Atualização | Melhor especificação da ação. A descrição anterior focava no funil, que é definido pela RN04, em vez de especificar a ação de alterar o estado dos candidatos.  | Dentro do MVP |
 | US08, US09, US10 | RF12, RF13, RF14 | Atualização | Especificação do momento em que a reserva é gerada, e quando ela é confirmada. | Dentro do MVP |
 | US28 | RF38 | Nova Adição | Criada para garantir que os getores do IBRADA consigam alterar o estado de uma oportunidade de voluntariado. Anteriormente, fazia parte da US31, mas foi separada para ser incluida nesta entrega. | Dentro do MVP |
-| US19 | RF33 | Atualização | Alterações no critérios de aceitação: especificação de quais campos são opcionais. | Dentro do MVP |
 | US08 | RF12 | Atualização | Alteração da história: nesta etapa a vaga do pacote ainda não é assegurada. A descrição anterior contradizia isso. | Dentro do MVP |
 | US16 | RF25 | Refinamento de redação | Alteração do termo "encerrada" para "fechada" utilizado em seu critério de aceitação, para garantir a coerência entre as histórias da CP4. | Dentro do MVP |
+| US19 e US20 | RF33 e RF34 | Atualização | Adição de novos critérios de aceitação para especificar casos de erro, estados do registro de parceria e especicar campos obrigatórios para envio do formulário. | Dentro do MVP |
 
 ## Alterações das Regras de Negócio e dos Requisitos Não Funcionais
 
