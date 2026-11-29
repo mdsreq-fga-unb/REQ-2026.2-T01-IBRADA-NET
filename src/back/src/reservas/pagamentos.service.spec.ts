@@ -10,6 +10,7 @@ describe('PagamentosService.processarWebhook', () => {
   };
   const tx = {
     $queryRaw: vi.fn(),
+    $executeRaw: vi.fn(),
     paymentWebhookEvent: { findUnique: vi.fn(), createMany: vi.fn() },
     payment: { findUnique: vi.fn(), findUniqueOrThrow: vi.fn(), update: vi.fn() },
     booking: { update: vi.fn() },
@@ -20,7 +21,8 @@ describe('PagamentosService.processarWebhook', () => {
   const storedPayment = (expiresAt: Date) => ({
     id: 'payment-1', amount: new Prisma.Decimal('240'), status: 'PENDING',
     booking: {
-      id: 'booking-1', status: 'PENDING', totalAmount: new Prisma.Decimal('240'),
+      id: 'booking-1', experienceId: 'exp-1', seats: 2,
+      status: 'PENDING', totalAmount: new Prisma.Decimal('240'),
       checkoutConfirmedAt: new Date(), createdAt: new Date(), expiresAt,
     },
   });
@@ -46,6 +48,7 @@ describe('PagamentosService.processarWebhook', () => {
       where: { id: 'payment-1' }, data: { status: 'FAILED', paidAt: null },
     });
     expect(tx.booking.update).toHaveBeenCalledWith({ where: { id: 'booking-1' }, data: { status: 'CANCELED' } });
+    expect(tx.$executeRaw).toHaveBeenCalledOnce();
   });
 
   it('não repete as atualizações quando outra entrega já registrou o evento', async () => {
@@ -59,6 +62,7 @@ describe('PagamentosService.processarWebhook', () => {
     tx.payment.findUniqueOrThrow.mockResolvedValue(storedPayment(new Date(0)));
     await expect(service.processarWebhook(event)).resolves.toEqual({ result: 'reconciliation_required' });
     expect(tx.booking.update).toHaveBeenCalledWith({ where: { id: 'booking-1' }, data: { status: 'CANCELED' } });
+    expect(tx.$executeRaw).toHaveBeenCalledOnce();
   });
 
   it('rejeita valor divergente sem registrar o evento', async () => {

@@ -99,10 +99,18 @@ export class PagamentosService {
         data: { status: event.status, paidAt: approved ? new Date(event.occurredAt) : null },
       });
       if (booking.status === 'PENDING') {
+        const nextBookingStatus = approved && activeCheckout ? 'CONFIRMED' : 'CANCELED';
         await tx.booking.update({
           where: { id: booking.id },
-          data: { status: approved && activeCheckout ? 'CONFIRMED' : 'CANCELED' },
+          data: { status: nextBookingStatus },
         });
+        if (nextBookingStatus === 'CANCELED') {
+          await tx.$executeRaw`
+            UPDATE Experiencia
+            SET availableSeats = LEAST(capacity, availableSeats + ${booking.seats})
+            WHERE id = ${booking.experienceId}
+          `;
+        }
       }
       return approved && !activeCheckout ? 'reconciliation_required' : 'processed';
     }, { isolationLevel: 'ReadCommitted' });

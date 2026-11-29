@@ -1,15 +1,39 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Logger,
+  Param,
+  Patch,
+  Post,
+  Request,
+  Req,
+} from '@nestjs/common';
 import type { AuthenticatedRequest } from '../auth/auth.types.js';
+import { CreateReservaDto } from './dto/create-reserva.dto.js';
 import { AlterarReservaDto, ConfirmarReservaDto } from './dto/reservas.dto.js';
 import { PagamentosService } from './pagamentos.service.js';
 import { ReservasService } from './reservas.service.js';
 
 @Controller('reservas')
 export class ReservasController {
+  private readonly logger = new Logger(ReservasController.name);
+
   constructor(
     private readonly reservas: ReservasService,
     private readonly pagamentos: PagamentosService,
   ) {}
+
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  async create(@Request() req: AuthenticatedRequest, @Body() dto: CreateReservaDto) {
+    this.logger.log(
+      `Usuário ${req.user.email} solicitou reserva de ${dto.seats} vaga(s) na experiência ${dto.experienceId} (US08)`,
+    );
+    return this.reservas.create(req.user.sub, dto);
+  }
 
   @Get(':id')
   resumo(@Param('id') id: string, @Req() request: AuthenticatedRequest) {
