@@ -51,7 +51,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |
-| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico. | CP2 |
+| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico baseado em palavras-chave (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais e projetos). | CP2 |
 | <span id="rn02"></span>RN02 | Cadastro de email de usuário. | Cada email registrado pode ter apenas um usuário vinculado a ele. | CP3 |
 | <span id="rn03"></span>RN03 | Pagamento via gateway externo | Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento. Isso também significa que reembolso não será realizado de forma automatica pelo sistema. | CP3 |
 | <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.  | CP4 |
@@ -59,6 +59,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rn06"></span>RN06 | Status da Reserva | A reserva deve ter o status "Pendente" ao ser criada. Após o realizamento do pagamento, seu status deve ser definido como "Confirmada". | CP3 |
 | <span id="rn07"></span>RN07 | Confirmação da Reserva | Reservas com status "Pendente" devem ter seu status alterado para "Cancelado" após 30 minutos de serem criadas. A reserva deve ser liberada, enquanto que o seu registro será mantido. Se a reserva tiver o status "Confirmada" após a experição do prazo, seu status deve ser mantido. Caso um pacote se torne indisponível, as reservas marcadas como "Pendente" devem ser definidas como "Cancelado". | CP3 |
 | <span id="rn08"></span>RN08 | Alteração de Dados da Reserva | Usuários podem alterar os dados da reserva apenas quando seu status estiver como "Pendente". | CP3 |
+| <span id="rn08"></span>RN09 | Dados da Triagem | A triagem deverá armazernar dados de indentificação (nome, telefone e município) e a palavra-chave/departamento (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais e projetos) para serem enviadas ao canal de comunicação do IBRADA, sendo obrigatório o preenchimento desses campos. | CP2|
 
 ## 8.3 Lista de Requisitos Não Funcionais
 

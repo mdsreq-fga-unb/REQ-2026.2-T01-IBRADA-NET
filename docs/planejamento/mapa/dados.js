@@ -67,7 +67,7 @@ window.MAPA_DATA = {
    "tema": "T01",
    "cp": "CP2",
    "rn": [
-    "RN01"
+    "RN01", "RN09"
    ],
    "rnf": [
     "RNF01",
@@ -253,6 +253,14 @@ window.MAPA_DATA = {
    "cps": [
     "CP3"
    ]
+  },
+  "RN09": {
+   "nome": "Dados da Triagem.",
+   "desc": "A triagem deverá armazernar dados de indentificação (nome, telefone e município) e a palavra-chave/departamento (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais e projetos) para serem enviadas ao canal de comunicação do IBRADA, sendo obrigatório o preenchimento desses campos.",
+   "rel": "CP2",
+   "cps": [
+    "CP2"
+   ]
   }
  },
  "rnf": {
@@ -361,9 +369,9 @@ window.MAPA_DATA = {
    "historia": "Como visitante da plataforma, quero responder a um formulário de triagem guiado e simplificado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.",
    "criterios": [
     "O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.",
-    "O sistema deve identificar o tipo de solicitação e o perfil do visitante a partir das respostas e armazenar os dados informados.",
-    "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme RN01 e RN02.",
-    "O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido."
+    "O sistema deve identificar o tipo de solicitação (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais ou projetos) e o perfil do visitante (nome, telefone e estado/município) a partir das respostas e armazenar os dados informados.",
+    "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme RN01.",
+    "O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido. O encaminhamento para WhatsApp não deverá realizado neste caso."
    ],
    "issue": 58,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58",
