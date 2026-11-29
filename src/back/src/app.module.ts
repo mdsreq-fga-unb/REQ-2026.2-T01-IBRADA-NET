@@ -14,6 +14,7 @@ import { FunilModule } from './funil/funil.module.js';
 import { CategoriaModule } from './categoria/categoria.module.js';
 import { CandidaturasModule } from './candidaturas/candidaturas.module.js';
 import { ReservasModule } from './reservas/reservas.module.js';
+import { PagamentosModule } from './pagamentos/pagamentos.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -39,6 +40,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     CategoriaModule,
     CandidaturasModule,
     ReservasModule,
+    PagamentosModule,
   ],
   controllers: [AppController],
   providers: [AppService],

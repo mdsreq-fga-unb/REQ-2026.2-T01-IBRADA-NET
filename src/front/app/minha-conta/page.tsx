@@ -11,6 +11,10 @@ import {
   Loader2,
   LogOut,
   UserRound,
+  Calendar,
+  Download,
+  ExternalLink,
+  XCircle
 } from "lucide-react";
 import {
   createPerfilVoluntario,
@@ -30,6 +34,14 @@ import {
 } from "@/lib/gestor-candidaturas";
 import { consumirRetornoCandidatura } from "@/lib/oportunidades";
 import { VoluntarioFields, validarVoluntario, type VoluntarioFormValues } from "@/components/voluntario-fields";
+import {
+  baixarComprovantePdf,
+  cancelarReserva,
+  listarMinhasReservas,
+  type ReservaResumo,
+} from "@/lib/pagamentos";
+import { formatarPeriodoExperiencia } from "@/lib/experiencias";
+import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 
 const ROLE_LABELS: Record<Role, string> = {
   CLIENTE: "Cliente IBRADA",
@@ -112,7 +124,7 @@ function buildVoluntarioState(profile: UserProfile): VoluntarioFormValues {
 }
 
 export default function MinhaConta() {
-  const { logout, updateSession } = useAuth();
+  const { user, logout, updateSession } = useAuth();
   const router = useRouter();
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -140,6 +152,67 @@ export default function MinhaConta() {
   // Estado de "Minhas candidaturas" (US16 / US18)
   const [candidaturas, setCandidaturas] = useState<MinhaCandidaturaItem[]>([]);
   const [loadingCandidaturas, setLoadingCandidaturas] = useState(false);
+
+
+  const [reservas, setReservas] = useState<ReservaResumo[]>([]);
+  const [carregandoReservas, setCarregandoReservas] = useState<boolean>(true);
+  const [processandoReservaId, setProcessandoReservaId] = useState<string | null>(null);
+  const [avisoReserva, setAvisoReserva] = useState<{ tipo: "sucesso" | "erro"; texto: string } | null>(null);
+
+  const carregarReservas = useCallback(async () => {
+    try {
+      setReservas(await listarMinhasReservas());
+    } catch {
+      // Silencia caso o usuário ainda não tenha reservas ou ocorra falha pontual
+    } finally {
+      setCarregandoReservas(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      void carregarReservas();
+    }
+  }, [user, carregarReservas]);
+
+  const handleBaixarComprovante = async (paymentId: string, bookingId: string) => {
+    setProcessandoReservaId(bookingId);
+    setAvisoReserva(null);
+    try {
+      await baixarComprovantePdf(paymentId, bookingId);
+    } catch (e) {
+      setAvisoReserva({
+        tipo: "erro",
+        texto: mensagemDeErro(e, "Não foi possível baixar o comprovante em PDF."),
+      });
+    } finally {
+      setProcessandoReservaId(null);
+    }
+  };
+
+  const handleCancelarReserva = async (reserva: ReservaResumo) => {
+    const confirmacao =
+      reserva.status === "CONFIRMED"
+        ? "Deseja cancelar esta reserva? Cancelamentos em até 7 dias corridos após o pagamento têm estorno de 100%; após 7 dias, aplica-se retenção de 10% (estorno de 90%)."
+        : "Deseja cancelar esta reserva pendente? As vagas serão liberadas imediatamente.";
+
+    if (!window.confirm(confirmacao)) return;
+
+    setProcessandoReservaId(reserva.id);
+    setAvisoReserva(null);
+    try {
+      const res = await cancelarReserva(reserva.id);
+      setAvisoReserva({ tipo: "sucesso", texto: res.message });
+      await carregarReservas();
+    } catch (e) {
+      setAvisoReserva({
+        tipo: "erro",
+        texto: mensagemDeErro(e, "Não foi possível cancelar a reserva."),
+      });
+    } finally {
+      setProcessandoReservaId(null);
+    }
+  };
 
   const loadProfile = useCallback(async () => {
     setLoadingPage(true);
@@ -313,6 +386,157 @@ export default function MinhaConta() {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Seus dados, voluntariado e pacotes em um só lugar. Uma conta única para todas as suas formas de participar.
           </p>
+        </div>
+      </section>
+
+      <section
+        aria-label="Minhas reservas de ecoturismo"
+        className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8"
+      >
+        <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
+                Minhas reservas de ecoturismo
+              </h2>
+              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                Acompanhe seus pagamentos, baixe comprovantes em PDF ou gerencie cancelamentos.
+              </p>
+            </div>
+            <Link
+              href="/ecoturismo"
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              Ver pacotes disponíveis
+            </Link>
+          </div>
+
+          {avisoReserva && (
+            <div
+              role="status"
+              className={`mt-4 rounded-xl border p-4 text-sm ${
+                avisoReserva.tipo === "sucesso"
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+                  : "border-destructive/40 bg-destructive/10 text-destructive"
+              }`}
+            >
+              {avisoReserva.texto}
+            </div>
+          )}
+
+          {carregandoReservas ? (
+            <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+              <Loader2 aria-hidden="true" className="size-4 animate-spin text-primary" />
+              <span>Carregando suas reservas...</span>
+            </div>
+          ) : reservas.length === 0 ? (
+            <p className="mt-6 text-sm text-muted-foreground">
+              Você ainda não possui reservas de ecoturismo.
+            </p>
+          ) : (
+            <ul className="mt-6 space-y-4">
+              {reservas.map((reserva) => {
+                const ultimoPagamento = reserva.payments[0] ?? null;
+                const pagamentoComprovante =
+                  reserva.payments.find((p) => p.status === "PAID" || p.status === "REFUNDED") ?? null;
+                const ocupada = processandoReservaId === reserva.id;
+
+                const labelStatusReserva =
+                  reserva.status === "CONFIRMED"
+                    ? "Confirmada"
+                    : reserva.status === "PENDING"
+                      ? "Aguardando pagamento"
+                      : "Cancelada";
+
+                return (
+                  <li
+                    key={reserva.id}
+                    className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-background p-4 sm:flex-row sm:items-center"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-serif text-base font-bold text-foreground">
+                          {reserva.experience.title}
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                            reserva.status === "CONFIRMED"
+                              ? "bg-emerald-100 text-emerald-900"
+                              : reserva.status === "PENDING"
+                                ? "bg-amber-100 text-amber-900"
+                                : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          {labelStatusReserva}
+                        </span>
+                        {ultimoPagamento && (
+                          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+                            Pagamento: {ultimoPagamento.statusLabel}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <Calendar aria-hidden="true" className="size-3.5 text-primary" />
+                        <span>
+                          {formatarPeriodoExperiencia(
+                            reserva.experience.startsAt,
+                            reserva.experience.endsAt,
+                          )}
+                        </span>
+                        <span>·</span>
+                        <span>
+                          {reserva.seats} {reserva.seats === 1 ? "vaga" : "vagas"}
+                        </span>
+                        <span>·</span>
+                        <span className="font-semibold text-foreground">
+                          {reserva.totalAmountFormatted}
+                        </span>
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {reserva.status === "PENDING" && (
+                        <Link
+                          href={`/minha-conta/reservas/${reserva.id}/pagamento`}
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-destructive px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-destructive/90"
+                        >
+                          <ExternalLink aria-hidden="true" className="size-3.5" />
+                          Pagar agora
+                        </Link>
+                      )}
+
+                      {pagamentoComprovante && (
+                        <button
+                          type="button"
+                          disabled={ocupada}
+                          onClick={() =>
+                            void handleBaixarComprovante(pagamentoComprovante.id, reserva.id)
+                          }
+                          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary disabled:opacity-60"
+                        >
+                          <Download aria-hidden="true" className="size-3.5 text-primary" />
+                          Comprovante (PDF)
+                        </button>
+                      )}
+
+                      {reserva.status !== "CANCELED" && (
+                        <button
+                          type="button"
+                          disabled={ocupada}
+                          onClick={() => void handleCancelarReserva(reserva)}
+                          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-destructive/40 px-3.5 py-1.5 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
+                        >
+                          <XCircle aria-hidden="true" className="size-3.5" />
+                          Cancelar
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       </section>
 

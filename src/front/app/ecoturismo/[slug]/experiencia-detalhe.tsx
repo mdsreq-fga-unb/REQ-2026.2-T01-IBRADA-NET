@@ -37,6 +37,10 @@ import {
 } from "@/lib/experiencias";
 import { buildWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/auth-context";
+import { criarReserva } from "@/lib/pagamentos";
+import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 
 const ESTILO_DIFICULDADE: Record<NivelDificuldade, string> = {
   moderada: "bg-[#f6e7c8] text-[#8a5a14]",
@@ -84,6 +88,10 @@ export function ExperienciaDetalhe({
   const [error, setError] = useState<string | null>(null);
   const [notFoundState, setNotFoundState] = useState<boolean>(false);
   const [participantes, setParticipantes] = useState<number>(1);
+  const router = useRouter();
+  const { user } = useAuth();
+  const [reservando, setReservando] = useState<boolean>(false);
+  const [erroReserva, setErroReserva] = useState<string | null>(null);
 
   const aplicarResultado = useCallback((resultado: ResultadoDetalhe): void => {
     setExperiencia(resultado.experiencia);
@@ -234,6 +242,28 @@ export function ExperienciaDetalhe({
     : isSoldOut
       ? "Sem vagas disponíveis"
       : `${vagas} de ${capacidadeTotal} vagas disponíveis`;
+
+  const handleReservar = async (): Promise<void> => {
+    if (!experiencia) return;
+
+    if (!user) {
+      router.push(`/login?next=${encodeURIComponent(`/ecoturismo/${experiencia.slug}`)}`);
+      return;
+    }
+
+    setReservando(true);
+    setErroReserva(null);
+    try {
+      const res = await criarReserva({
+        experienceId: experiencia.id,
+        seats: participantesAtivos,
+      });
+      router.push(`/minha-conta/reservas/${res.data.id}/pagamento`);
+    } catch (e) {
+      setErroReserva(mensagemDeErro(e, "Não foi possível iniciar sua reserva."));
+      setReservando(false);
+    }
+  };
 
   const mensagemReserva = `Olá! Gostaria de reservar ${participantesAtivos} ${
     participantesAtivos === 1 ? "vaga" : "vagas"
@@ -674,14 +704,19 @@ export function ExperienciaDetalhe({
                     : "Sem vagas disponíveis"}
                 </button>
               ) : (
-                <a
-                  href={buildWhatsAppLink(mensagemReserva)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90"
+                {erroReserva && (
+                  <p role="alert" className="text-xs font-medium text-destructive">
+                    {erroReserva}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void handleReservar()}
+                  disabled={reservando}
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Reservar vagas
-                </a>
+                  {reservando ? "Criando reserva..." : "Reservar vagas"}
+                </button>
               )}
             </div>
           </aside>
