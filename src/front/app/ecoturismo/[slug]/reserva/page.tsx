@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -8,204 +8,144 @@ import {
   Users,
   Calendar,
   AlertTriangle,
-  UserCheck,
   Plus,
   Minus,
-  Sparkles,
   ArrowRight,
+  Clock,
+  UserRound,
 } from "lucide-react";
+import { ReservaAuthGuard } from "@/components/reserva-auth-guard";
+import { ApiError, getMe, type UserProfile } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
-import { Experiencia, buscarExperienciaPorSlug } from "@/lib/ecoturismo";
 import {
-  Participante,
+  buscarExperienciaPorSlug,
+  calcularPrecoTotalExperiencia,
+  formatarDataCurta,
+  formatarPrecoExperiencia,
+  obterVagasDisponiveis,
+  resolverMetaVisual,
+} from "@/lib/experiencias";
+import type { ExperienciaResponseDto } from "@/types/experiencia";
+import {
+  AVISO_RETENCAO_VAGA,
+  ReservaAcessoNegadoError,
   atualizarDadosReserva,
   criarReserva,
   obterReserva,
 } from "@/lib/reservas";
+import { validarQuantidadeVagas } from "@/lib/reservas-helpers";
 
 function ReservaFormContent() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, ready } = useAuth();
+  const { user } = useAuth();
 
   const reservaIdParam = searchParams.get("reservaId");
+  const vagasParam = Number(searchParams.get("vagas"));
 
-  const [experiencia, setExperiencia] = useState<Experiencia | null>(null);
+  const [experiencia, setExperiencia] = useState<ExperienciaResponseDto | null>(null);
+  const [perfil, setPerfil] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [vagas, setVagas] = useState<number>(1);
-  const [participantes, setParticipantes] = useState<Participante[]>([]);
+  const [acessoNegado, setAcessoNegado] = useState(false);
+
+  const [vagas, setVagas] = useState<number>(
+    Number.isInteger(vagasParam) && vagasParam >= 1 ? vagasParam : 1,
+  );
+  const [vagasOriginaisReserva, setVagasOriginaisReserva] = useState<number | null>(null);
+
   const [erroVagas, setErroVagas] = useState<string>("");
   const [erroForm, setErroForm] = useState<string>("");
   const [submetendo, setSubmetendo] = useState<boolean>(false);
 
-  // Redireciona para /login caso o usuário não esteja autenticado (Critério US08)
   useEffect(() => {
-    if (ready && !user && params?.slug) {
-      const destino = `/ecoturismo/${params.slug}/reserva`;
-      router.push(`/login?redirect=${encodeURIComponent(destino)}`);
-    }
-  }, [user, ready, router, params?.slug]);
-
-  // Carrega a experiência e dados prévios se vier de "Voltar e editar"
-  useEffect(() => {
-    if (!params?.slug) return;
+    if (!params?.slug || !user) return;
+    let ativo = true;
 
     async function carregar() {
-      const exp = await buscarExperienciaPorSlug(params.slug);
-      setExperiencia(exp);
-
-      if (reservaIdParam) {
-        const existente = await obterReserva(reservaIdParam);
-        if (existente) {
-          setVagas(existente.seats);
-          setParticipantes(existente.participantes);
-          setLoading(false);
-          return;
-        }
-      }
-
-      // Inicializa participante 1 com os dados do usuário autenticado
-      if (user) {
-        setParticipantes([
-          {
-            nome: user.name ?? "",
-            documento: "",
-            telefone: "",
-            observacoes: "",
-          },
+      try {
+        const [exp, me] = await Promise.all([
+          buscarExperienciaPorSlug(params.slug),
+          getMe().catch(() => null),
         ]);
-      } else {
-        setParticipantes([
-          {
-            nome: "",
-            documento: "",
-            telefone: "",
-            observacoes: "",
-          },
-        ]);
-      }
+        if (!ativo) return;
 
-      setLoading(false);
-    }
+        setExperiencia(exp);
+        setPerfil(me);
 
-    carregar();
-  }, [params?.slug, reservaIdParam, user]);
+        const vagasDisp = obterVagasDisponiveis(exp);
+        const meta = resolverMetaVisual(exp);
 
-  // Ajusta a lista de participantes quando a quantidade de vagas mudar
-  const alterarQuantidadeVagas = (novaQtd: number) => {
-    if (!experiencia) return;
-
-    // Tratamento de erro de vaga insuficiente (Critério US08)
-    if (novaQtd > experiencia.availableSeats) {
-      setErroVagas(
-        `Vagas insuficientes! Restam apenas ${experiencia.availableSeats} ${
-          experiencia.availableSeats === 1 ? "vaga disponível" : "vagas disponíveis"
-        } para este pacote.`
-      );
-      return;
-    }
-
-    if (novaQtd < 1) {
-      return;
-    }
-
-    setErroVagas("");
-    setVagas(novaQtd);
-
-    setParticipantes((antigos) => {
-      const atualizados = [...antigos];
-      if (novaQtd > antigos.length) {
-        for (let i = antigos.length; i < novaQtd; i++) {
-          atualizados.push({
-            nome: "",
-            documento: "",
-            telefone: "",
-            observacoes: "",
-          });
+        if (reservaIdParam && user) {
+          try {
+            const existente = await obterReserva(reservaIdParam, user.id);
+            if (!ativo) return;
+            if (!existente) {
+              setAcessoNegado(true);
+              setLoading(false);
+              return;
+            }
+            setVagas(existente.seats);
+            setVagasOriginaisReserva(existente.seats);
+          } catch (err) {
+            if (!ativo) return;
+            if (err instanceof ReservaAcessoNegadoError) {
+              setAcessoNegado(true);
+              setLoading(false);
+              return;
+            }
+            setErroForm(
+              err instanceof Error
+                ? err.message
+                : "Não foi possível carregar a reserva para edição.",
+            );
+          }
+        } else if (Number.isInteger(vagasParam) && vagasParam >= 1) {
+          const check = validarQuantidadeVagas(vagasParam, vagasDisp, meta.maxPorReserva);
+          if (!check.ok) {
+            setErroVagas(check.message);
+            setVagas(Math.max(1, Math.min(vagasDisp, meta.maxPorReserva)));
+          }
         }
-      } else if (novaQtd < antigos.length) {
-        return atualizados.slice(0, novaQtd);
-      }
-      return atualizados;
-    });
-  };
-
-  const atualizarCampoParticipante = (
-    index: number,
-    campo: keyof Participante,
-    valor: string
-  ) => {
-    setParticipantes((antigos) => {
-      const clone = [...antigos];
-      clone[index] = { ...clone[index], [campo]: valor };
-      return clone;
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErroForm("");
-
-    if (!user || !experiencia) return;
-
-    // Validação de vagas suficientes no momento da submissão
-    if (vagas > experiencia.availableSeats) {
-      setErroVagas(
-        `Não é possível prosseguir. O número de vagas solicitado (${vagas}) excede a capacidade disponível (${experiencia.availableSeats}).`
-      );
-      return;
-    }
-
-    // Validação dos nomes e documentos obrigatórios de cada participante
-    for (let i = 0; i < participantes.length; i++) {
-      const p = participantes[i];
-      if (!p.nome.trim()) {
-        setErroForm(`Por favor, preencha o nome completo do Participante ${i + 1}.`);
-        return;
-      }
-      if (!p.documento.trim()) {
-        setErroForm(`Por favor, preencha o documento (CPF ou RG) do Participante ${i + 1}.`);
-        return;
+      } catch (err) {
+        if (!ativo) return;
+        setErroForm(
+          err instanceof Error ? err.message : "Não foi possível carregar o pacote.",
+        );
+      } finally {
+        if (ativo) setLoading(false);
       }
     }
 
-    setSubmetendo(true);
+    void carregar();
+    return () => {
+      ativo = false;
+    };
+  }, [params?.slug, reservaIdParam, user, vagasParam]);
 
-    try {
-      let reservaSalva;
-
-      if (reservaIdParam) {
-        reservaSalva = await atualizarDadosReserva(reservaIdParam, vagas, participantes);
-      } else {
-        reservaSalva = await criarReserva({
-          userId: user.id,
-          userName: user.name,
-          userEmail: (user as { email?: string }).email ?? "",
-          experienceId: experiencia.id,
-          experienceSlug: experiencia.slug,
-          experienceTitle: experiencia.title,
-          experienceStartsAt: experiencia.startsAt,
-          experienceEndsAt: experiencia.endsAt,
-          seats: vagas,
-          unitPrice: experiencia.price,
-          participantes,
-        });
-      }
-
-      if (reservaSalva) {
-        router.push(`/reservas/${reservaSalva.id}/confirmacao`);
-      }
-    } catch (err) {
-      setErroForm(err instanceof Error ? err.message : "Erro ao registrar dados da reserva.");
-      setSubmetendo(false);
-    }
-  };
-
-  if (loading || !ready) {
+  if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center text-muted-foreground">
-        Carregando formulário de reserva...
+        Carregando dados da reserva...
+      </div>
+    );
+  }
+
+  if (acessoNegado) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-20 text-center">
+        <h2 className="text-xl font-bold text-foreground">
+          Reserva não encontrada ou sem permissão
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Você só pode editar reservas vinculadas à sua própria conta.
+        </p>
+        <Link
+          href="/minha-conta#minhas-reservas"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
+          Ir para Minhas Reservas
+        </Link>
       </div>
     );
   }
@@ -214,28 +154,103 @@ function ReservaFormContent() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center">
         <h2 className="text-xl font-bold">Experiência não encontrada</h2>
-        <Link href="/ecoturismo" className="mt-4 text-primary underline">
+        <Link href="/ecoturismo" className="mt-4 inline-block text-primary underline">
           Voltar ao catálogo
         </Link>
       </div>
     );
   }
 
-  const esgotado = experiencia.isSoldOut || experiencia.availableSeats <= 0;
-  const valorTotal = vagas * experiencia.price;
+  const meta = resolverMetaVisual(experiencia);
+  const vagasDisponiveis = obterVagasDisponiveis(experiencia);
+  const vagasDisponiveisParaEdicao =
+    vagasDisponiveis + (reservaIdParam ? (vagasOriginaisReserva ?? 0) : 0);
+  const isSoldOut = experiencia.isSoldOut ?? vagasDisponiveis <= 0;
+  const bloqueado =
+    !experiencia.isAvailable || (isSoldOut && !reservaIdParam);
+  const limiteVagasTela = Math.max(
+    1,
+    Math.min(meta.maxPorReserva, vagasDisponiveisParaEdicao),
+  );
 
+  const alterarQuantidadeVagas = (novaQtd: number) => {
+    if (novaQtd < 1) return;
+
+    const validacao = validarQuantidadeVagas(
+      novaQtd,
+      vagasDisponiveisParaEdicao,
+      meta.maxPorReserva,
+    );
+    if (!validacao.ok) {
+      setErroVagas(validacao.message);
+      return;
+    }
+
+    setErroVagas("");
+    setVagas(novaQtd);
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setErroForm("");
+
+    if (!user) return;
+
+    const validacao = validarQuantidadeVagas(
+      vagas,
+      vagasDisponiveisParaEdicao,
+      meta.maxPorReserva,
+    );
+    if (!validacao.ok) {
+      setErroVagas(validacao.message);
+      return;
+    }
+
+    setSubmetendo(true);
+    try {
+      const reservaSalva = reservaIdParam
+        ? await atualizarDadosReserva(
+            reservaIdParam,
+            user.id,
+            vagas,
+            vagasDisponiveisParaEdicao,
+            meta.maxPorReserva,
+          )
+        : await criarReserva(
+            {
+              experience: experiencia,
+              seats: vagas,
+              maxPorReserva: meta.maxPorReserva,
+            },
+            user,
+          );
+
+      router.push(`/reservas/${encodeURIComponent(reservaSalva.id)}/confirmacao`);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) {
+        setErroVagas(err.message);
+      } else {
+        setErroForm(
+          err instanceof Error ? err.message : "Erro ao registrar dados da reserva.",
+        );
+      }
+      setSubmetendo(false);
+    }
+  };
+
+  const unitPrice = experiencia.priceDecimal ?? experiencia.price;
+  const precoUnitarioTexto = formatarPrecoExperiencia(unitPrice);
+  const precoTotalTexto = calcularPrecoTotalExperiencia(unitPrice, vagas);
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      {/* Navegação e breadcrumbs */}
       <Link
-        href={`/ecoturismo/${experiencia.slug}`}
+        href={`/ecoturismo/${encodeURIComponent(experiencia.slug)}`}
         className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="size-4" />
         Voltar para os detalhes do pacote
       </Link>
 
-      {/* Indicador de passos do fluxo */}
       <div className="mb-8 flex items-center justify-between border-b pb-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -254,13 +269,16 @@ function ReservaFormContent() {
         </div>
       </div>
 
-      {/* Alerta caso esteja esgotado */}
-      {esgotado ? (
+      {bloqueado ? (
         <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center">
           <AlertTriangle className="mx-auto size-10 text-red-600 mb-3" />
-          <h2 className="text-lg font-bold text-red-800">Vagas Esgotadas</h2>
+          <h2 className="text-lg font-bold text-red-800">
+            {!experiencia.isAvailable ? "Pacote Indisponível" : "Vagas Esgotadas"}
+          </h2>
           <p className="mt-1 text-sm text-red-700">
-            Lamentamos, mas não há mais vagas disponíveis para esta experiência nesta data.
+            {!experiencia.isAvailable
+              ? "Este pacote está temporariamente pausado para novas reservas."
+              : "Lamentamos, mas não há mais vagas disponíveis para esta experiência."}
           </p>
           <Link
             href="/ecoturismo"
@@ -270,8 +288,8 @@ function ReservaFormContent() {
           </Link>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-8">
-          {/* Card Resumo do Pacote Selecionado */}
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Resumo do Pacote */}
           <div className="rounded-2xl border bg-secondary/30 p-5 sm:p-6">
             <span className="text-xs font-semibold uppercase tracking-wider text-earth">
               Pacote Selecionado
@@ -280,36 +298,70 @@ function ReservaFormContent() {
             <div className="mt-3 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
               <div className="flex items-center gap-1.5">
                 <Calendar className="size-4 text-primary" />
-                <span>
-                  {new Date(experiencia.startsAt).toLocaleDateString("pt-BR", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  })}
-                </span>
+                <span>{formatarDataCurta(experiencia.startsAt)}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Users className="size-4 text-primary" />
                 <span className="font-medium text-emerald-800">
-                  {experiencia.availableSeats} vagas restantes
+                  {vagasDisponiveis} {vagasDisponiveis === 1 ? "vaga restante" : "vagas restantes"}
                 </span>
               </div>
               <div>
-                Valor unitário:{" "}
-                <strong className="text-foreground">
-                  R$ {experiencia.price.toFixed(2).replace(".", ",")}
-                </strong>
+                Valor unitário: <strong className="text-foreground">{precoUnitarioTexto}</strong>
               </div>
             </div>
           </div>
 
-          {/* Seletor de Quantidade de Vagas (Tratamento de vaga insuficiente) */}
+          {/* Titular Autenticado (sem armazenamento extra no navegador, conforme LGPD) */}
+          <section className="rounded-2xl border bg-card p-6 shadow-xs space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <UserRound className="size-5 text-primary" />
+                <h3 className="text-lg font-bold text-foreground">Titular da Reserva</h3>
+              </div>
+              <Link
+                href="/minha-conta#dados-pessoais"
+                className="text-xs font-medium text-primary hover:underline"
+              >
+                Atualizar em Minha Conta
+              </Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 text-sm rounded-xl bg-secondary/30 p-4">
+              <div>
+                <span className="text-xs text-muted-foreground block">Nome completo</span>
+                <span className="font-semibold text-foreground">
+                  {perfil?.name ?? user?.name}
+                </span>
+              </div>
+              {perfil?.email && (
+                <div>
+                  <span className="text-xs text-muted-foreground block">E-mail de contato</span>
+                  <span className="font-medium text-foreground">{perfil.email}</span>
+                </div>
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Por privacidade (LGPD), utilizamos apenas os dados já registrados na sua conta
+              autenticada.
+            </p>
+          </section>
+
+          <section className="rounded-2xl border bg-card p-6 shadow-xs space-y-3">
+            <h3 className="text-lg font-bold text-foreground">Data do Passeio</h3>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Calendar className="size-4 text-primary" />
+              {formatarDataCurta(experiencia.startsAt)}
+            </p>
+          </section>
+
+          {/* Quantidade de Vagas e Tratamento de Vaga Insuficiente */}
           <section className="rounded-2xl border bg-card p-6 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <h3 className="text-lg font-bold text-foreground">Quantidade de Vagas</h3>
                 <p className="text-sm text-muted-foreground">
-                  Selecione quantos participantes participarão deste passeio.
+                  Máximo de {meta.maxPorReserva} participantes por reserva (disponíveis:{" "}
+                  {vagasDisponiveis}).
                 </p>
               </div>
 
@@ -331,7 +383,7 @@ function ReservaFormContent() {
                 <button
                   type="button"
                   onClick={() => alterarQuantidadeVagas(vagas + 1)}
-                  disabled={vagas >= experiencia.availableSeats}
+                  disabled={vagas >= limiteVagasTela}
                   aria-label="Aumentar vagas"
                   className="size-10 rounded-lg border flex items-center justify-center text-foreground hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed"
                 >
@@ -340,125 +392,48 @@ function ReservaFormContent() {
               </div>
             </div>
 
-            {/* Mensagem de Erro de Vaga Insuficiente */}
+            {reservaIdParam && vagasOriginaisReserva !== null && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                As {vagasOriginaisReserva} vaga(s) já reservadas são consideradas ao validar a
+                alteração. O servidor revalida o saldo ao salvar.
+              </p>
+            )}
+
             {erroVagas && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200 flex items-center gap-2">
+              <div
+                role="alert"
+                className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200 flex items-center gap-2"
+              >
                 <AlertTriangle className="size-4 text-red-600 shrink-0" />
                 <span>{erroVagas}</span>
               </div>
             )}
           </section>
 
-          {/* Dados dos Participantes */}
-          <section className="space-y-6">
-            <div>
-              <h3 className="text-lg font-bold text-foreground">
-                Identificação dos Participantes
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Informe os dados de cada pessoa para o seguro obrigatório de atividade e lista de presença.
-              </p>
-            </div>
+          {/* Prazo de retenção descrito no critério de aceitação da US08. */}
+          <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 flex items-start gap-3 text-xs sm:text-sm text-foreground">
+            <Clock className="size-5 text-primary shrink-0 mt-0.5" />
+            <p>{AVISO_RETENCAO_VAGA}</p>
+          </div>
 
-            {participantes.map((part, index) => (
-              <div
-                key={index}
-                className="rounded-2xl border bg-card p-5 sm:p-6 shadow-xs space-y-4"
-              >
-                <div className="flex items-center justify-between border-b pb-3">
-                  <div className="flex items-center gap-2">
-                    <UserCheck className="size-4 text-primary" />
-                    <span className="font-semibold text-foreground">
-                      Participante {index + 1}
-                      {index === 0 && " (Titular da Reserva)"}
-                    </span>
-                  </div>
-                  <span className="text-xs text-muted-foreground">Vaga {index + 1}</span>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="text-xs font-semibold text-foreground block mb-1">
-                      Nome Completo *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Nome completo do participante"
-                      value={part.nome}
-                      onChange={(e) =>
-                        atualizarCampoParticipante(index, "nome", e.target.value)
-                      }
-                      className="w-full rounded-lg border p-2.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-foreground block mb-1">
-                      CPF ou Documento com foto *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="000.000.000-00 ou RG"
-                      value={part.documento}
-                      onChange={(e) =>
-                        atualizarCampoParticipante(index, "documento", e.target.value)
-                      }
-                      className="w-full rounded-lg border p-2.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-foreground block mb-1">
-                      Telefone / WhatsApp de Contato
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="(61) 99999-9999"
-                      value={part.telefone ?? ""}
-                      onChange={(e) =>
-                        atualizarCampoParticipante(index, "telefone", e.target.value)
-                      }
-                      className="w-full rounded-lg border p-2.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-foreground block mb-1">
-                      Restrições alimentares ou observações de saúde (opcional)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Ex: Vegetariano, alérgico a abelhas, asmático..."
-                      value={part.observacoes ?? ""}
-                      onChange={(e) =>
-                        atualizarCampoParticipante(index, "observacoes", e.target.value)
-                      }
-                      className="w-full rounded-lg border p-2.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40"
-                    />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </section>
-
-          {/* Mensagem Geral de Erro do Formulário */}
           {erroForm && (
-            <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200 flex items-center gap-2">
+            <div
+              role="alert"
+              className="rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200 flex items-center gap-2"
+            >
               <AlertTriangle className="size-4 text-red-600 shrink-0" />
               <span>{erroForm}</span>
             </div>
           )}
 
-          {/* Barra de Rodapé com Total e Ação de Avançar */}
+          {/* Barra de Ação */}
           <div className="rounded-2xl border bg-card p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <span className="text-xs text-muted-foreground block">
                 Valor Total ({vagas} {vagas === 1 ? "vaga" : "vagas"})
               </span>
               <span className="text-3xl font-extrabold text-primary font-serif">
-                R$ {valorTotal.toFixed(2).replace(".", ",")}
+                {precoTotalTexto}
               </span>
             </div>
 
@@ -467,7 +442,7 @@ function ReservaFormContent() {
               disabled={submetendo || !!erroVagas}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
             >
-              <span>{submetendo ? "Salvando..." : "Revisar e Confirmar"}</span>
+              <span>{submetendo ? "Reservando..." : "Revisar e Confirmar"}</span>
               <ArrowRight className="size-4" />
             </button>
           </div>
@@ -479,8 +454,10 @@ function ReservaFormContent() {
 
 export default function PaginaReserva() {
   return (
-    <Suspense fallback={<div className="p-12 text-center">Carregando formulário...</div>}>
-      <ReservaFormContent />
-    </Suspense>
+    <ReservaAuthGuard>
+      <Suspense fallback={<div className="p-12 text-center">Carregando formulário...</div>}>
+        <ReservaFormContent />
+      </Suspense>
+    </ReservaAuthGuard>
   );
 }

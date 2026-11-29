@@ -2,6 +2,7 @@
 
 import type React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
@@ -21,6 +22,7 @@ import {
 import { WhatsAppIcon } from "@/components/brand-icons";
 import { CompartilharPacoteButton } from "@/components/compartilhar-pacote-button";
 import { ApiError } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 import {
   buscarExperienciaPorSlug,
   calcularDuracaoTexto,
@@ -76,7 +78,8 @@ export function ExperienciaDetalhe({
 }: {
   slug: string;
 }): React.JSX.Element {
-
+  const router = useRouter();
+  const { user, ready } = useAuth();
   const [experiencia, setExperiencia] = useState<ExperienciaResponseDto | null>(
     null,
   );
@@ -235,9 +238,17 @@ export function ExperienciaDetalhe({
       ? "Sem vagas disponíveis"
       : `${vagas} de ${capacidadeTotal} vagas disponíveis`;
 
-  const mensagemReserva = `Olá! Gostaria de reservar ${participantesAtivos} ${
-    participantesAtivos === 1 ? "vaga" : "vagas"
-  } para "${experiencia.title}" no período ${periodoTexto} (Total: ${precoTotalTexto}).`;
+  const handleReservar = (): void => {
+    if (indisponivel || !ready) return;
+    const destinoReserva = `/ecoturismo/${encodeURIComponent(experiencia.slug)}/reserva?vagas=${participantesAtivos}`;
+    if (!user) {
+      router.push(
+        `/login?next=${encodeURIComponent(destinoReserva)}&motivo=reserva`,
+      );
+      return;
+    }
+    router.push(destinoReserva);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -674,14 +685,18 @@ export function ExperienciaDetalhe({
                     : "Sem vagas disponíveis"}
                 </button>
               ) : (
-                <a
-                  href={buildWhatsAppLink(mensagemReserva)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90"
+                <button
+                  type="button"
+                  disabled={!ready}
+                  onClick={handleReservar}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60"
                 >
-                  Reservar vagas
-                </a>
+                  {!ready
+                    ? "Verificando sessão..."
+                    : user
+                      ? "Reservar vagas"
+                      : "Entrar para reservar"}
+                </button>
               )}
             </div>
           </aside>

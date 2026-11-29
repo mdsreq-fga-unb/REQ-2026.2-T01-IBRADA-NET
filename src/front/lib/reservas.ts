@@ -1,335 +1,404 @@
-import { api } from "./api";
+import { ApiError, api, type AuthUser } from "@/lib/api";
+import { formatarPrecoExperiencia, obterVagasDisponiveis } from "@/lib/experiencias";
+import type { ExperienciaResponseDto } from "@/types/experiencia";
+import {
+  AVISO_RETENCAO_VAGA,
+  RESERVA_EXPIRACAO_MS,
+  calcularSegundosRestantesReserva,
+  construirPayloadCriacaoReserva,
+  estaReservaExpirada,
+  normalizarReservaCriadaApi,
+  normalizarReservaResumoApi,
+  validarQuantidadeVagas,
+  type ComprovanteReservaApiResponse,
+  type CriarReservaApiData,
+  type PagamentoReservaApiResponse,
+  type ReservaResumoApiData,
+  type ReservaResumoNormalizado,
+  type StatusPagamento,
+  type StatusReserva,
+} from "@/lib/reservas-helpers";
 
-export type StatusReserva = "PENDING" | "CONFIRMED" | "CANCELED";
-export type StatusPagamento = "PENDING" | "PAID" | "FAILED";
-
-export type Participante = {
-  nome: string;
-  documento: string; // CPF ou RG
-  telefone?: string;
-  observacoes?: string; // restrições alimentares, necessidades de acessibilidade, etc.
+export type { StatusPagamento, StatusReserva };
+export {
+  AVISO_RETENCAO_VAGA,
+  RESERVA_EXPIRACAO_MS,
+  calcularSegundosRestantesReserva,
+  estaReservaExpirada,
 };
 
-export type Reserva = {
-  id: string;
-  userId: string;
-  userName: string;
-  userEmail: string;
-  experienceId: string;
-  experienceSlug: string;
-  experienceTitle: string;
-  experienceStartsAt: string;
-  experienceEndsAt: string;
-  seats: number;
-  unitPrice: number;
-  totalAmount: number;
-  participantes: Participante[];
-  status: StatusReserva;
-  createdAt: string;
-  expiresAt: string; // 30 minutos a partir da criação
-  isConfirmedByCustomer: boolean;
-  paymentMethod?: "PIX" | "CREDIT_CARD";
-  paymentStatus?: StatusPagamento;
-  transactionId?: string;
-  paidAt?: string;
-  paymentError?: string;
-};
+export class ReservaAcessoNegadoError extends Error {
+  constructor(message = "Reserva não encontrada ou sem permissão de acesso.") {
+    super(message);
+    this.name = "ReservaAcessoNegadoError";
+  }
+}
+
+export type Reserva = ReservaResumoNormalizado;
 
 export type CriarReservaInput = {
-  userId: string;
-  userName: string;
-  userEmail: string;
-  experienceId: string;
-  experienceSlug: string;
-  experienceTitle: string;
-  experienceStartsAt: string;
-  experienceEndsAt: string;
+  experience: ExperienciaResponseDto;
   seats: number;
-  unitPrice: number;
-  participantes: Participante[];
+  maxPorReserva?: number;
 };
 
-export type ProcessarPagamentoInput = {
-  metodo: "PIX" | "CREDIT_CARD";
-  cartao?: {
-    numero: string;
-    nome: string;
-    validade: string;
-    cvv: string;
-    parcelas: number;
-  };
-  simulacaoResultado?: "APROVADO" | "PENDENTE" | "RECUSADO";
-};
+// Contrato retornado por POST /reservas (PR #95 do back-end).
+interface CriarReservaApiResponse {
+  message: string;
+  aviso?: string;
+  data: CriarReservaApiData;
+}
 
-const STORAGE_KEY = "ibrada_reservas_v1";
-const TEMPO_EXPIRACAO_MINUTOS = 30;
+type ReservaResumoApiResponse = ReservaResumoApiData | { data: ReservaResumoApiData };
+type ComprovanteReservaApiEnvelope =
+  | ComprovanteReservaApiResponse
+  | { data: ComprovanteReservaApiResponse };
 
-function lerReservasLocais(): Reserva[] {
-  if (typeof window === "undefined") return [];
+const SESSION_KEY_PREFIX = "ibrada:reservas_sessao:";
+
+type ReservaCache = Pick<Reserva, "id"> &
+  Partial<Pick<Reserva, "experienceSlug" | "experienceEndsAt">>;
+
+function sessionKeyForUser(userId: string): string {
+  return `${SESSION_KEY_PREFIX}${userId}`;
+}
+
+function lerMetadadosCache(value: unknown): ReservaCache | null {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("id" in value) ||
+    typeof value.id !== "string"
+  ) {
+    return null;
+  }
+
+  const cache: ReservaCache = { id: value.id };
+  if ("experienceSlug" in value && typeof value.experienceSlug === "string") {
+    cache.experienceSlug = value.experienceSlug;
+  }
+  if ("experienceEndsAt" in value && typeof value.experienceEndsAt === "string") {
+    cache.experienceEndsAt = value.experienceEndsAt;
+  }
+  return cache;
+}
+
+/**
+ * Guarda somente metadados de apresentação; dados da reserva vêm sempre da API.
+ * A API autenticada continua sendo a fonte de verdade da reserva.
+ */
+function lerReservasSessao(userId: string): ReservaCache[] {
+  if (typeof window === "undefined" || !userId) return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Reserva[]) : [];
+    const raw = sessionStorage.getItem(sessionKeyForUser(userId));
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed
+          .map(lerMetadadosCache)
+          .filter((reserva): reserva is ReservaCache => reserva !== null)
+      : [];
   } catch {
     return [];
   }
 }
 
-function salvarReservasLocais(reservas: Reserva[]): void {
+function salvarReservasSessao(userId: string, reservas: Reserva[]): void {
+  if (typeof window === "undefined" || !userId) return;
+  try {
+    const somenteMetadados = reservas.map(({ id, experienceSlug, experienceEndsAt }) => ({
+      id,
+      experienceSlug,
+      experienceEndsAt,
+    }));
+    sessionStorage.setItem(
+      sessionKeyForUser(userId),
+      JSON.stringify(somenteMetadados),
+    );
+  } catch {
+    // Ignorado quando storage está indisponível
+  }
+}
+
+function salvarReservaSessao(userId: string, reserva: Reserva): void {
+  if (!userId) return;
+  const atuais = lerReservasSessao(userId);
+  const idx = atuais.findIndex((r) => r.id === reserva.id);
+  const metadados: ReservaCache = {
+    id: reserva.id,
+    experienceSlug: reserva.experienceSlug,
+    experienceEndsAt: reserva.experienceEndsAt,
+  };
+  if (idx >= 0) {
+    atuais[idx] = metadados;
+  } else {
+    atuais.unshift(metadados);
+  }
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas));
+    sessionStorage.setItem(sessionKeyForUser(userId), JSON.stringify(atuais));
   } catch {
-    // Ignorado se quota excedida
+    // Ignorado quando storage está indisponível
   }
 }
 
-export function estaExpirada(reserva: Reserva): boolean {
-  if (reserva.status !== "PENDING") return false;
-  const agora = Date.now();
-  const limite = new Date(reserva.expiresAt).getTime();
-  return agora >= limite;
+function reservaExpirada(reserva: Reserva): boolean {
+  return (
+    reserva.isExpired ||
+    estaReservaExpirada(reserva.status, reserva.expiresAt)
+  );
 }
 
-export function calcularSegundosRestantes(reserva: Reserva): number {
-  if (reserva.status !== "PENDING") return 0;
-  const agora = Date.now();
-  const limite = new Date(reserva.expiresAt).getTime();
-  const diferencaSegundos = Math.floor((limite - agora) / 1000);
-  return Math.max(0, diferencaSegundos);
+function obterReservaEmSessao(userId: string, id: string): ReservaCache | undefined {
+  return lerReservasSessao(userId).find((reserva) => reserva.id === id);
 }
 
-export async function criarReserva(input: CriarReservaInput): Promise<Reserva> {
-  const agora = new Date();
-  const expiresAt = new Date(agora.getTime() + TEMPO_EXPIRACAO_MINUTOS * 60 * 1000);
-  const totalAmount = input.seats * input.unitPrice;
+/**
+ * US08: Cria reserva no endpoint POST /reservas com o contrato exato do back-end
+ * ({ experienceId, seats }). Erros de regra de negócio (400/401/404/409) são
+ * sempre propagados ao usuário sem fallback silencioso.
+ */
+export async function criarReserva(
+  input: CriarReservaInput,
+  currentUser: AuthUser,
+): Promise<Reserva> {
+  if (!currentUser?.id) {
+    throw new ReservaAcessoNegadoError("É necessário estar autenticado para reservar.");
+  }
 
-  const novaReserva: Reserva = {
-    id: `res-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
-    userId: input.userId,
-    userName: input.userName,
-    userEmail: input.userEmail,
-    experienceId: input.experienceId,
-    experienceSlug: input.experienceSlug,
-    experienceTitle: input.experienceTitle,
-    experienceStartsAt: input.experienceStartsAt,
-    experienceEndsAt: input.experienceEndsAt,
-    seats: input.seats,
-    unitPrice: input.unitPrice,
-    totalAmount,
-    participantes: input.participantes,
-    status: "PENDING",
-    createdAt: agora.toISOString(),
-    expiresAt: expiresAt.toISOString(),
-    isConfirmedByCustomer: false,
-    paymentStatus: "PENDING",
-  };
+  const availableSeats = obterVagasDisponiveis(input.experience);
+  const validacao = validarQuantidadeVagas(
+    input.seats,
+    availableSeats,
+    input.maxPorReserva ?? 6,
+  );
+  if (!validacao.ok) {
+    throw new Error(validacao.message);
+  }
 
-  // Tenta persistir no backend caso o endpoint /bookings exista
+  const resposta = await api<CriarReservaApiResponse>("/reservas", {
+    method: "POST",
+    body: construirPayloadCriacaoReserva(input.experience.id, input.seats),
+  });
+
+  const reservaReal: Reserva = normalizarReservaCriadaApi(
+    resposta,
+    formatarPrecoExperiencia,
+  );
+  reservaReal.experienceSlug = input.experience.slug;
+  reservaReal.experienceEndsAt = input.experience.endsAt;
+
+  salvarReservaSessao(currentUser.id, reservaReal);
+  return reservaReal;
+}
+
+/**
+ * Obtém a reserva pela API autenticada. O servidor autoriza o acesso e o cache
+ * local só complementa metadados de apresentação que não existem no resumo.
+ */
+export async function obterReserva(
+  id: string,
+  currentUserId: string,
+): Promise<Reserva | null> {
+  if (!currentUserId) {
+    throw new ReservaAcessoNegadoError();
+  }
+
+  const emSessao = obterReservaEmSessao(currentUserId, id);
   try {
-    const doBack = await api<Reserva>("/bookings", {
-      method: "POST",
-      body: {
-        experienceId: input.experienceId,
-        seats: input.seats,
-        participantes: input.participantes,
-      },
-    });
-    if (doBack && doBack.id) {
-      salvarReservaLocalmente({ ...novaReserva, id: doBack.id });
-      return { ...novaReserva, id: doBack.id };
+    const resposta = await api<ReservaResumoApiResponse>(
+      `/reservas/${encodeURIComponent(id)}`,
+    );
+    const bruto = "data" in resposta ? resposta.data : resposta;
+    if (!bruto?.id) {
+      throw new Error("A API retornou um resumo de reserva inválido.");
     }
-  } catch {
-    // Fallback silencioso para armazenamento local consistente
-  }
 
-  salvarReservaLocalmente(novaReserva);
-  return novaReserva;
-}
-
-function salvarReservaLocalmente(reserva: Reserva) {
-  const locais = lerReservasLocais();
-  const index = locais.findIndex((r) => r.id === reserva.id);
-  if (index >= 0) {
-    locais[index] = reserva;
-  } else {
-    locais.unshift(reserva);
-  }
-  salvarReservasLocais(locais);
-}
-
-export async function obterReserva(id: string): Promise<Reserva | null> {
-  // 1. Tenta buscar no backend
-  try {
-    const doBack = await api<Reserva>(`/bookings/${id}`);
-    if (doBack && doBack.id) {
-      salvarReservaLocalmente(doBack);
-      return doBack;
+    const normalizada = normalizarReservaResumoApi(
+      bruto,
+      currentUserId,
+      formatarPrecoExperiencia,
+      emSessao,
+    );
+    salvarReservaSessao(currentUserId, normalizada);
+    return normalizada;
+  } catch (err) {
+    if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+      throw new ReservaAcessoNegadoError();
     }
-  } catch {
-    // Fallback para storage local
+    if (err instanceof ApiError && err.status === 404) {
+      return null;
+    }
+    throw err;
   }
-
-  // 2. Consulta no storage local
-  const locais = lerReservasLocais();
-  const encontrada = locais.find((r) => r.id === id);
-  if (!encontrada) return null;
-
-  // Auto-expiração se passou dos 30 minutos e ainda está pendente
-  if (estaExpirada(encontrada)) {
-    encontrada.status = "CANCELED";
-    salvarReservaLocalmente(encontrada);
-  }
-
-  return encontrada;
 }
 
+/**
+ * Atualiza dados antes da confirmação (US09 "Voltar e editar").
+ */
 export async function atualizarDadosReserva(
   id: string,
-  seats: number,
-  participantes: Participante[],
-): Promise<Reserva | null> {
-  const reserva = await obterReserva(id);
-  if (!reserva) return null;
-
-  reserva.seats = seats;
-  reserva.participantes = participantes;
-  reserva.totalAmount = seats * reserva.unitPrice;
-
-  try {
-    await api<Reserva>(`/bookings/${id}`, {
-      method: "PATCH",
-      body: { seats, participantes },
-    });
-  } catch {
-    // Prossegue com atualização local
+  currentUserId: string,
+  novoSeats: number,
+  availableSeats: number,
+  maxPorReserva = 6,
+): Promise<Reserva> {
+  const reserva = await obterReserva(id, currentUserId);
+  if (!reserva) {
+    throw new ReservaAcessoNegadoError();
   }
 
-  salvarReservaLocalmente(reserva);
-  return reserva;
+  if (reservaExpirada(reserva) || reserva.status === "CANCELED") {
+    throw new Error("Esta reserva expirou ou foi cancelada. Inicie uma nova reserva.");
+  }
+
+  const validacao = validarQuantidadeVagas(novoSeats, availableSeats, maxPorReserva);
+  if (!validacao.ok) {
+    throw new Error(validacao.message);
+  }
+
+  const resposta = await api<ReservaResumoApiResponse>(
+    `/reservas/${encodeURIComponent(id)}`,
+    {
+      method: "PATCH",
+      body: { seats: novoSeats, revision: reserva.revision },
+    },
+  );
+  const bruto = "data" in resposta ? resposta.data : resposta;
+  const normalizada = normalizarReservaResumoApi(
+    bruto,
+    currentUserId,
+    formatarPrecoExperiencia,
+    reserva,
+  );
+  salvarReservaSessao(currentUserId, normalizada);
+  return normalizada;
 }
 
-export async function confirmarReserva(id: string): Promise<Reserva | null> {
-  const reserva = await obterReserva(id);
-  if (!reserva) return null;
+export async function confirmarReserva(
+  id: string,
+  currentUserId: string,
+): Promise<Reserva> {
+  const reserva = await obterReserva(id, currentUserId);
+  if (!reserva) {
+    throw new ReservaAcessoNegadoError();
+  }
 
-  if (estaExpirada(reserva)) {
-    reserva.status = "CANCELED";
-    salvarReservaLocalmente(reserva);
+  if (reservaExpirada(reserva) || reserva.status === "CANCELED") {
     throw new Error("Esta reserva expirou após 30 minutos. Por favor, inicie uma nova reserva.");
   }
 
-  reserva.isConfirmedByCustomer = true;
-
-  try {
-    await api<Reserva>(`/bookings/${id}/confirm`, {
+  const resposta = await api<ReservaResumoApiResponse>(
+    `/reservas/${encodeURIComponent(id)}/confirmar`,
+    {
       method: "POST",
-    });
-  } catch {
-    // Prossegue localmente
-  }
-
-  salvarReservaLocalmente(reserva);
-  return reserva;
+      body: { revision: reserva.revision },
+    },
+  );
+  const bruto = "data" in resposta ? resposta.data : resposta;
+  const confirmada = normalizarReservaResumoApi(
+    bruto,
+    currentUserId,
+    formatarPrecoExperiencia,
+    reserva,
+  );
+  salvarReservaSessao(currentUserId, confirmada);
+  return confirmada;
 }
 
 export async function processarPagamento(
   id: string,
-  input: ProcessarPagamentoInput,
-): Promise<{ reserva: Reserva; status: StatusPagamento; mensagem: string }> {
-  const reserva = await obterReserva(id);
+  currentUserId: string,
+): Promise<{
+  reserva: Reserva;
+  status: StatusPagamento;
+  mensagem: string;
+  checkoutUrl?: string;
+}> {
+  const reserva = await obterReserva(id, currentUserId);
   if (!reserva) {
-    throw new Error("Reserva não encontrada.");
+    throw new ReservaAcessoNegadoError();
   }
 
-  if (estaExpirada(reserva)) {
-    reserva.status = "CANCELED";
-    salvarReservaLocalmente(reserva);
-    throw new Error("Esta reserva expirou após 30 minutos e as vagas foram liberadas.");
+  if (reservaExpirada(reserva) || reserva.status === "CANCELED") {
+    throw new Error("Esta reserva expirou após 30 minutos ou foi cancelada. Inicie uma nova reserva.");
   }
 
-  const resultado = input.simulacaoResultado ?? "APROVADO";
-  const transactionId = `TX-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-
-  reserva.paymentMethod = input.metodo;
-  reserva.transactionId = transactionId;
-
-  if (resultado === "APROVADO") {
-    reserva.status = "CONFIRMED";
-    reserva.paymentStatus = "PAID";
-    reserva.paidAt = new Date().toISOString();
-    delete reserva.paymentError;
-
-    salvarReservaLocalmente(reserva);
-
-    try {
-      await api(`/bookings/${id}/pay`, {
-        method: "POST",
-        body: { status: "PAID", transactionId, method: input.metodo },
-      });
-    } catch {
-      // Ignora erro de rede no mock
-    }
-
-    return {
-      reserva,
-      status: "PAID",
-      mensagem: "Pagamento aprovado com sucesso! Sua vaga no ecoturismo está garantida.",
-    };
+  const pagamento = await api<PagamentoReservaApiResponse>(
+    `/reservas/${encodeURIComponent(id)}/pagamentos`,
+    { method: "POST" },
+  );
+  const atualizada = await obterReserva(id, currentUserId);
+  if (!atualizada) {
+    throw new Error("A reserva não foi encontrada após iniciar o pagamento.");
   }
 
-  if (resultado === "PENDENTE") {
-    reserva.status = "PENDING";
-    reserva.paymentStatus = "PENDING";
-    salvarReservaLocalmente(reserva);
-
-    return {
-      reserva,
-      status: "PENDING",
-      mensagem: "Pagamento em processamento. Aguardando a compensação do PIX.",
-    };
-  }
-
-  // RECUSADO
-  reserva.paymentStatus = "FAILED";
-  reserva.paymentError = "Transação não autorizada pelo emissor do pagamento (Saldo insuficiente ou dados inválidos).";
-  salvarReservaLocalmente(reserva);
+  const paymentStatus =
+    atualizada.paymentStatus === "PAID" || atualizada.paymentStatus === "FAILED"
+      ? atualizada.paymentStatus
+      : pagamento.status;
+  const normalizada: Reserva = {
+    ...atualizada,
+    paymentId: pagamento.paymentId,
+    paymentStatus,
+    checkoutUrl: pagamento.checkoutUrl,
+  };
+  salvarReservaSessao(currentUserId, normalizada);
 
   return {
-    reserva,
-    status: "FAILED",
-    mensagem: reserva.paymentError,
+    reserva: normalizada,
+    status: normalizada.paymentStatus ?? pagamento.status,
+    mensagem:
+      normalizada.paymentStatus === "PAID"
+        ? "O pagamento foi aprovado pelo provedor."
+        : normalizada.paymentStatus === "FAILED"
+          ? "O provedor recusou o pagamento."
+          : "Cobrança iniciada. Aguardando confirmação do provedor.",
+    checkoutUrl: pagamento.checkoutUrl,
   };
 }
 
-export async function expirarReserva(id: string): Promise<Reserva | null> {
-  const reserva = await obterReserva(id);
-  if (!reserva) return null;
-  reserva.status = "CANCELED";
-  salvarReservaLocalmente(reserva);
-  return reserva;
-}
-
-export async function listarMinhasReservas(userId: string): Promise<Reserva[]> {
-  try {
-    const doBack = await api<Reserva[]>("/bookings/my");
-    if (Array.isArray(doBack) && doBack.length > 0) {
-      return doBack;
-    }
-  } catch {
-    // Fallback para storage local
+export async function listarMinhasReservas(currentUserId: string): Promise<Reserva[]> {
+  if (!currentUserId) {
+    throw new ReservaAcessoNegadoError(
+      "É necessário estar autenticado para listar suas reservas.",
+    );
   }
 
-  const locais = lerReservasLocais();
-  // Atualiza expirações
-  const atualizadas = locais.map((r) => {
-    if (r.userId === userId && estaExpirada(r)) {
-      return { ...r, status: "CANCELED" as StatusReserva };
-    }
-    return r;
-  });
-  salvarReservasLocais(atualizadas);
+  const resposta = await api<
+    ReservaResumoApiData[] | { data: ReservaResumoApiData[] }
+  >("/reservas/minhas");
+  const lista = Array.isArray(resposta) ? resposta : resposta.data;
+  if (!Array.isArray(lista)) {
+    throw new Error("A API retornou uma lista de reservas inválida.");
+  }
 
-  return atualizadas
-    .filter((r) => r.userId === userId)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const proprias = lista.map((item) =>
+    normalizarReservaResumoApi(
+      item,
+      currentUserId,
+      formatarPrecoExperiencia,
+      obterReservaEmSessao(currentUserId, item.id),
+    ),
+  );
+  salvarReservasSessao(currentUserId, proprias);
+  return proprias.sort(
+    (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
+  );
+}
+
+export async function obterComprovanteReserva(
+  id: string,
+): Promise<ComprovanteReservaApiResponse> {
+  const resposta = await api<ComprovanteReservaApiEnvelope>(
+    `/reservas/${encodeURIComponent(id)}/comprovante`,
+  );
+  const comprovante = "data" in resposta ? resposta.data : resposta;
+  if (
+    comprovante.bookingStatus !== "CONFIRMED" ||
+    comprovante.payment.status !== "PAID"
+  ) {
+    throw new Error("O comprovante só fica disponível após a aprovação do pagamento.");
+  }
+  return comprovante;
 }
