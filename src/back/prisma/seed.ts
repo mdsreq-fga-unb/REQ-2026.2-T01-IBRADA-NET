@@ -345,7 +345,7 @@ async function main() {
       await prisma.experiencia.upsert({
         where: { slug: experiencia.slug },
         update: {},
-        create: { ...experiencia, startsAt, endsAt, isAvailable: true },
+        create: { ...experiencia, availableSeats: experiencia.capacity, startsAt, endsAt, isAvailable: true },
       });
     }
     console.log(`Experiências de demonstração: ${EXPERIENCIAS_DEMONSTRACAO.length} verificadas/criadas.`);

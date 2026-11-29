@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/brand-icons";
 import { CompartilharPacoteButton } from "@/components/compartilhar-pacote-button";
-import { buttonVariants } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import {
   buscarExperienciaPorSlug,
@@ -679,10 +678,7 @@ export function ExperienciaDetalhe({
                   href={buildWhatsAppLink(mensagemReserva)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-10 w-full bg-accent px-4 text-accent-foreground hover:bg-accent/90",
-                  )}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-destructive/90"
                 >
                   Reservar vagas
                 </a>

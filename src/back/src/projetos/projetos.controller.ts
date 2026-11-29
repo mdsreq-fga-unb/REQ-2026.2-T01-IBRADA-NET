@@ -19,7 +19,10 @@ export class ProjetosController {
 
   constructor(private readonly projetosService: ProjetosService) {}
 
- 
+  /**
+   * GET /projetos — Lista de projetos (gestor autenticado).
+   * Necessário para popular o select de "projeto associado" ao cadastrar oportunidade.
+   */
   @Roles(UserRole.GESTOR)
   @Get()
   async findAll() {
@@ -27,6 +30,9 @@ export class ProjetosController {
     return this.projetosService.findAll();
   }
 
+  /**
+   * GET /projetos/:id — Detalhes de um projeto (gestor autenticado).
+   */
   @Roles(UserRole.GESTOR)
   @Get(':id')
   async findById(@Param('id') id: string) {
@@ -34,6 +40,9 @@ export class ProjetosController {
     return this.projetosService.findById(id);
   }
 
+  /**
+   * POST /projetos — Cadastrar novo projeto (gestor autenticado).
+   */
   @Roles(UserRole.GESTOR)
   @Post()
   @HttpCode(HttpStatus.CREATED)
