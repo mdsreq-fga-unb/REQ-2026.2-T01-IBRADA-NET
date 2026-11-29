@@ -188,7 +188,7 @@ window.MAPA_DATA = {
  "rn": {
   "RN01": {
    "nome": "Redirecionar para atendimento via WhatsApp ou email",
-   "desc": "Usuários devem ser redirecionados para o WhatsApp ou email do IBRADA após responder uma triagem, carregando uma mensagem automática correspondente às respostas fornecidas informando: A palavra-chave (Assunto), nome, número de telefone e município/estado de cada contato .",
+   "desc": "Usuários devem ser redirecionados para o WhatsApp ou email do IBRADA após responder uma triagem, carregando uma mensagem automática correspondente às respostas fornecidas informando: A palavra-chave (Assunto), nome, número de telefone e município/estado de cada contato.",
    "rel": "CP2",
    "cps": [
     "CP2"
@@ -334,8 +334,8 @@ window.MAPA_DATA = {
    "historia": "Como visitante da plataforma, quero responder a um formulário de triagem guiado e simplificado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.",
    "criterios": [
     "O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.",
-    "Ao concluir a triagem, o sistema deve registrar no banco de dados apenas o perfil selecionado, o tipo de solicitação, o departamento de destino e as respostas escolhidas durante a triagem. O nome, o celular e o município/UF informados no formulário de contato devem ser usados exclusivamente para montar a mensagem de WhatsApp, sem serem gravados no banco de dados.",
-    "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp ou ao email do IBRADA, com uma mensagem automática informando: A palavra-chave(Assunto), nome, número de telefone e município/estado de cada contato.",
+    "Ao concluir a triagem, o sistema deve registrar no banco de dados apenas o perfil selecionado, o tipo de solicitação, o departamento de destino e as respostas escolhidas durante a triagem. O nome, o celular e o município/UF informados no formulário de contato devem ser usados exclusivamente para montar a mensagem de WhatsApp ou de e-mail, sem serem gravados no banco de dados.",
+    "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp ou ao email do IBRADA, com uma mensagem automática informando: A palavra-chave (Assunto), nome, número de telefone e município/estado de cada contato.",
     "O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido."
    ],
    "issue": 58,
