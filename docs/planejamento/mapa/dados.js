@@ -195,7 +195,7 @@ window.MAPA_DATA = {
    ]
   },
   "RN02": {
-   "nome": "Cadastro de email de usuário.",
+   "nome": "Cadastro de email de usuário",
    "desc": "Cada email registrado pode ter apenas um usuário vinculado a ele.",
    "rel": "CP3",
    "cps": [
@@ -204,7 +204,7 @@ window.MAPA_DATA = {
    ]
   },
   "RN03": {
-   "nome": "Pagamento via gateway externo.",
+   "nome": "Pagamento via gateway externo",
    "desc": "Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento.",
    "rel": "CP3",
    "cps": [
@@ -212,15 +212,15 @@ window.MAPA_DATA = {
    ]
   },
   "RN04": {
-   "nome": "Filtro de candidatos.",
-   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências anteriores etc.). Essa filtragem deve ser feita de forma automática pelo sistema e deve listar os candidatos em uma classificação disponibilizada para os gestores; a decisão sobre cada candidatura (aprovar, não selecionar ou manter em análise) é tomada manualmente pelo gestor.",
+   "nome": "Filtro de candidatos",
+   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.",
    "rel": "CP4",
    "cps": [
     "CP4"
    ]
   },
   "RN05": {
-   "nome": "Notificações de oportunidades e projetos.",
+   "nome": "Notificações de oportunidades e projetos",
    "desc": "Notificações do sistema devem ser enviadas via email.",
    "rel": "CP5",
    "cps": [

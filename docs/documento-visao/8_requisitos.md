@@ -48,6 +48,9 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 
 ## 8.2 Lista de Regras de Negócio
 
+!!! info "Fonte vigente das regras de negócio"
+    Esta seção define a numeração e o significado vigentes das regras. O [backlog](10_backlog.md), as [histórias de usuário](../user-stories/us01.md) e o [mapa de rastreabilidade](../planejamento/rastreabilidade.md) devem referenciar este catálogo. As [alterações](../planejamento/atualizacao.md) e as atas preservam o histórico e não substituem as definições abaixo. RN04 identifica a filtragem de candidatos; RN05 identifica o envio de notificações por e-mail, da CP5, fora do MVP.
+
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |
 | <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp ou email | O encaminhamento após a triagem deve ser feito via WhatsApp ou email, conforme a [ata de 01/11](../atas-reuniao/unidade-3/01-11.md). | CP2 |
@@ -87,6 +90,8 @@ A página [Rastreabilidade](../planejamento/rastreabilidade.md), em *Planejament
 | OE1 | CP6 | VN06 | RF20, RF33, RF34, RF35 | RNF01, RNF04, RNF07, RNF08, RNF10 |
 
 Os vínculos de RF20 com outras CPs representam dependências de gestão de acesso; sua origem permanece na CP4 e sua implementação dinâmica continua fora do MVP. A presença de RNF06 e RNF10 na matriz geral também não os inclui no MVP, conforme a ata de 11/10.
+
+O vínculo de RN02 com CP4 decorre do cadastro único de clientes e voluntários, validado na [ata de 08/11/2026, seção 5.2](../atas-reuniao/unidade-3/08-11.md#52-telas-de-login-cadastro-geral-e-fluxo-de-autenticacao); sua origem no catálogo permanece na CP3.
 
 <!--
 ## 8.5 Árvore de Rastreabilidade

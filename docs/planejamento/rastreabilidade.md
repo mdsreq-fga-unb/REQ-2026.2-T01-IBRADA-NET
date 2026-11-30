@@ -39,7 +39,7 @@ Navegue pelo caminho **Objetivo → Tema → Épico → User Story**. Clique em 
 
 ## Regras de Negócio e Requisitos Não Funcionais
 
-As regras de negócio e os requisitos não funcionais de cada épico já estão na tabela do [Backlog do Produto](../documento-visao/10_backlog.md), e sua relação com as características de produto está nos catálogos [8.2](../documento-visao/8_requisitos.md#82-lista-de-regras-de-negocio) e [8.3](../documento-visao/8_requisitos.md#83-lista-de-requisitos-nao-funcionais). As User Stories herdam os vínculos do seu épico, e o mapa acima mostra, ao clicar em uma RN ou RNF, quais histórias dependem dela.
+As regras de negócio e os requisitos não funcionais de cada épico já estão na tabela do [Backlog do Produto](../documento-visao/10_backlog.md), e sua relação com as características de produto está nos catálogos [8.2](../documento-visao/8_requisitos.md#82-lista-de-regras-de-negocio) e [8.3](../documento-visao/8_requisitos.md#83-lista-de-requisitos-nao-funcionais). As User Stories herdam os vínculos do seu épico, e o mapa acima mostra, ao clicar em uma RN ou RNF, quais histórias dependem dela. O catálogo é a fonte vigente dos identificadores: RN04 trata da filtragem de candidatos; RN05 trata de notificações por e-mail da CP5 e não se vincula às histórias do MVP. Os dados do mapa devem ser mantidos em conformidade com essa fonte.
 
 ## Situação do MVP
 
