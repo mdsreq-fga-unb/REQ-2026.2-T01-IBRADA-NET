@@ -1,7 +1,7 @@
 # User Stories do Produto
 
-!!! note "Registro anterior das histórias"
-    Esta página preserva uma versão consolidada anterior. Consulte as [páginas individuais das histórias](../planejamento/rastreabilidade.md) para a rastreabilidade atual e o [catálogo](8_requisitos.md#82-lista-de-regras-de-negocio) para a numeração vigente das regras de negócio.
+!!! warning "Registro histórico"
+    Esta página preserva a versão anterior das histórias. A versão vigente dos critérios de aceitação e dos vínculos está no [mapa de rastreabilidade](../planejamento/rastreabilidade.md#mapa-interativo), conforme a [estratégia de atualização](../planejamento/atualizacao.md).
 
 Este documento apresenta as histórias de usuário do produto, distinguindo as histórias selecionadas para o MVP daquelas planejadas para entregas posteriores. Cada história possui identificação própria, requisito funcional de origem, nome, tema e épico relacionados, além de espaços destinados aos critérios de aceitação e à verificação da Definition of Ready (DoR).
 
@@ -39,7 +39,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 - [ ] O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.
 - [ ] O sistema deve identificar o tipo de solicitação e o perfil do visitante a partir das respostas e armazenar os dados informados.
-- [ ] Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme [RN01](8_requisitos.md#rn01) e [RN02](8_requisitos.md#rn02).
+- [ ] Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme [RN01](8_requisitos.md#rn01).
 - [ ] O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido.
 
 ### DoR da história

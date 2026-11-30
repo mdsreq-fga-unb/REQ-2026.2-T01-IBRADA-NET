@@ -21,6 +21,7 @@ services:
 
   back:
     container_name: ibrada_backend
+    command: ["npm", "run", "start:dev", "--", "--path", "tsconfig.docker.json"]
     build:
       context: ./src/back
       dockerfile: Dockerfile
@@ -33,6 +34,7 @@ services:
       OBSERVE_APP_KEY: ${OBSERVE_APP_KEY:-}
       OBSERVE_APP_SECRET: ${OBSERVE_APP_SECRET:-}
       JWT_SECRET: ${JWT_SECRET:-}
+      PAYMENT_FAKE_WEBHOOK_SECRET: ${PAYMENT_FAKE_WEBHOOK_SECRET:-}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
       GESTOR_EMAIL: ${GESTOR_EMAIL:-}
       GESTOR_PASSWORD: ${GESTOR_PASSWORD:-}
@@ -40,6 +42,7 @@ services:
     volumes:
       - ./src/back:/app
       - /app/node_modules
+      - /app/dist
     depends_on:
       db:
         condition: service_healthy
@@ -55,6 +58,7 @@ services:
     environment:
       PORT: 3000
       NEXT_PUBLIC_API_URL: "http://localhost:3001"
+      NEXT_PUBLIC_TRIAGEM_WHATSAPP: ${NEXT_PUBLIC_TRIAGEM_WHATSAPP:-}
       WATCHPACK_POLLING: "true"
     volumes:
       - ./src/front:/app

@@ -4,11 +4,11 @@ As regras de negócio desta página referenciam a [fonte vigente no Catálogo de
 
 | Tema do Produto | ID Épico | Nome do Épico | Escopo de Entrega | Histórias no MVP | Histórias Fora do MVP (Backlog Futuro) | Regras de Negócio | Requisitos Não Funcionais |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **T01** — Atendimento e Triagem | EP01 | Triagem e direcionamento | **MVP** | [US01](../planejamento/rastreabilidade.md#mapa-interativo) | — | RN01, RN02 | RNF01, RNF07, RNF09 |
-| **T02** — Ecoturismo e Reservas | EP02 | Descoberta de experiências e pacotes | **MVP** | [US02](../planejamento/rastreabilidade.md#mapa-interativo), [US03](../planejamento/rastreabilidade.md#mapa-interativo), [US24](../planejamento/rastreabilidade.md#mapa-interativo) | — | — | RNF01, RNF03, RNF07 |
+| **T01** — Atendimento e Triagem | EP01 | Triagem e direcionamento | **MVP** | [US01](../planejamento/rastreabilidade.md#mapa-interativo) | — | [RN01](8_requisitos.md#rn01) | RNF01, RNF07, RNF09 |
+| **T02** — Ecoturismo e Reservas | EP02 | Descoberta de pacotes | **MVP** | [US02](../planejamento/rastreabilidade.md#mapa-interativo), [US03](../planejamento/rastreabilidade.md#mapa-interativo), [US24](../planejamento/rastreabilidade.md#mapa-interativo) | — | — | RNF01, RNF03, RNF07 |
 | **T02** — Ecoturismo e Reservas | EP03 | Conta do cliente | **MVP** | [US04](../planejamento/rastreabilidade.md#mapa-interativo), [US05](../planejamento/rastreabilidade.md#mapa-interativo), [US06](../planejamento/rastreabilidade.md#mapa-interativo), [US07](../planejamento/rastreabilidade.md#mapa-interativo), [US23](../planejamento/rastreabilidade.md#mapa-interativo) | — | [RN02](8_requisitos.md#rn02) | RNF01, RNF04, RNF08 |
 | **T02** — Ecoturismo e Reservas | EP04 | Reserva e pagamento | **MVP** | [US08](../planejamento/rastreabilidade.md#mapa-interativo), [US09](../planejamento/rastreabilidade.md#mapa-interativo), [US10](../planejamento/rastreabilidade.md#mapa-interativo) | — | [RN03](8_requisitos.md#rn03) | RNF01, RNF02, RNF04, RNF05, RNF08 |
-| **T02** — Ecoturismo e Reservas | EP05 | Gestão de experiências e pacotes | **Parcial no MVP** | [US11](../planejamento/rastreabilidade.md#mapa-interativo), [US12](../planejamento/rastreabilidade.md#mapa-interativo) | [US30](../user-stories/fora-do-mvp.md#us30-editar-pacotes-de-ecoturismo) | — | RNF01, RNF04 |
+| **T02** — Ecoturismo e Reservas | EP05 | Gestão de pacotes | **Parcial no MVP** | [US11](../planejamento/rastreabilidade.md#mapa-interativo), [US12](../planejamento/rastreabilidade.md#mapa-interativo) | [US30](../user-stories/fora-do-mvp.md#us30-editar-pacotes-de-ecoturismo) | — | RNF01, RNF04 |
 | **T03** — Voluntariado | EP06 | Conta e perfil do voluntário | **Parcial no MVP** | [US15](../planejamento/rastreabilidade.md#mapa-interativo), [US17](../planejamento/rastreabilidade.md#mapa-interativo), [US22](../planejamento/rastreabilidade.md#mapa-interativo), [US23](../planejamento/rastreabilidade.md#mapa-interativo) | [US33](../user-stories/fora-do-mvp.md#us33-editar-perfil-de-voluntario) | [RN02](8_requisitos.md#rn02) | RNF01, RNF04, RNF08 |
 | **T03** — Voluntariado | EP07 | Descoberta e candidatura | **MVP** | [US14](../planejamento/rastreabilidade.md#mapa-interativo), [US16](../planejamento/rastreabilidade.md#mapa-interativo), [US21](../planejamento/rastreabilidade.md#mapa-interativo) | — | — | RNF01, RNF04, RNF07, RNF08 |
 | **T03** — Voluntariado | EP08 | Gestão de oportunidades e candidatos | **Parcial no MVP** | [US13](../planejamento/rastreabilidade.md#mapa-interativo), [US18](../planejamento/rastreabilidade.md#mapa-interativo) | [US31](../user-stories/fora-do-mvp.md#us31-editar-oportunidade-de-voluntariado) | [RN04](8_requisitos.md#rn04) | RNF01, RNF04, RNF08 |
@@ -67,6 +67,9 @@ As políticas de entrada e saída do fluxo de desenvolvimento são mantidas sepa
 Essa separação evita utilizar a DoR ou a DoD como substitutas dos critérios de aceitação específicos de cada história.
 
 ## 10.2 Priorização do backlog e MVP
+
+!!! info "Situação do MVP"
+    O que foi efetivamente integrado e demonstrado em cada momento está em [Situação do MVP](../planejamento/rastreabilidade.md#situacao-do-mvp).
 
 ### 10.2.1 Critérios usados
 
@@ -250,7 +253,7 @@ Como os RNFs não são posicionados individualmente na matriz 4 × 4 (Seção 10
 | --- | --- | --- | --- |
 | [RNF01](8_requisitos.md#rnf01) | Responsividade da interface | **Exigido no MVP (Obrigatório)** | Aplicável transversalmente a todas as telas dos épicos do MVP (`EP01` a `EP09`). |
 | [RNF02](8_requisitos.md#rnf02) | Integridade transacional | **Exigido no MVP (Associado)** | Aplicável ao fluxo de reserva e pagamento (`EP04` — `US08` a `US10`), garantindo transações ACID e prevenção de *overbooking*. |
-| [RNF03](8_requisitos.md#rnf03) | Desempenho do catálogo | **Exigido no MVP (Parcial / Associado)** | Exigido no MVP para o catálogo de experiências de ecoturismo (`EP02` — `US02`); a parcela referente às listagens públicas de projetos acompanha a evolução de `T05`. |
+| [RNF03](8_requisitos.md#rnf03) | Desempenho do catálogo | **Exigido no MVP (Parcial / Associado)** | Exigido no MVP para o catálogo de pacotes de ecoturismo (`EP02` — `US02`); a parcela referente às listagens públicas de projetos acompanha a evolução de `T05`. |
 | [RNF04](8_requisitos.md#rnf04) | Autenticação e autorização | **Exigido no MVP (Obrigatório)** | Exigido nas rotas autenticadas e administrativas do MVP (`EP03`, `EP05`, `EP06`, `EP07`, `EP08` e `EP09`), negando acesso sem papel de Gestor e registrando tentativas indevidas. |
 | [RNF05](8_requisitos.md#rnf05) | Integração Externa | **Exigido no MVP (Associado)** | Aplicável ao pagamento online (`EP04` — `US10`), garantindo processamento idempotente de *webhooks* e atualização do status da reserva. |
 | [RNF06](8_requisitos.md#rnf06) | Capacidade e desempenho sob carga | **Para evolução (Pós-MVP)** | Suporte formal a 200 usuários simultâneos e testes de carga dedicados em homologação postergados para ciclos de evolução, conforme o crescimento de uso e decisão da ata de 11/10. |

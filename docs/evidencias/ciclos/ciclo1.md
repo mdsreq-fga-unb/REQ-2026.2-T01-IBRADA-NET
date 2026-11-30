@@ -1,3 +1,17 @@
+# Resumo do Incremento 1
+
+**Ciclo 4 · 21/10 – 01/11** · Planejamento no [cronograma](../../documento-visao/6_cronograma.md#ic1)
+
+!!! info "Adaptação do processo"
+    A [estratégia](../../documento-visao/4_estrategias.md) prevê ao menos um incremento integrado e demonstrável por ciclo. O Incremento 1 foi uma exceção: o ciclo foi dedicado a preparar os requisitos para a construção, prototipar os fluxos e modelar o banco de dados, e **não produziu funcionalidade integrada**. A adaptação foi necessária porque a construção dependia de protótipos validados (critério da DoR). A primeira entrega integrada ocorreu no [Incremento 2](ciclo2.md).
+
+| Item | Registro |
+|-|-|
+| Escopo assumido | Protótipos de baixa e média fidelidade dos fluxos de ecoturismo, voluntariado, parcerias, triagem e formulários; modelo do banco de dados. |
+| Resultado demonstrado | Protótipos validados com ressalvas na sessão de [01/11](../../atas-reuniao/unidade-3/01-11.md). |
+| Funcionalidade integrada | Nenhuma. |
+| Itens transportados | Ajustes visuais pedidos em 01/11 (vermelho institucional, logomarca) e estudo de integração com o Supertur. |
+
 ## Protótipos Iniciais
 
 As primeiras representações visuais do produto foram desenvolvidas durante o ciclo do Incremento 1 e serviram de base para a estrutura visual e os fluxos do produto. As imagens a seguir foram exibidas ao cliente com o objetivo de validar os fluxos de operações; no entanto, devido à dificuldade de entendimento desses protótipos simplificados, as validações foram realizadas com os protótipos de média fidelidade exibidos no [mapa de rastreabilidade](../planejamento/rastreabilidade.md#mapa-interativo), onde a estrutura visual do site e os fluxos de atividades são mais evidentes.

@@ -53,10 +53,10 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |
-| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico. | CP2 |
+| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp ou email | O encaminhamento após a triagem deve ser feito via WhatsApp ou email, conforme a [ata de 01/11](../atas-reuniao/unidade-3/01-11.md). | CP2 |
 | <span id="rn02"></span>RN02 | Cadastro de email de usuário. | Cada email registrado pode ter apenas um usuário vinculado a ele. | CP3 |
 | <span id="rn03"></span>RN03 | Pagamento via gateway externo | Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento. | CP3 |
-| <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.  | CP4 |
+| <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências anteriores etc.). Essa filtragem deve ser feita de forma automática pelo sistema e deve listar os candidatos em uma classificação disponibilizada para os gestores; a decisão sobre cada candidatura (aprovar, não selecionar ou manter em análise) é tomada manualmente pelo gestor.  | CP4 |
 | <span id="rn05"></span>RN05 | Notificações de oportunidades e projetos | Notificações do sistema devem ser enviadas via email. | CP5 |
 
 ## 8.3 Lista de Requisitos Não Funcionais
@@ -65,7 +65,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | --- | --- | --- | --- | --- |
 | <span id="rnf01"></span>RNF01 | Responsividade da interface | A interface do sistema deve preservar a usabilidade e adaptar os componentes visuais para resoluções de desktops, laptops, tablets e dispositivos móveis (smartphones). | Usabilidade | Transversal (Todas as CPs) |
 | <span id="rnf02"></span>RNF02 | Integridade transacional |O sistema deve garantir transações ACID e impedir reservas concorrentes para a mesma vaga, evitando overbooking.| Confiabilidade | CP3 |
-| <span id="rnf03"></span>RNF03 | Desempenho do catálogo | As listagens de projetos e do catálogo de experiências devem carregar em até 3 segundos, em pelo menos 95% das medições, com conexão de 15 Mbps ou mais e com até 50 usuários simultâneos.| Performance | CP1, CP3 |
+| <span id="rnf03"></span>RNF03 | Desempenho do catálogo | As listagens de projetos e do catálogo de pacotes devem carregar em até 3 segundos, em pelo menos 95% das medições, com conexão de 15 Mbps ou mais e com até 50 usuários simultâneos.| Performance | CP1, CP3 |
 | <span id="rnf04"></span>RNF04 | Autenticação e autorização | O sistema deve negar acesso por padrão a usuários não autenticados ou sem papel de Gestor e registrar em log do sistema as tentativas de acesso não autorizado às rotas de gerenciamento, com data/hora e rota acessada. | Segurança | Transversal (CP1, CP3, CP4, CP6) |
 | <span id="rnf05"></span>RNF05 | Integração Externa |O sistema deve receber as notificações de pagamento do provedor externo e atualizar o status da reserva correspondente, sem processá-las em duplicidade.|(+Interfaces/Confiabilidade)| CP3 |
 | <span id="rnf06"></span>RNF06 | Capacidade e desempenho sob carga | O sistema deve suportar 200 usuários simultâneos ativos (navegando, reservando ou preenchendo formulários), com tempo de resposta ≤ 3s para 95% das requisições e taxa de erro ≤ 2% (respostas 5xx ou timeout), medidos em teste de carga de 10 minutos em ambiente de homologação. | Performance | CP1, CP3, CP5 |
