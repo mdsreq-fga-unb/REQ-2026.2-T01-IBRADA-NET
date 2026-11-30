@@ -143,7 +143,144 @@ describe('PagBankService (Checkout v4 & Webhooks)', () => {
     });
   });
 
-  it('valida assinatura SHA-256 x-authenticity-token quando PAGBANK_WEBHOOK_VERIFY=true', () => {
+  it('usa charges embutidas em orders[] sem chamar /orders/{id} e prioriza charge paga', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        id: 'CHEC_EMBEDDED',
+        reference_id: 'book-embedded',
+        status: 'INACTIVE',
+        orders: [
+          {
+            id: 'ORDE_EMBEDDED',
+            charges: [
+              {
+                id: 'CHAR_DECLINED',
+                status: 'DECLINED',
+                payment_response: { message: 'Cartão recusado' },
+              },
+              {
+                id: 'CHAR_PAID',
+                status: 'PAID',
+                payment_method: { type: 'CREDIT_CARD', installments: 3 },
+              },
+            ],
+          },
+        ],
+      }),
+    });
+
+    const status = await service.fetchCheckoutStatus('CHEC_EMBEDDED');
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(status).toMatchObject({
+      status: PaymentStatus.PAID,
+      chargeId: 'CHAR_PAID',
+      checkoutId: 'CHEC_EMBEDDED',
+      bookingId: 'book-embedded',
+      method: 'CREDIT_CARD',
+      installments: 3,
+      failureReason: undefined,
+    });
+  });
+
+  it('recorre ao corpo do checkout quando GET /orders/{id} retorna !ok', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          id: 'CHEC_FALLBACK',
+          reference_id: 'book-fallback',
+          status: 'EXPIRED',
+          orders: [{ id: 'ORDE_ERR' }],
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 502,
+      });
+
+    const status = await service.fetchCheckoutStatus('CHEC_FALLBACK');
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(status).toMatchObject({
+      status: PaymentStatus.FAILED,
+      checkoutId: 'CHEC_FALLBACK',
+      bookingId: 'book-fallback',
+    });
+  });
+
+  it('prioriza charge PAID ou AUTHORIZED em parseNotificationPayload quando há tentativa anterior recusada', () => {
+    const paidAfterDecline = service.parseNotificationPayload({
+      id: 'ORDE_RETRY',
+      reference_id: 'book-retry',
+      charges: [
+        {
+          id: 'CHAR_1',
+          status: 'DECLINED',
+          payment_method: { type: 'CREDIT_CARD', installments: 1 },
+          payment_response: { message: 'Saldo insuficiente' },
+        },
+        {
+          id: 'CHAR_2',
+          status: 'PAID',
+          payment_method: { type: 'CREDIT_CARD', installments: 2 },
+        },
+      ],
+    });
+
+    expect(paidAfterDecline).toMatchObject({
+      status: PaymentStatus.PAID,
+      chargeId: 'CHAR_2',
+      bookingId: 'book-retry',
+      method: 'CREDIT_CARD',
+      installments: 2,
+      failureReason: undefined,
+    });
+
+    const authorizedAfterDecline = service.parseNotificationPayload({
+      id: 'ORDE_AUTH',
+      reference_id: 'book-auth',
+      charges: [
+        { id: 'CHAR_FAIL', status: 'DECLINED' },
+        { id: 'CHAR_AUTH', status: 'AUTHORIZED', payment_method: { type: 'DEBIT_CARD' } },
+      ],
+    });
+
+    expect(authorizedAfterDecline).toMatchObject({
+      status: PaymentStatus.PAID,
+      chargeId: 'CHAR_AUTH',
+      method: 'DEBIT_CARD',
+    });
+  });
+
+  it('seleciona a última charge quando nenhuma foi aprovada', () => {
+    const result = service.parseNotificationPayload({
+      id: 'ORDE_ALL_DECLINED',
+      reference_id: 'book-declined',
+      charges: [
+        {
+          id: 'CHAR_OLD',
+          status: 'DECLINED',
+          payment_response: { message: 'Erro antigo' },
+        },
+        {
+          id: 'CHAR_NEW',
+          status: 'DECLINED',
+          payment_method: { type: 'CREDIT_CARD', installments: 1 },
+          payment_response: { message: 'Cartão bloqueado' },
+        },
+      ],
+    });
+
+    expect(result).toMatchObject({
+      status: PaymentStatus.FAILED,
+      chargeId: 'CHAR_NEW',
+      failureReason: 'Cartão bloqueado',
+    });
+  });
+
+  it('valida assinatura SHA-256 x-authenticity-token em tempo constante quando PAGBANK_WEBHOOK_VERIFY=true', () => {
     vi.stubEnv('PAGBANK_WEBHOOK_VERIFY', 'true');
     const rawBody = '{"id":"ORDE_1","status":"PAID"}';
     const validSignature = createHash('sha256')
@@ -151,6 +288,10 @@ describe('PagBankService (Checkout v4 & Webhooks)', () => {
       .digest('hex');
 
     expect(service.verifyWebhookAuthenticity(rawBody, validSignature)).toBe(true);
+    expect(service.verifyWebhookAuthenticity(rawBody, `  ${validSignature.toUpperCase()}  `)).toBe(
+      true,
+    );
+    expect(service.verifyWebhookAuthenticity(rawBody, '0'.repeat(64))).toBe(false);
     expect(service.verifyWebhookAuthenticity(rawBody, 'assinatura-invalida')).toBe(false);
     expect(service.verifyWebhookAuthenticity(rawBody, undefined)).toBe(false);
   });
