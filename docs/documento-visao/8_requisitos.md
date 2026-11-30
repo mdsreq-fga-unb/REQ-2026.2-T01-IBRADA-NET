@@ -50,7 +50,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |
-| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico. | CP2 |
+| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp ou email | O encaminhamento após a triagem deve ser feito via WhatsApp ou email, conforme a [ata de 01/11](../atas-reuniao/unidade-3/01-11.md). | CP2 |
 | <span id="rn02"></span>RN02 | Cadastro de email de usuário. | Cada email registrado pode ter apenas um usuário vinculado a ele. | CP3 |
 | <span id="rn03"></span>RN03 | Pagamento via gateway externo | Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento. | CP3 |
 | <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.  | CP4 |
