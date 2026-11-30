@@ -60,6 +60,12 @@ interface PagBankWebhookBody {
   reference_id?: string;
   status?: string;
   charges?: PagBankChargePayload[];
+  orders?: Array<{
+    id?: string;
+    reference_id?: string;
+    status?: string;
+    charges?: PagBankChargePayload[];
+  }>;
   payment_method?: {
     type?: string;
     installments?: number;
@@ -130,9 +136,24 @@ export class PagBankService {
       );
     }
 
-    const payload = {
+    const isHttpsRedirect = redirectUrl.startsWith('https://');
+    const isHttpsNotification = notificationUrl.startsWith('https://');
+
+    if (!isHttpsNotification) {
+      this.logger.warn(
+        `BACKEND_PUBLIC_URL (${this.backendPublicUrl}) não usa HTTPS; omitindo notification_urls e payment_notification_urls para evitar erro de validação no PagBank.`,
+      );
+    }
+
+    if (!isHttpsRedirect) {
+      this.logger.warn(
+        `FRONTEND_URL (${this.frontendUrl}) não usa HTTPS; omitindo redirect_url para evitar erro de validação no PagBank.`,
+      );
+    }
+
+    const payload: Record<string, unknown> = {
       reference_id: input.bookingId,
-      expiration_date: input.expiresAt.toISOString(),
+      expiration_date: input.expiresAt.toISOString().replace(/\.\d{3}Z$/, '+00:00'),
       customer: {
         name: input.customerName.slice(0, 120),
         email: input.customerEmail,
@@ -159,8 +180,13 @@ export class PagBankService {
           ],
         },
       ],
-      redirect_url: redirectUrl,
-      notification_urls: [notificationUrl],
+      ...(isHttpsRedirect ? { redirect_url: redirectUrl } : {}),
+      ...(isHttpsNotification
+        ? {
+            notification_urls: [notificationUrl],
+            payment_notification_urls: [notificationUrl],
+          }
+        : {}),
     };
 
     let response: Response;
@@ -224,6 +250,49 @@ export class PagBankService {
 
       if (!response.ok) return null;
       const body = (await response.json()) as PagBankWebhookBody;
+
+      if (Array.isArray(body.charges) && body.charges.length > 0) {
+        return this.parseNotificationPayload(body);
+      }
+
+      if (Array.isArray(body.orders) && body.orders.length > 0) {
+        const latestOrder = body.orders[body.orders.length - 1];
+        if (Array.isArray(latestOrder.charges) && latestOrder.charges.length > 0) {
+          const parsed = this.parseNotificationPayload({
+            ...latestOrder,
+            reference_id: latestOrder.reference_id ?? body.reference_id,
+          });
+          return {
+            ...parsed,
+            checkoutId: parsed.checkoutId ?? checkoutId,
+            bookingId: parsed.bookingId ?? body.reference_id,
+          };
+        }
+
+        if (latestOrder.id) {
+          const orderResp = await fetch(
+            `${this.apiUrl}/orders/${encodeURIComponent(latestOrder.id)}`,
+            {
+              method: 'GET',
+              headers: {
+                Authorization: `Bearer ${this.token}`,
+                Accept: 'application/json',
+              },
+            },
+          );
+
+          if (orderResp.ok) {
+            const orderBody = (await orderResp.json()) as PagBankWebhookBody;
+            const parsed = this.parseNotificationPayload(orderBody);
+            return {
+              ...parsed,
+              checkoutId: parsed.checkoutId ?? checkoutId,
+              bookingId: parsed.bookingId ?? body.reference_id,
+            };
+          }
+        }
+      }
+
       return this.parseNotificationPayload(body);
     } catch {
       return null;

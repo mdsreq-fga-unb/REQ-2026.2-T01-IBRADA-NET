@@ -39,6 +39,11 @@ services:
       GESTOR_EMAIL: ${GESTOR_EMAIL:-}
       GESTOR_PASSWORD: ${GESTOR_PASSWORD:-}
       GESTOR_NAME: ${GESTOR_NAME:-}
+      PAGBANK_API_URL: ${PAGBANK_API_URL:-https://sandbox.api.pagseguro.com}
+      PAGBANK_TOKEN: ${PAGBANK_TOKEN:-}
+      PAGBANK_WEBHOOK_VERIFY: ${PAGBANK_WEBHOOK_VERIFY:-false}
+      BACKEND_PUBLIC_URL: ${BACKEND_PUBLIC_URL:-http://localhost:3001}
+      PAGBANK_MOCK_MODE: ${PAGBANK_MOCK_MODE:-false}
     volumes:
       - ./src/back:/app
       - /app/node_modules
