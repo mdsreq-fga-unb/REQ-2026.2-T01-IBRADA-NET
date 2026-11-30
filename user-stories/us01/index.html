@@ -2783,14 +2783,6 @@
 <td><a href="../../documento-visao/2_solucao/#oe1">OE1</a></td>
 </tr>
 <tr>
-<td>Ciclo Planejado</td>
-<td>Ciclo ? (Incremento ?)</td>
-</tr>
-<tr>
-<td>Maturidade</td>
-<td>Preparada para Construção?? (DoR atendida?)</td>
-</tr>
-<tr>
 <td>Regras de negócio</td>
 <td><a href="../../documento-visao/8_requisitos/#rn01">RN01</a></td>
 </tr>
@@ -2821,9 +2813,9 @@
 <li>[ ] O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.</li>
 <li>[ ] Ao concluir a triagem, o sistema deve registrar no banco de dados apenas o perfil selecionado, o tipo de solicitação, o departamento de destino e as respostas escolhidas durante a triagem. O nome, o celular e o município/UF informados no formulário de contato devem ser usados exclusivamente para montar a mensagem de WhatsApp ou de e-mail, sem serem gravados no banco de dados.</li>
 <li>[ ] Após o envio, o sistema deve encaminhar o visitante ao WhatsApp ou ao email do IBRADA, com uma mensagem automática informando: A palavra-chave (Assunto), nome, número de telefone e município/estado de cada contato.</li>
-<li>[ ] O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido.</li>
+<li>[ ] O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido; nesse caso, o encaminhamento ao WhatsApp não deve ser realizado.</li>
 </ul>
-<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58">issue #58</a>. Critérios complementados na documentação conforme RN01 (encaminhamento ao WhatsApp ou email com mensagem automática); a atualização da Issue permanece pendente.</em></p>
+<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58">issue #58</a>. Critérios complementados na documentação conforme RN01 (encaminhamento ao WhatsApp ou email com mensagem automática); critérios sincronizados com o mapa de rastreabilidade e com a issue em 30/11/2026.</em></p>
 <h2 id="prototipo">Protótipo</h2>
 <!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US01](../assets/prototipos/us01.png) -->
 <p><img alt="Protótipo da US01" src="../../assets/prototipos/us01.png" /></p>

@@ -2784,7 +2784,7 @@
 </tr>
 <tr>
 <td>Regras de negócio</td>
-<td><a href="../../documento-visao/8_requisitos/#rn04">RN04</a></td>
+<td><a href="../../documento-visao/8_requisitos/#rn03">RN03</a></td>
 </tr>
 <tr>
 <td>Requisitos não funcionais</td>
@@ -2796,7 +2796,7 @@
 </tr>
 <tr>
 <td>Maturidade</td>
-<td>DoR verificada retroativamente em 30/11/2026: atendida com exceções (<a href="../../evidencias/ciclos/ciclo4/#definition-of-ready">registro</a>). Situação de entrega: <strong>Não concluída</strong> (<a href="../../evidencias/ciclos/ciclo4/#definition-of-done">DoD</a>).</td>
+<td>DoR verificada retroativamente em 30/11/2026: atendida com exceções (<a href="../../evidencias/ciclos/ciclo4/#definition-of-ready">registro</a>). Situação de entrega: <strong>Aceita pelo cliente</strong> (<a href="../../evidencias/ciclos/ciclo4/#definition-of-done">DoD</a>).</td>
 </tr>
 <tr>
 <td>Issue</td>
@@ -2806,11 +2806,11 @@
 </table>
 <h2 id="historia-de-usuario">História de usuário</h2>
 <blockquote>
-<p>Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para garantir minha vaga na experiência desejada.</p>
+<p>Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para garantir minha vaga no pacote desejado.</p>
 </blockquote>
 <h2 id="criterios-de-aceitacao">Critérios de aceitação</h2>
 <ul>
-<li>[ ] O sistema deve permitir que o cliente autenticado selecione uma experiência com data válida, vaga disponível e informe os dados da reserva.</li>
+<li>[ ] O sistema deve permitir que o cliente autenticado selecione um pacote com data válida, vaga disponível e informe os dados da reserva.</li>
 <li>[ ] Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.</li>
 <li>[ ] O sistema deve impedir a reserva quando não houver vagas suficientes e retornar uma mensagem de erro.</li>
 <li>[ ] O sistema deve impedir reservas concorrentes para a mesma vaga (overbooking).</li>
@@ -2819,7 +2819,7 @@
 <p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/61">issue #61</a>.</em></p>
 <h2 id="diagrama-de-atividades">Diagrama de atividades</h2>
 <pre class="mermaid"><code>flowchart TD
-    A["Abrir experiência"] --&gt; B{"Cliente autenticado?"}
+    A["Abrir pacote"] --&gt; B{"Cliente autenticado?"}
     B --&gt;|Não| C["Entrar e voltar"]
     B --&gt;|Sim| D["Informar quantidade"]
     C --&gt; D

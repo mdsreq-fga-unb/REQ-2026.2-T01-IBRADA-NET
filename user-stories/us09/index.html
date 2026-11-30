@@ -2784,7 +2784,7 @@
 </tr>
 <tr>
 <td>Regras de negócio</td>
-<td><a href="../../documento-visao/8_requisitos/#rn04">RN04</a></td>
+<td><a href="../../documento-visao/8_requisitos/#rn03">RN03</a></td>
 </tr>
 <tr>
 <td>Requisitos não funcionais</td>
@@ -2810,9 +2810,10 @@
 </blockquote>
 <h2 id="criterios-de-aceitacao">Critérios de aceitação</h2>
 <ul>
-<li>[ ] Antes do pagamento, o sistema deve exibir um resumo da reserva com experiência, data, quantidade, valores e condições.</li>
-<li>[ ] O sistema deve permitir que o cliente volte e altere os dados da reserva antes de confirmá-la.</li>
+<li>[ ] Antes do pagamento, o sistema deve exibir um resumo da reserva com pacote, data, quantidade, valores, condições e tempo regressivo restante da pré-reserva.</li>
+<li>[ ] O sistema deve permitir que o cliente volte e altere os dados da reserva dentro do prazo de 30 minutos antes de confirmá-la.</li>
 <li>[ ] O sistema só deve prosseguir para o pagamento após a confirmação explícita dos dados pelo cliente.</li>
+<li>[ ] Cancelar automaticamente a reserva e liberar a vaga se o tempo de retenção temporária expirar antes do checkout.</li>
 </ul>
 <p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62">issue #62</a>.</em></p>
 <h2 id="diagrama-de-atividades">Diagrama de atividades</h2>
@@ -2833,7 +2834,7 @@
     K --&gt;|Prazo vencido| N["Exibir expiração"]
     K --&gt;|Resumo desatualizado| A
     K --&gt;|Sim| L["Liberar pagamento"]</code></pre>
-<p>A reserva está ativa enquanto estiver pendente e dentro do prazo. O resumo exibe experiência, data, quantidade, valores e condições. Ao salvar uma edição, o sistema recalcula o total e volta à revisão. O pagamento da US10 só é liberado depois que o cliente confirma a versão atual do resumo dentro do prazo.</p>
+<p>A reserva está ativa enquanto estiver pendente e dentro do prazo. O resumo exibe pacote, data, quantidade, valores e condições. Ao salvar uma edição, o sistema recalcula o total e volta à revisão. O pagamento da US10 só é liberado depois que o cliente confirma a versão atual do resumo dentro do prazo.</p>
 <h2 id="dor-e-dod">DoR e DoD</h2>
 <p>A verificação segue a <a href="../../documento-visao/9_dor_dod/#91-definition-of-ready-dor">Definition of Ready</a> e a <a href="../../documento-visao/9_dor_dod/#92-definition-of-done-dod">Definition of Done</a> do projeto.</p>
 

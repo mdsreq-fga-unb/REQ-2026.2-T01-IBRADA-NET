@@ -2784,7 +2784,7 @@
 </tr>
 <tr>
 <td>Regras de negócio</td>
-<td><a href="../../documento-visao/8_requisitos/#rn05">RN05</a></td>
+<td><a href="../../documento-visao/8_requisitos/#rn04">RN04</a></td>
 </tr>
 <tr>
 <td>Requisitos não funcionais</td>
@@ -2814,10 +2814,12 @@
 <li>[ ] O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.</li>
 <li>[ ] Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.</li>
 <li>[ ] O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.</li>
+<li>[ ] Estruturar os candidatos nas 4 etapas mínimas: 1. Inscritos, 2. Em Triagem, 3. Em Avaliação/Contato, 4. Concluídos (Aprovados ou Não Selecionados).</li>
+<li>[ ] O sistema deve permitir que o gestor altere a etapa das candidaturas no funil.</li>
 </ul>
 <p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/68">issue #68</a>.</em></p>
 <div class="admonition note">
-<p class="admonition-title">Estado da implementação (RN05)</p>
+<p class="admonition-title">Estado da implementação (RN04)</p>
 <p>A regra de filtragem está implementada no back como <code>FunilService.filtrarCandidatos</code>, usando os critérios que o gestor escolhe no cadastro da oportunidade (US13): experiência na área, escolaridade mínima e habilidades exigidas. A escolaridade compara só o nível, sem considerar se o curso está completo. As habilidades são comparadas, como tags completas, com as declaradas em <code>outros</code> no perfil do voluntário. Ainda não há rota HTTP nem tela do funil: o serviço está pronto para ser usado por elas.</p>
 </div>
 <h2 id="prototipo">Protótipo</h2>
