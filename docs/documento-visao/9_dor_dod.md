@@ -76,3 +76,38 @@ Para que uma User Story seja considerado concluído ("Done"), a equipe e o clien
 
 * **Maturidade e Progresso:** A ausência do checklist preenchido em itens que ainda estão em desenvolvimento não configura falha do processo enquanto o projeto não os apresentar como concluídos.
 
+## 9.3 Registro da situação das entregas
+
+Para que o status de uma história corresponda ao que foi de fato avaliado, os registros de DoR, DoD e validação usam o vocabulário abaixo.
+
+### Objeto avaliado
+
+| Nível | O que foi avaliado | Exemplo |
+|-|-|-|
+| **Protótipo** | Tela ou fluxo no Figma, sem código. | Sessão de [01/11](../atas-reuniao/unidade-3/01-11.md) |
+| **Back testado** | Serviço ou endpoint com testes automatizados, sem interface. | US11 e US12 em [15/11](../atas-reuniao/unidade-3/15-11.md) |
+| **Front estático** | Tela implementada com dados fictícios, sem integração com o back-end. | US02 e US03 em [15/11](../atas-reuniao/unidade-3/15-11.md) |
+| **Integrado parcial** | Front e back integrados, mas a jornada não pode ser percorrida pelo caminho real do usuário ou falha em uma etapa. | US14 por rota direta em 15/11; US09 em [29/11](../atas-reuniao/unidade-3/29-11.md) |
+| **Integrado ponta a ponta** | Jornada completa percorrida pelo caminho real do usuário, em execução. | US06 e US07 em 15/11 |
+
+O resultado de um nível inferior é preservado como evidência, mas não é apresentado como validação de um nível superior: um back-end testado não valida a jornada do gestor, e uma tela estática não valida o fluxo integrado.
+
+### Tipos de evidência
+
+| Tipo | Quem produz | Onde fica registrado |
+|-|-|-|
+| **Inspeção de requisitos** | Equipe de requisitos (checklists, walkthroughs) | Página de evidência do incremento, com artefato e versão examinados |
+| **Teste de código** | Equipe de desenvolvimento | PR e suíte de testes (Jest/Supertest) |
+| **Aceite do cliente** | Cliente ou proxy | Ata da reunião de validação ou vídeo de validação assíncrona |
+
+Esses três tipos permanecem separados: o aceite do cliente não substitui o teste de código, e o teste de código não substitui o aceite.
+
+### Status usados nas páginas de incremento
+
+| Status | Significado |
+|-|-|
+| **Aceita pelo cliente** | Validada sem pendências na reunião indicada. Os demais critérios do DoD são avaliados na mesma linha. |
+| **Não concluída** | Validada com ressalvas, postergada ou com erro. A pendência fica registrada e a história é transportada. |
+| **Não comprovada** | A ata declara a validação, mas não há registro da sessão ou da demonstração. |
+
+Uma história só é declarada concluída (Done) quando o aceite e os demais critérios do DoD estão atendidos ou com exceção registrada, conforme a seção 9.2. O registro da DoR é feito na página do incremento em que a história foi construída e resumido no campo *Maturidade* da própria história.

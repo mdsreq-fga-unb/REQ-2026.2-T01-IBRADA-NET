@@ -1,6 +1,6 @@
 # Oficinas de Validação
 
-Como essas validações visuais e de fluxo dependem da interação real com os representantes do IBRADA, o documento abaixo estabelece a estrutura oficial de registro e já mapeia o planejamento para as sessões dos quatro fluxos críticos levantados na análise de domínio, ainda não temos protótipos, por isso não temos registros ainda.
+Esta página registra as sessões de validação de protótipos e fluxos com os representantes do IBRADA. A primeira sessão ocorreu em 01/11/2026, com protótipos de baixa e média fidelidade, e está registrada abaixo. As validações de funcionalidades já implementadas (15/11, 22/11 e 29/11) estão nas atas e nas páginas de cada incremento, e não nesta tabela: aqui fica o que foi avaliado como **protótipo**, conforme o vocabulário da [seção 9.3](../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas).
 
 Identificação|Participantes|US|Observações|Decisão|Impacto|Registro|
 |-|-|-|-|-|-|-|
