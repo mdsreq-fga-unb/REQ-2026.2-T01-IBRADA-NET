@@ -49,8 +49,11 @@
 |16/11/2026|2.12 |Atualização nas informações do Backlog, Requisitos. Adição da tabela DoD nos ciclos|Gabriel|
 |16/11/2026|2.13 |Adição da lições da Unidade 3|Gabriel|
 |16/11/2026|2.14 |Adição da estratégia de atualização|Gabriel|
-|29/11/2026|2.15 |Ajusta RN01 e RN02|Cauã|
-|30/11/2026|2.16 |Ajusta RNFs|Cauã|
+|16/11/2026|3.0 |Entrega da Unidade 3 c/ Vídeo|Toda a Equipe|
+|28/11/2026|3.1 |Atualização de Requisitos, Criação da US28, RN06, RN07, RN08|Gabriel|
+|29/11/2026|3.2 |Ajusta RN01 e RN02|Cauã|
+|30/11/2026|3.3 |Alterações no cronograma: status demonstra trabalho feito|Gabriel|
+|30/11/2026|3.4 |Ajusta RNFs|Cauã|
 
 
 *Tabela 1: Tabela de versionamento*

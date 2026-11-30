@@ -24,3 +24,13 @@
 | Critério de aceitação | CA | Definir condições objetivas e verificáveis para considerar uma história atendida. |
 
 *Tabela 2: glossário das siglas de rastreabilidade do backlog.*
+
+## Serviços da Instituição
+
+| Termo | Descrição | Aplicação no Produto |
+| --- | --- | --- |
+| Projeto | Todos projetos realizados pela instituição. | Referente à CP1, projetos seram exibidos como método de demonstrar as atividades da instituição. Ambos pacotes de ecoturismo e oportunidades de voluntáridos fazem parte de projetos, mas nem todo projeto possui pacotes ou oportunidades associados a ele. |
+| Oportunidade de Voluntáriado | Oportunidades para atividades de voluntáriado referente aos projetos abertos atualmente. | Referente à CP4, podem fazer parte de projetos exibidos no site, mas não exibidos da mesma forma que projetos. Após o cadastro de uma oportunidade, ela será exibida no ambiente de voluntários para candidatura. |
+| Pacotes de Ecoturismo | Serviços de venda de trilhas de ecoturismo realizado pela instituição. | Referentes à CP3, pacotes são o único serviço do site com um processo de pagamento. |
+
+*Tabela 3: glossário de diferenciação dos projetos da IBRADA.*
