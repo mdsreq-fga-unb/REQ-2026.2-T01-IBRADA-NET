@@ -2922,19 +2922,19 @@
 <tr>
 <td><span id="rf12"></span>RF12</td>
 <td>Selecionar pacote de ecoturismo</td>
-<td>Permitir que o cliente realize a reserva dos pacotes de ecoturismo selecionados.</td>
+<td>Permitir que o cliente realize a reserva temporária dos pacotes de ecoturismo selecionados.</td>
 <td>CP3</td>
 </tr>
 <tr>
 <td><span id="rf13"></span>RF13</td>
-<td>Confirmar reserva</td>
+<td>Revisar reserva</td>
 <td>Permitir que o cliente revise e confirme os dados da reserva antes do checkout.</td>
 <td>CP3</td>
 </tr>
 <tr>
 <td><span id="rf14"></span>RF14</td>
 <td>Pagar reserva</td>
-<td>Permitir que o cliente pague a reserva de pacotes de ecoturismo, confirmando sua participação quando o pagamento for aprovado.</td>
+<td>Permitir que o cliente pague a reserva temporária de pacotes de ecoturismo, confirmando sua participação quando o pagamento for aprovado. A reserva será assegurada após o pagamento.</td>
 <td>CP3</td>
 </tr>
 <tr>
@@ -3017,8 +3017,8 @@
 </tr>
 <tr>
 <td><span id="rf28"></span>RF28</td>
-<td>Visualizar candidatos</td>
-<td>Permitir que gestores visualizem todos os candidatos a uma oportunidade em funil.</td>
+<td>Avaliar candidatos</td>
+<td>Permitir que gestores altere o estado da candidatura de todos os candidatos a uma oportunidade, filtrados em funil.</td>
 <td>CP4</td>
 </tr>
 <tr>
@@ -3075,6 +3075,12 @@
 <td>Enviar notificações automatizadas para usuários cujas preferências correspondem ao seu assunto.</td>
 <td>CP5</td>
 </tr>
+<tr>
+<td><span id="rf38"></span>RF38</td>
+<td>Alterar disponibilidade de oportunidade de voluntariado</td>
+<td>Permitir que o gestor marque uma oportunidade de voluntáriado como aberta ou fechada para novas candidaturas.</td>
+<td>CP4</td>
+</tr>
 </tbody>
 </table>
 <h2 id="82-lista-de-regras-de-negocio">8.2 Lista de Regras de Negócio</h2>
@@ -3121,6 +3127,30 @@
 <td style="text-align: left;">Notificações de oportunidades e projetos</td>
 <td style="text-align: left;">Notificações do sistema devem ser enviadas via email.</td>
 <td style="text-align: center;">CP5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span id="rn06"></span>RN06</td>
+<td style="text-align: left;">Status da Reserva</td>
+<td style="text-align: left;">A reserva deve ter o status "Pendente" ao ser criada. Após o realizamento do pagamento, seu status deve ser definido como "Confirmada".</td>
+<td style="text-align: center;">CP3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span id="rn07"></span>RN07</td>
+<td style="text-align: left;">Confirmação da Reserva</td>
+<td style="text-align: left;">Reservas com status "Pendente" devem ter seu status alterado para "Cancelado" após 30 minutos de serem criadas. A reserva deve ser liberada, enquanto que o seu registro será mantido. Se a reserva tiver o status "Confirmada" após a experição do prazo, seu status deve ser mantido. Caso um pacote se torne indisponível, as reservas marcadas como "Pendente" devem ser definidas como "Cancelado".</td>
+<td style="text-align: center;">CP3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span id="rn08"></span>RN08</td>
+<td style="text-align: left;">Alteração de Dados da Reserva</td>
+<td style="text-align: left;">Usuários podem alterar os dados da reserva apenas quando seu status estiver como "Pendente".</td>
+<td style="text-align: center;">CP3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span id="rn08"></span>RN09</td>
+<td style="text-align: left;">Dados da Triagem</td>
+<td style="text-align: left;">A triagem deverá armazernar dados de indentificação (nome, telefone e município) e a palavra-chave/departamento (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais e projetos) para serem enviadas ao canal de comunicação do IBRADA, sendo obrigatório o preenchimento desses campos.</td>
+<td style="text-align: center;">CP2</td>
 </tr>
 </tbody>
 </table>
