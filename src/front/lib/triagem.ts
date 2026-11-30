@@ -63,7 +63,7 @@ export const acoesInstitucionais: Record<string, string> = {
   instituto: "Conhecer o IBRADA",
   areas: "Ver projetos",
   regioes: "Ver serviços e projetos",
-  contato: "Enviar e-mail",
+  contato: "Enviar mensagem para o IBRADA",
 };
 
 export type PerfilTriagem = keyof typeof fluxos;

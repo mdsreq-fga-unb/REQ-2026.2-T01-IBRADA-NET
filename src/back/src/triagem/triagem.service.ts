@@ -98,15 +98,15 @@ export class TriagemService {
           ? { assunto: 'Patrocinadores e Apoiadores' }
           : { href: '/parcerias' };
       case 'apoio':
-        if (tipo === 'regularizacao' || escolha === 'terra') return { href: '/atuacao', assunto: 'Regularização de Imóveis Rurais' };
+        if (tipo === 'regularizacao' || escolha === 'terra') return { href: '/quem-somos', assunto: 'Regularização de Imóveis Rurais' };
         if (tipo === 'tecnico') return { assunto: assuntoAter, mensagem: mensagens.tecnico };
         if (escolha === 'cultivo') return { assunto: assuntoAter, mensagem: mensagens.cultivo };
         if (escolha === 'duvida') return { assunto: assuntoAter, mensagem: mensagens.identificar };
         throw new BadRequestException('Selecione a situação que mais se parece com a sua.');
       case 'informacoes':
         if (tipo === 'contato') return { assunto: 'Atendimento institucional', mensagem: mensagens.contato };
-        if (tipo === 'instituto') return { href: '/quem-somos' };
-        return { href: '/atuacao' };
+        if (tipo === 'instituto') return { href: '/' };
+        return { href: '/quem-somos' };
     }
   }
 }

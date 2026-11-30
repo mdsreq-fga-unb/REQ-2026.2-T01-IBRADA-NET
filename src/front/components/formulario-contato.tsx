@@ -176,7 +176,7 @@ export function FormularioContato({
         />
       </label>
       <div className="flex flex-wrap gap-2">
-        {whatsappDisponivel && <Button type="submit" value="whatsapp" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir WhatsApp</Button>}
+        {whatsappDisponivel && <Button type="submit" value="whatsapp" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir no Whatsapp</Button>}
         <Button type="submit" value="gmail" variant="outline" className="bg-white" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir no Gmail</Button>
         <Button type="submit" value="mailto" variant="outline" className="bg-white" disabled={enviando || carregandoMunicipios || erroMunicipios}>Abrir em outro aplicativo de e-mail</Button>
       </div>

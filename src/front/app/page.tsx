@@ -178,7 +178,7 @@ export default function Home() {
 
             <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
               <Link
-                href="/atuacao"
+                href="/quem-somos"
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "h-11 w-full justify-center bg-accent px-5 text-sm font-medium text-accent-foreground hover:bg-accent/90 sm:w-auto",
