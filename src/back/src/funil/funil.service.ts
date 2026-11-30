@@ -6,7 +6,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service.js';
 
 // ---------------------------------------------------------------------------
-// Ordenação dos níveis de educação para comparação (RN04)
+// Ordenação dos níveis de educação para comparação (RN05)
 // ---------------------------------------------------------------------------
 
 const NIVEL_EDUCACAO_ORDEM: Record<string, number> = {
@@ -48,7 +48,7 @@ export interface ResultadoFiltragem {
 // ---------------------------------------------------------------------------
 
 /**
- * Implementa a regra de negócio RN04 — Filtro de candidatos.
+ * Implementa a regra de negócio RN05 — Filtro de candidatos.
  *
  * O sistema filtra candidatos aptos a uma oportunidade de voluntariado
  * com base em critérios objetivos definidos pelo gestor no cadastro
@@ -70,7 +70,7 @@ export class FunilService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Filtra os candidatos de uma oportunidade segundo os critérios do funil (RN04).
+   * Filtra os candidatos de uma oportunidade segundo os critérios do funil (RN05).
    *
    * Retorna a lista completa de candidaturas com o flag `apto` e os `motivos`
    * (quando não apto), permitindo ao front/gestor visualizar quem passa ou não.
@@ -184,7 +184,7 @@ export class FunilService {
 
     const aptos = resultados.filter((r) => r.apto).length;
     this.logger.log(
-      `Funil RN04 aplicado à oportunidade ${oportunidadeId}: ` +
+      `Funil RN05 aplicado à oportunidade ${oportunidadeId}: ` +
         `${aptos}/${resultados.length} candidato(s) apto(s).`,
     );
 

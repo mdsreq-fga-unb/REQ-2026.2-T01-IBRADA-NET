@@ -118,7 +118,7 @@ export class OportunidadesController {
    * Campos obrigatórios: title, description, projetoId, categoriaId,
    * duracao, disponibilidade, habilidades (array).
    *
-   * Opcional: criteriosFunil (RN04), atividades, localAtuacao, isOpen.
+   * Opcional: criteriosFunil (RN05), atividades, localAtuacao, isOpen.
    */
   @Roles(UserRole.GESTOR)
   @Post()

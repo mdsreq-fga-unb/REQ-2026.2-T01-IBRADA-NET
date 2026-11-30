@@ -303,7 +303,7 @@ export class OportunidadesService {
         },
       });
 
-      // Ciclo 7 / RN04: salvar critérios do funil
+      // Ciclo 7 / RN05: salvar critérios do funil
       if (dto.criteriosFunil) {
         await tx.criterioFunil.create({
           data: {
@@ -375,7 +375,7 @@ export class OportunidadesService {
         data,
       });
 
-      // Ciclo 7 / RN04: upsert dos critérios do funil
+      // Ciclo 7 / RN05: upsert dos critérios do funil
       if (dto.criteriosFunil) {
         await tx.criterioFunil.upsert({
           where: { oportunidadeId: id },
