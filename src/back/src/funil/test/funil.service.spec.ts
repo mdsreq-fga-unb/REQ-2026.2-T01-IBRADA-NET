@@ -17,7 +17,7 @@ const resetMockPrisma = () => {
   mockPrisma.candidatura.findMany.mockReset();
 };
 
-describe('FunilService — Regra de Negócio RN05 (Filtro de Candidatos)', () => {
+describe('FunilService — Regra de Negócio RN04 (Filtro de Candidatos)', () => {
   let service: FunilService;
 
   beforeEach(() => {
@@ -46,7 +46,7 @@ describe('FunilService — Regra de Negócio RN05 (Filtro de Candidatos)', () =>
   // ===========================================================================
   // Testes do método filtrarCandidatos
   // ===========================================================================
-  describe('filtrarCandidatos (RN05)', () => {
+  describe('filtrarCandidatos (RN04)', () => {
     const oportunidadeId = 'op-123';
 
     it('deve considerar todos os candidatos como aptos caso a oportunidade não possua critérios de funil cadastrados', async () => {

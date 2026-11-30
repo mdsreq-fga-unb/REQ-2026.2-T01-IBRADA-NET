@@ -12,7 +12,7 @@ import { normalizar, type Oportunidade, type OportunidadeApi } from "@/lib/oport
 
 export type Opcao = { id: string; label: string };
 
-// Critérios do funil (RN05) que o back avalia: experiência na área, escolaridade
+// Critérios do funil (RN04) que o back avalia: experiência na área, escolaridade
 // mínima e habilidades exigidas (comparadas com as declaradas no perfil do voluntário).
 export type CriteriosFunil = {
   exigeExperiencia: boolean;

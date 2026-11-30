@@ -14,7 +14,7 @@ import { Type } from 'class-transformer';
 import { NivelEducacao } from '../../user/dto/create-user.dto.js';
 
 // ---------------------------------------------------------------------------
-// Sub-DTO: critérios objetivos do funil (ciclo 7, RN05)
+// Sub-DTO: critérios objetivos do funil (ciclo 7, RN04)
 // ---------------------------------------------------------------------------
 
 /**
@@ -124,7 +124,7 @@ export class CreateOportunidadeDto {
   isOpen?: boolean;
 
   /**
-   * Critérios do funil de seleção (ciclo 7, RN05).
+   * Critérios do funil de seleção (ciclo 7, RN04).
    * O gestor seleciona tags de critérios objetivos no cadastro da oportunidade.
    * Opcional — se não informado, nenhuma filtragem automática é aplicada.
    */
