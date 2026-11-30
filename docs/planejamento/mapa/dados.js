@@ -67,7 +67,7 @@ window.MAPA_DATA = {
    "tema": "T01",
    "cp": "CP2",
    "rn": [
-    "RN01"
+    "RN01", "RN09"
    ],
    "rnf": [
     "RNF01",
@@ -103,7 +103,10 @@ window.MAPA_DATA = {
    "tema": "T02",
    "cp": "CP3",
    "rn": [
-    "RN03"
+    "RN03",
+    "RN06",
+    "RN07",
+    "RN08"
    ],
    "rnf": [
     "RNF01",
@@ -225,6 +228,38 @@ window.MAPA_DATA = {
    "rel": "CP5",
    "cps": [
     "CP5"
+   ]
+  },
+  "RN06": {
+   "nome": "Status da Reserva.",
+   "desc": "A reserva deve ter o status 'Pendente' ao ser criada. Após o realizamento do pagamento, seu status deve ser definido como 'Confirmada'.",
+   "rel": "CP3",
+   "cps": [
+    "CP3"
+   ]
+  },
+  "RN07": {
+   "nome": "Confirmação da Reserva.",
+   "desc": "Reservas com status 'Pendente' devem ter seu status alterado para 'Cancelado' após 30 minutos de serem criadas. A reserva deve ser liberada, enquanto que o seu registro será mantido. Se a reserva tiver o status 'Confirmada' após a experição do prazo, seu status deve ser mantido.",
+   "rel": "CP3",
+   "cps": [
+    "CP3"
+   ]
+  },
+  "RN08": {
+   "nome": "Alteração de Dados da Reserva.",
+   "desc": "Usuários podem alterar os dados da reserva apenas quando seu status estiver como 'Pendente'.",
+   "rel": "CP3",
+   "cps": [
+    "CP3"
+   ]
+  },
+  "RN09": {
+   "nome": "Dados da Triagem.",
+   "desc": "A triagem deverá armazernar dados de indentificação (nome, telefone e município) e a palavra-chave/departamento (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais e projetos) para serem enviadas ao canal de comunicação do IBRADA, sendo obrigatório o preenchimento desses campos.",
+   "rel": "CP2",
+   "cps": [
+    "CP2"
    ]
   }
  },
@@ -472,7 +507,7 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic4",
    "valorNegocio": "4 / 2,22",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para garantir minha vaga no pacote desejado.",
+   "historia": "Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para gerar minha vaga temporária na experiência desejada a ser confirmada após o pagamento.",
    "criterios": [
     "O sistema deve permitir que o cliente autenticado selecione um pacote com vaga disponível e informe os dados da reserva.",
     "Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.",
@@ -807,11 +842,11 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic3",
    "valorNegocio": "4 / 1,72",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como voluntário, quero me candidatar a oportunidades de voluntariado que se encaixem no meu perfil, para que o gestor visualize meu interesse em participar do projeto.",
+   "historia": "Como voluntário, quero me candidatar a oportunidades abertas de voluntariado que se encaixem no meu perfil, para que o gestor visualize meu interesse em participar do projeto.",
    "criterios": [
     "O sistema deve permitir a candidatura apenas a voluntários autenticados, direcionando os demais à página de login.",
     "O sistema deve permitir que o voluntário se candidate a uma oportunidade aberta e registrar a candidatura.",
-    "O sistema deve impedir candidatura duplicada ou para oportunidade encerrada, retornando uma mensagem de erro.",
+    "O sistema deve impedir candidatura duplicada ou para oportunidade fechada, retornando uma mensagem de erro.",
     "O sistema deve exibir uma mensagem de sucesso após o envio da candidatura."
    ],
    "issue": 67,
@@ -866,7 +901,7 @@ window.MAPA_DATA = {
   },
   {
    "id": "US18",
-   "nome": "Visualizar candidatos em funil",
+   "nome": "Avaliar candidatos em funil",
    "epicos": [
     "EP08"
    ],
@@ -876,7 +911,7 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic3",
    "valorNegocio": "4 / 1,94",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como gestor membro da equipe do IBRADA, quero visualizar os candidatos voluntários de uma oportunidade em formato de funil, para acompanhar com clareza o processo de triagem e seleção.",
+   "historia": "Como gestor membro da equipe do IBRADA, quero poder alterar o estado das candidaturas dos voluntários de uma oportunidade listados em formato de funil, para acompanhar com clareza o processo de seleção e avaliar quais candidatos são mais adequados.",
    "criterios": [
     "O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.",
     "O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.",
@@ -887,6 +922,29 @@ window.MAPA_DATA = {
    ],
    "issue": 68,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/68",
+   "adaptado": false
+  },
+  {
+   "id": "US28",
+   "nome": "Controlar disponibilidade de oportunidades",
+   "epicos": [
+    "EP08"
+   ],
+   "rf": "RF38",
+   "rfUrl": "documento-visao/8_requisitos/#rf38",
+   "ciclo": "Incremento 3",
+   "cicloUrl": "documento-visao/6_cronograma/#ic3",
+   "valorNegocio": "4 / 1,61",
+   "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
+   "historia": "Como gestor, quero habilitar ou desabilitar a disponibilidade de oportunidades de voluntariado, para controlar quando as oportunidades estaram disponíveis para candidatura.",
+   "criterios": [
+    "O sistema deve permitir que o gestor autenticado marque uma oportunidade como aberta ou fechada.",
+    "Candidaturas fechadas não devem permitir novas candidaturas.",
+    "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário."
+   ],
+   "feitos": [0, 2],
+   "issue": 126,
+   "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/126",
    "adaptado": false
   }
  ]

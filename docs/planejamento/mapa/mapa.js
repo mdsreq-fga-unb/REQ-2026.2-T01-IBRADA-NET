@@ -223,8 +223,8 @@
           "<h4>DoD (Definition of Done)</h4>" + renderCheck(DOD_ITENS, dodPorUs[u.id]) +
           '<h4>Protótipo</h4><div class="mapa-proto"><img src="' + BASE + 'assets/prototipos/' + u.id.toLowerCase() + '.png" alt="Protótipo da ' + u.id + '" onerror="this.parentNode.classList.add(\'vazio\');this.remove()"><span>Espaço reservado para a captura do protótipo.</span></div>' +
           "<h4>Regras de negócio</h4>" + (rn.length ? chipsOf(rn) : '<p class="mapa-nada">Nenhuma regra de negócio específica.</p>') +
-          "<h4>Requisitos não funcionais</h4>" + chipsOf(rnf) +
-          '<p class="mapa-pagina"><a href="' + BASE + "user-stories/" + u.id.toLowerCase() + '/">Abrir a página desta história →</a></p>';
+          "<h4>Requisitos não funcionais</h4>" + chipsOf(rnf);
+          //'<p class="mapa-pagina"><a href="' + BASE + "user-stories/" + u.id.toLowerCase() + '/">Abrir a página desta história →</a></p>';
       } else if (D.oe[id]) {
         k = "Objetivo específico"; t = id + " — " + D.oe[id].curto;
         h = "<p>" + esc(D.oe[id].texto) + "</p><h4>Temas</h4>" + chipsOf(D.temaOrder.filter(function (x) { return D.temas[x].oe === id; })) +
