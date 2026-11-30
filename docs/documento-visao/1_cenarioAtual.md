@@ -49,7 +49,9 @@
 |16/11/2026|2.12 |Atualização nas informações do Backlog, Requisitos. Adição da tabela DoD nos ciclos|Gabriel|
 |16/11/2026|2.13 |Adição da lições da Unidade 3|Gabriel|
 |16/11/2026|2.14 |Adição da estratégia de atualização|Gabriel|
-|30/11/2026| |Alterações no cronograma: status demonstra trabalho feito|Gabriel|
+|16/11/2026|3.0 |Entrega da Unidade 3 c/ Vídeo|Toda a Equipe|
+|28/11/2026|3.1 |Atualização de Requisitos, Criação da US28, RN06, RN07, RN08|Gabriel|
+|30/11/2026|3.2 |Alterações no cronograma: status demonstra trabalho feito|Gabriel|
 
 *Tabela 1: Tabela de versionamento*
 

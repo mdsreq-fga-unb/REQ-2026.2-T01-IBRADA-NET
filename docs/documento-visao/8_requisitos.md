@@ -19,9 +19,9 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rf09"></span>RF09 | Editar perfil de clientes | Permitir que clientes possam editar seus dados pessoais registrados em suas próprias contas. | CP3 |
 | <span id="rf10"></span>RF10 | Realizar login de cliente | Permitir que clientes cadastrados acessem o sistema mediante validação de credenciais. | CP3 |
 | <span id="rf11"></span>RF11 | Encerrar sessão de cliente | Permitir que clientes encerrem sua sessão ativa no sistema. | CP3 |
-| <span id="rf12"></span>RF12 | Selecionar pacote de ecoturismo | Permitir que o cliente realize a reserva dos pacotes de ecoturismo selecionados. | CP3 |
-| <span id="rf13"></span>RF13 | Confirmar reserva | Permitir que o cliente revise e confirme os dados da reserva antes do checkout. | CP3 |
-| <span id="rf14"></span>RF14 | Pagar reserva | Permitir que o cliente pague a reserva de pacotes de ecoturismo, confirmando sua participação quando o pagamento for aprovado. | CP3 |
+| <span id="rf12"></span>RF12 | Selecionar pacote de ecoturismo | Permitir que o cliente realize a reserva temporária dos pacotes de ecoturismo selecionados. | CP3 |
+| <span id="rf13"></span>RF13 | Revisar reserva | Permitir que o cliente revise e confirme os dados da reserva antes do checkout. | CP3 |
+| <span id="rf14"></span>RF14 | Pagar reserva | Permitir que o cliente pague a reserva temporária de pacotes de ecoturismo, confirmando sua participação quando o pagamento for aprovado. A reserva será assegurada após o pagamento. | CP3 |
 | <span id="rf15"></span>RF15 | Cadastrar pacotes de ecoturismo | Permitir à equipe do IBRADA cadastrar pacotes de ecoturismo no sistema. | CP3 |
 | <span id="rf16"></span>RF16 | Editar pacotes de ecoturismo | Permitir à equipe do IBRADA editar pacotes de ecoturismo no sistema. | CP3 |
 | <span id="rf17"></span>RF17 | Alterar disponibilidade de pacote de ecoturismo | Permitir que o gestor marque um pacote de ecoturismo como disponível ou indisponível para novas reservas. | CP3 |
@@ -35,7 +35,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rf25"></span>RF25 | Candidatar-se a oportunidade | Permitir que o voluntário autenticado se candidate a uma oportunidade de voluntariado aberta. | CP4 |
 | <span id="rf26"></span>RF26 | Realizar login de voluntário | Permitir que voluntários cadastrados acessem o sistema mediante validação de credenciais. | CP4 |
 | <span id="rf27"></span>RF27 | Encerrar sessão de voluntários | Permitir que voluntários encerrem sua sessão ativa no sistema. | CP4 |
-| <span id="rf28"></span>RF28 | Visualizar candidatos | Permitir que gestores visualizem todos os candidatos a uma oportunidade em funil. | CP4 |
+| <span id="rf28"></span>RF28 | Avaliar candidatos | Permitir que gestores altere o estado da candidatura de todos os candidatos a uma oportunidade, filtrados em funil. | CP4 |
 | <span id="rf29"></span>RF29 | Registrar consentimento de uso de dados | Permitir que o usuário visualize o termo de consentimento (LGPD) no momento do cadastro e o aceite explicitamente, registrando data, hora e versão do termo aceito. | CP3, CP4 |
 | <span id="rf30"></span>RF30 | Configurar preferências de notificação | Permitir que o usuário selecione, edite ou desative os alertas de projetos de seu interesse. | CP5 |
 | <span id="rf31"></span>RF31 | Exibir estatísticas de alcance das notificações | Permitir que o gestor visualize estatísticas de alcance das notificações enviadas. | CP5 |
@@ -45,16 +45,24 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rf35"></span>RF35 | Enviar resposta de solicitação de parceria | Permitir que o gestor escreva uma resposta à solicitação de parceria pelo sistema, que será enviada de forma automática por email para a empresa candidata. | CP6 |
 | <span id="rf36"></span>RF36 | Compartilhar pacotes | Permitir que o usuário compartilhe o conteúdo de um pacote de ecoturismo selecionado, identificando corretamente o pacote compartilhado. | CP3 |
 | <span id="rf37"></span>RF37 | Enviar notificações automatizadas | Enviar notificações automatizadas para usuários cujas preferências correspondem ao seu assunto. | CP5 |
+| <span id="rf38"></span>RF38 | Alterar disponibilidade de oportunidade de voluntariado | Permitir que o gestor marque uma oportunidade de voluntáriado como aberta ou fechada para novas candidaturas. | CP4 |
 
 ## 8.2 Lista de Regras de Negócio
 
+!!! info "Fonte vigente das regras de negócio"
+    Esta seção define a numeração e o significado vigentes das regras. O [backlog](10_backlog.md), as [histórias de usuário](../user-stories/us01.md) e o [mapa de rastreabilidade](../planejamento/rastreabilidade.md) devem referenciar este catálogo. As [alterações](../planejamento/atualizacao.md) e as atas preservam o histórico e não substituem as definições abaixo. RN04 identifica a filtragem de candidatos; RN05 identifica o envio de notificações por e-mail, da CP5, fora do MVP.
+
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |
-| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp | O encaminhamento após a triagem deve ser feito via WhatsApp para o departamento específico. | CP2 |
+| <span id="rn01"></span>RN01 | Redirecionar para atendimento via WhatsApp ou email | O encaminhamento após a triagem deve ser feito via WhatsApp ou email, conforme a [ata de 01/11](../atas-reuniao/unidade-3/01-11.md). | CP2 |
 | <span id="rn02"></span>RN02 | Cadastro de email de usuário. | Cada email registrado pode ter apenas um usuário vinculado a ele. | CP3 |
 | <span id="rn03"></span>RN03 | Pagamento via gateway externo | Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento. | CP3 |
-| <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.  | CP4 |
+| <span id="rn04"></span>RN04 | Filtro de candidatos | O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências anteriores etc.). Essa filtragem deve ser feita de forma automática pelo sistema e deve listar os candidatos em uma classificação disponibilizada para os gestores; a decisão sobre cada candidatura (aprovar, não selecionar ou manter em análise) é tomada manualmente pelo gestor.  | CP4 |
 | <span id="rn05"></span>RN05 | Notificações de oportunidades e projetos | Notificações do sistema devem ser enviadas via email. | CP5 |
+| <span id="rn06"></span>RN06 | Status da Reserva | A reserva deve ter o status "Pendente" ao ser criada. Após o realizamento do pagamento, seu status deve ser definido como "Confirmada". | CP3 |
+| <span id="rn07"></span>RN07 | Confirmação da Reserva | Reservas com status "Pendente" devem ter seu status alterado para "Cancelado" após 30 minutos de serem criadas. A reserva deve ser liberada, enquanto que o seu registro será mantido. Se a reserva tiver o status "Confirmada" após a experição do prazo, seu status deve ser mantido. Caso um pacote se torne indisponível, as reservas marcadas como "Pendente" devem ser definidas como "Cancelado". | CP3 |
+| <span id="rn08"></span>RN08 | Alteração de Dados da Reserva | Usuários podem alterar os dados da reserva apenas quando seu status estiver como "Pendente". | CP3 |
+| <span id="rn08"></span>RN09 | Dados da Triagem | A triagem deverá armazernar dados de indentificação (nome, telefone e município) e a palavra-chave/departamento (ecoturismo, voluntariado, patrocionadores/apoiadores, ATER (ass. tec. e extensão rural), regularização de imóveis rurais e projetos) para serem enviadas ao canal de comunicação do IBRADA, sendo obrigatório o preenchimento desses campos. | CP2|
 
 ## 8.3 Lista de Requisitos Não Funcionais
 
@@ -62,7 +70,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | --- | --- | --- | --- | --- |
 | <span id="rnf01"></span>RNF01 | Responsividade da interface | A interface do sistema deve preservar a usabilidade e adaptar os componentes visuais para resoluções de desktops, laptops, tablets e dispositivos móveis (smartphones). | Usabilidade | Transversal (Todas as CPs) |
 | <span id="rnf02"></span>RNF02 | Integridade transacional |O sistema deve garantir transações ACID e impedir reservas concorrentes para a mesma vaga, evitando overbooking.| Confiabilidade | CP3 |
-| <span id="rnf03"></span>RNF03 | Desempenho do catálogo | As listagens de projetos e do catálogo de experiências devem carregar em até 3 segundos, em pelo menos 95% das medições, com conexão de 15 Mbps ou mais e com até 50 usuários simultâneos.| Performance | CP1, CP3 |
+| <span id="rnf03"></span>RNF03 | Desempenho do catálogo | As listagens de projetos e do catálogo de pacotes devem carregar em até 3 segundos, em pelo menos 95% das medições, com conexão de 15 Mbps ou mais e com até 50 usuários simultâneos.| Performance | CP1, CP3 |
 | <span id="rnf04"></span>RNF04 | Autenticação e autorização | O sistema deve negar acesso por padrão a usuários não autenticados ou sem papel de Gestor e registrar em log do sistema as tentativas de acesso não autorizado às rotas de gerenciamento, com data/hora e rota acessada. | Segurança | Transversal (CP1, CP3, CP4, CP6) |
 | <span id="rnf05"></span>RNF05 | Integração Externa |O sistema deve receber as notificações de pagamento do provedor externo e atualizar o status da reserva correspondente, sem processá-las em duplicidade.|(+Interfaces/Confiabilidade)| CP3 |
 | <span id="rnf06"></span>RNF06 | Capacidade e desempenho sob carga | O sistema deve suportar 200 usuários simultâneos ativos (navegando, reservando ou preenchendo formulários), com tempo de resposta ≤ 3s para 95% das requisições e taxa de erro ≤ 2% (respostas 5xx ou timeout), medidos em teste de carga de 10 minutos em ambiente de homologação. | Performance | CP1, CP3, CP5 |
@@ -80,13 +88,15 @@ A página [Rastreabilidade](../planejamento/rastreabilidade.md), em *Planejament
 | Contribuição Principal | CP | VN | RFs/RNs | RNFs |
 | --- | --- | --- | --- | --- |
 | OE1 | CP1 | VN01 | RF01, RF02, RF03, RF20, RF04 | RNF01, RNF03, RNF04, RNF06, RNF07, RNF10 |
-| OE1 | CP2 | VN02 | RF05, RN01, RN02 | RNF01, RNF07, RNF09, RNF10 |
-| OE2 | CP3 | VN03 | RF06, RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF36, RF20, RF29, RN03, RN04 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF06, RNF07, RNF08, RNF10 |
-| OE3 | CP4 | VN04 | RF18, RF19, RF20, RF21, RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RN03, RN05 | RNF01, RNF04, RNF07, RNF08, RNF10 |
-| OE2 | CP5 | VN05 | RF30, RF31, RF32, RF37, RN06 | RNF01, RNF06, RNF07, RNF10 |
+| OE1 | CP2 | VN02 | RF05, RN01 | RNF01, RNF07, RNF09, RNF10 |
+| OE2 | CP3 | VN03 | RF06, RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF36, RF20, RF29, RN02, RN03 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF06, RNF07, RNF08, RNF10 |
+| OE3 | CP4 | VN04 | RF18, RF19, RF20, RF21, RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RN02, RN04 | RNF01, RNF04, RNF07, RNF08, RNF10 |
+| OE2 | CP5 | VN05 | RF30, RF31, RF32, RF37, RN05 | RNF01, RNF06, RNF07, RNF10 |
 | OE1 | CP6 | VN06 | RF20, RF33, RF34, RF35 | RNF01, RNF04, RNF07, RNF08, RNF10 |
 
 Os vínculos de RF20 com outras CPs representam dependências de gestão de acesso; sua origem permanece na CP4 e sua implementação dinâmica continua fora do MVP. A presença de RNF06 e RNF10 na matriz geral também não os inclui no MVP, conforme a ata de 11/10.
+
+O vínculo de RN02 com CP4 decorre do cadastro único de clientes e voluntários, validado na [ata de 08/11/2026, seção 5.2](../atas-reuniao/unidade-3/08-11.md#52-telas-de-login-cadastro-geral-e-fluxo-de-autenticacao); sua origem no catálogo permanece na CP3.
 
 <!--
 ## 8.5 Árvore de Rastreabilidade

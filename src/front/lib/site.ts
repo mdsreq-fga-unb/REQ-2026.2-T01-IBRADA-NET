@@ -16,13 +16,8 @@ export const navItems = [
     description: 'História, diretoria e transparência',
   },
   {
-    href: '/atuacao',
-    label: 'Atuação & Projetos',
-    description: 'Regularização fundiária, agroecologia e inclusão social',
-  },
-  {
     href: '/ecoturismo',
-    label: 'Ecoturismo Comunitário',
+    label: 'Ecoturismo',
     description: 'Vivências no Cerrado e trilhas ecológicas',
   },
   {
