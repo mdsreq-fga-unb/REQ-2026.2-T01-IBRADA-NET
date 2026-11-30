@@ -2686,7 +2686,7 @@
 <blockquote>
 <p>Os protótipos foram desenvolvidos para auxiliar na representação do fluxo e do aspecto visual do produto. O conteúdo apresentado nas imagens pode não refletir a versão final planejada.</p>
 </blockquote>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">EP02</label><label for="__tabbed_1_2">EP05</label><label for="__tabbed_1_3">EP08</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">EP02</label><label for="__tabbed_1_2">EP05</label><label for="__tabbed_1_3">EP07</label><label for="__tabbed_1_4">EP08</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><div class="swiper ibrada-carousel">
@@ -2698,6 +2698,10 @@
     <div class="swiper-slide">
       <img src="../../../assets/prototipos/us03.png" alt="Protótipo da US03">
       <p class="slide-caption">US03</p>
+    </div>
+    <div class="swiper-slide">
+      <img src="../../../assets/prototipos/us24.svg" alt="Protótipo de baixa fidelidade da US24">
+      <p class="slide-caption">US24 (baixa fidelidade)</p>
     </div>
   </div>
   <div class="swiper-pagination"></div>
@@ -2711,6 +2715,19 @@
     <div class="swiper-slide">
       <img src="../../../assets/prototipos/us11.png" alt="Protótipo da US11 e US12">
       <p class="slide-caption">US11 e US12</p>
+    </div>
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div></p>
+</div>
+<div class="tabbed-block">
+<p><div class="swiper ibrada-carousel">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="../../../assets/prototipos/us16.png" alt="Protótipo da US16">
+      <p class="slide-caption">US16</p>
     </div>
   </div>
   <div class="swiper-pagination"></div>
@@ -2737,7 +2754,7 @@
 <blockquote>
 <p>Alguns diagramas representam mais de uma história de usuário. Nestes casos, as histórias complementam ou representam o mesmo fluxo de atividades.</p>
 </blockquote>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">EP02</label><label for="__tabbed_2_2">EP05</label><label for="__tabbed_2_3">EP08</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">EP02</label><label for="__tabbed_2_2">EP05</label><label for="__tabbed_2_3">EP07</label><label for="__tabbed_2_4">EP08</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><div class="swiper ibrada-carousel">
@@ -2768,6 +2785,25 @@
   <div class="swiper-button-prev"></div>
   <div class="swiper-button-next"></div>
 </div></p>
+</div>
+<div class="tabbed-block">
+<p><strong>US16 — Candidatar-se a uma oportunidade</strong></p>
+<pre class="mermaid"><code>flowchart TD
+    A([Início]) --&gt; B[Visitante abre a oportunidade]
+    B --&gt; C{Está autenticado?}
+    C -- Não --&gt; D[Redireciona para o login] --&gt; B
+    C -- Sim --&gt; E{Tem perfil de voluntário?}
+    E -- Não --&gt; F[Completa o perfil em Minha conta] --&gt; G[Retorna à oportunidade]
+    G --&gt; H
+    E -- Sim --&gt; H{Oportunidade aberta?}
+    H -- Não --&gt; I[Exibe erro: oportunidade encerrada] --&gt; Z([Fim])
+    H -- Sim --&gt; J{Já se candidatou?}
+    J -- Sim --&gt; K[Exibe erro: candidatura duplicada] --&gt; Z
+    J -- Não --&gt; L[Informa experiência na área e mensagem opcional]
+    L --&gt; M[Envia a candidatura]
+    M --&gt; N[Registra com status Inscrito no funil - US18]
+    N --&gt; O[Exibe mensagem de sucesso e marca Candidatura enviada]
+    O --&gt; Z</code></pre>
 </div>
 <div class="tabbed-block">
 <p><div class="swiper ibrada-carousel">

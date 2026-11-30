@@ -2682,6 +2682,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#informacoes-do-pacote-cadastradas-pelo-gestor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Informações do pacote cadastradas pelo gestor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prototipo" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2780,6 +2791,45 @@
 <li>[x] A experiência cadastrada deve aparecer no catálogo conforme sua disponibilidade.</li>
 </ul>
 <p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64">issue #64</a>.</em></p>
+<h2 id="informacoes-do-pacote-cadastradas-pelo-gestor">Informações do pacote cadastradas pelo gestor</h2>
+<p>As informações exibidas no catálogo (US02) e na página de detalhes (US03) vêm do cadastro do pacote, sem valores fixos no site:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Obrigatório</th>
+<th>Onde aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local de atuação, comunidade anfitriã, bioma e dificuldade</td>
+<td>Sim, porém comunidade anfitriã tem que ser opcional</td>
+<td>Card do catálogo e cabeçalho do detalhe</td>
+</tr>
+<tr>
+<td>Data de início e de término</td>
+<td>Sim</td>
+<td>Período exibido no detalhe e duração do pacote</td>
+</tr>
+<tr>
+<td>Ponto e horário de encontro</td>
+<td>Sim</td>
+<td>Detalhe</td>
+</tr>
+<tr>
+<td>O que está incluso</td>
+<td>Sim (ao menos um item)</td>
+<td>Detalhe</td>
+</tr>
+<tr>
+<td>Regras de conservação, recomendações de vestuário, impacto na comunidade, guia local e máximo de pessoas por reserva (padrão 6)</td>
+<td>Não</td>
+<td>Detalhe; a seção é omitida quando não cadastrada</td>
+</tr>
+</tbody>
+</table>
+<p>Cada pacote tem uma única data (início e término). Uma nova saída é cadastrada como outro pacote.</p>
 <h2 id="prototipo">Protótipo</h2>
 <!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US11](../assets/prototipos/us11.png) -->
 

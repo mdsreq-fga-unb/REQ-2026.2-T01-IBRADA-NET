@@ -2682,10 +2682,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#prototipo" class="md-nav__link">
+  <a href="#diagrama-de-atividades" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Protótipo
+        Diagrama de atividades
       
     </span>
   </a>
@@ -2789,10 +2789,19 @@
 <li>[ ] Ao confirmar a intenção de reserva, o sistema deve reservar a quantidade de vagas em transação ACID com status "Pendente", iniciando uma contagem regressiva de 30 minutos para conclusão do pagamento (RNF02).</li>
 </ul>
 <p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/61">issue #61</a>.</em></p>
-<h2 id="prototipo">Protótipo</h2>
-<!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US08](../assets/prototipos/us08.png) -->
-
-<p><em>Espaço reservado para a captura da prototipação desta história.</em></p>
+<h2 id="diagrama-de-atividades">Diagrama de atividades</h2>
+<pre class="mermaid"><code>flowchart TD
+    A["Abrir experiência"] --&gt; B{"Cliente autenticado?"}
+    B --&gt;|Não| C["Entrar e voltar"]
+    B --&gt;|Sim| D["Informar quantidade"]
+    C --&gt; D
+    D --&gt; E["Solicitar reserva"]
+    E --&gt; F{"Data válida e vagas disponíveis?"}
+    F --&gt;|Não| G["Exibir motivo da falha"]
+    G --&gt;|Quando corrigível| D
+    F --&gt;|Sim| H["Reter vagas e criar reserva pendente em transação"]
+    H --&gt; I["Iniciar prazo de 30 minutos"]
+    I --&gt; J["Abrir revisão da US09"]</code></pre>
 <h2 id="dor-e-dod">DoR e DoD</h2>
 <p>A verificação segue a <a href="../../documento-visao/9_dor_dod/#91-definition-of-ready-dor">Definition of Ready</a> e a <a href="../../documento-visao/9_dor_dod/#92-definition-of-done-dod">Definition of Done</a> do projeto.</p>
 

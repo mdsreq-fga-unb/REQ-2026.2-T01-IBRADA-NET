@@ -2682,10 +2682,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#prototipo" class="md-nav__link">
+  <a href="#diagrama-de-atividades" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Protótipo
+        Diagrama de atividades
       
     </span>
   </a>
@@ -2787,10 +2787,25 @@
 <li>[ ] O sistema só deve prosseguir para o pagamento após a confirmação explícita dos dados pelo cliente.</li>
 </ul>
 <p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62">issue #62</a>.</em></p>
-<h2 id="prototipo">Protótipo</h2>
-<!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US09](../assets/prototipos/us09.png) -->
-
-<p><em>Espaço reservado para a captura da prototipação desta história.</em></p>
+<h2 id="diagrama-de-atividades">Diagrama de atividades</h2>
+<pre class="mermaid"><code>flowchart TD
+    A["Abrir resumo"] --&gt; B{"Reserva ativa?"}
+    B --&gt;|Não| C["Exibir estado"]
+    B --&gt;|Sim| D["Revisar dados"]
+    D --&gt; E{"Editar quantidade?"}
+    E --&gt;|Sim| F["Informar vagas"]
+    F --&gt; G{"Edição viável?"}
+    G --&gt;|Sem vagas| H["Exibir erro"]
+    H --&gt; F
+    G --&gt;|Prazo vencido| M["Exibir expiração"]
+    G --&gt;|Sim| I["Recalcular total"]
+    I --&gt; D
+    E --&gt;|Não| J["Confirmar dados"]
+    J --&gt; K{"Confirmação válida?"}
+    K --&gt;|Prazo vencido| N["Exibir expiração"]
+    K --&gt;|Resumo desatualizado| A
+    K --&gt;|Sim| L["Liberar pagamento"]</code></pre>
+<p>A reserva está ativa enquanto estiver pendente e dentro do prazo. O resumo exibe experiência, data, quantidade, valores e condições. Ao salvar uma edição, o sistema recalcula o total e volta à revisão. O pagamento da US10 só é liberado depois que o cliente confirma a versão atual do resumo dentro do prazo.</p>
 <h2 id="dor-e-dod">DoR e DoD</h2>
 <p>A verificação segue a <a href="../../documento-visao/9_dor_dod/#91-definition-of-ready-dor">Definition of Ready</a> e a <a href="../../documento-visao/9_dor_dod/#92-definition-of-done-dod">Definition of Done</a> do projeto.</p>
 
