@@ -88,7 +88,7 @@ window.MAPA_DATA = {
    ]
   },
   "EP02": {
-   "nome": "Descoberta de experiências e pacotes",
+   "nome": "Descoberta de pacotes",
    "tema": "T02",
    "cp": "CP3",
    "rn": [],
@@ -114,7 +114,7 @@ window.MAPA_DATA = {
    ]
   },
   "EP05": {
-   "nome": "Gestão de experiências e pacotes",
+   "nome": "Gestão de pacotes",
    "tema": "T02",
    "cp": "CP3",
    "rn": [],
@@ -140,7 +140,7 @@ window.MAPA_DATA = {
    "tema": "T03",
    "cp": "CP4",
    "rn": [
-    "RN05"
+    "RN02"
    ],
    "rnf": [
     "RNF01",
@@ -199,7 +199,8 @@ window.MAPA_DATA = {
    "desc": "Cada email registrado pode ter apenas um usuário vinculado a ele.",
    "rel": "CP3",
    "cps": [
-    "CP3"
+    "CP3",
+    "CP4"
    ]
   },
   "RN03": {
@@ -207,16 +208,15 @@ window.MAPA_DATA = {
    "desc": "Os pagamentos realizados no produto deverão utilizar um gateway externo via API, exibindo o status do pagamento.",
    "rel": "CP3",
    "cps": [
-    "CP3",
-    "CP4"
+    "CP3"
    ]
   },
   "RN04": {
    "nome": "Filtro de candidatos.",
-   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.",
+   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências anteriores etc.). Essa filtragem deve ser feita de forma automática pelo sistema e deve listar os candidatos em uma classificação disponibilizada para os gestores; a decisão sobre cada candidatura (aprovar, não selecionar ou manter em análise) é tomada manualmente pelo gestor.",
    "rel": "CP4",
    "cps": [
-    "CP5"
+    "CP4"
    ]
   },
   "RN05": {
@@ -254,7 +254,7 @@ window.MAPA_DATA = {
   },
   "RNF03": {
    "nome": "Desempenho do catálogo",
-   "desc": "As listagens de projetos e do catálogo de experiências devem carregar em até 3 segundos, em pelo menos 95% das medições, com conexão de 15 Mbps ou mais e com até 50 usuários simultâneos.",
+   "desc": "As listagens de projetos e do catálogo de pacotes devem carregar em até 3 segundos, em pelo menos 95% das medições, com conexão de 15 Mbps ou mais e com até 50 usuários simultâneos.",
    "classe": "Performance",
    "rel": "CP1, CP3",
    "cps": [
@@ -336,7 +336,7 @@ window.MAPA_DATA = {
     "O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.",
     "Ao concluir a triagem, o sistema deve registrar no banco de dados apenas o perfil selecionado, o tipo de solicitação, o departamento de destino e as respostas escolhidas durante a triagem. O nome, o celular e o município/UF informados no formulário de contato devem ser usados exclusivamente para montar a mensagem de WhatsApp ou de e-mail, sem serem gravados no banco de dados.",
     "Após o envio, o sistema deve encaminhar o visitante ao WhatsApp ou ao email do IBRADA, com uma mensagem automática informando: A palavra-chave (Assunto), nome, número de telefone e município/estado de cada contato.",
-    "O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido."
+    "O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido; nesse caso, o encaminhamento ao WhatsApp não deve ser realizado."
    ],
    "issue": 58,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58",
@@ -358,7 +358,9 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve permitir o preenchimento dos dados de identificação e contato da organização e do representante interessado.",
     "O sistema deve disponibilizar uma seção de texto livre para que o usuário possa descrever o tipo de parceria que queira sugerir ou trabalhar.",
-    "Deve haver um botão para enviar a proposta. O botão deve ser bloqueado caso algum campo de identificação não seja preenchido."
+    "Deve haver um botão para enviar a proposta, bloqueado enquanto nome da instituição, responsável, e-mail ou proposta não forem preenchidos; CNPJ e telefone são opcionais.",
+    "Caso o registro não possa ser salvo, o sistema deve informar a falha ao usuário com uma mensagem de erro.",
+    "Ao enviar uma solicitação de parceria, o sistema deve salvá-la no estado \"Nova\"."
    ],
    "feitos": [0, 1],
    "issue": 44,
@@ -381,7 +383,9 @@ window.MAPA_DATA = {
    "historia": "Como gestor do IBRADA, quero visualizar as solicitações de parceria recebidas e suas informações, para organizar sua análise e entrar em contato com os potenciais parceiros.",
    "criterios": [
     "O sistema deve disponibilizar um ambiente com uma lista com as propostas enviadas para os gestores. Deve ser possível selecionar um item da lista para sua própria seção.",
-    "Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta)."
+    "Caso não haja registros, o sistema deve informar que a lista está vazia.",
+    "Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta).",
+    "O sistema deve permitir que o gestor altere livremente o estado da solicitação (Nova, Em Análise, Respondida ou Arquivada)."
    ],
    "issue": 45,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45",
@@ -403,9 +407,9 @@ window.MAPA_DATA = {
    "historia": "Como visitante, quero visualizar o catálogo de pacotes de ecoturismo, para conhecer as opções disponíveis e escolher a mais adequada ao meu interesse e planejamento.",
    "criterios": [
     "O sistema deve exibir uma lista dos pacotes de ecoturismo com imagem de destaque, nome, descrição, data, vagas disponíveis e valor por pessoa.",
-    "Experiências sem vagas ou indisponíveis devem ser sinalizadas na listagem, desabilitando o clique para compra.",
+    "Pacotes sem vagas ou indisponíveis devem ser sinalizados na listagem, desabilitando o clique para compra.",
     "O catálogo deve carregar em até 3 segundos em condições normais de conexão (RNF03).",
-    "O sistema deve permitir que o usuário selecione uma experiência e direcione para sua própria página de detalhes."
+    "O sistema deve permitir que o usuário selecione um pacote e direcione para sua própria página de detalhes."
    ],
    "feitos": [0, 1],
    "issue": 59,
@@ -426,8 +430,8 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como visitante, quero visualizar as informações detalhadas de um pacote de ecoturismo selecionado, para planejar minha participação com precisão.",
    "criterios": [
-    "A página de cada experiência deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).",
-    "O sistema deve exibir uma opção para reservar, e bloqueá-la caso a experiência esteja indisponível ou sem vagas."
+    "A página de cada pacote deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).",
+    "O sistema deve exibir uma opção para reservar, e bloqueá-la caso o pacote esteja indisponível ou sem vagas."
    ],
    "feitos": [0],
    "issue": 60,
@@ -448,9 +452,9 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como visitante, quero compartilhar um pacote de ecoturismo, para apresentá-lo a outras pessoas interessadas.",
    "criterios": [
-    "O sistema deve disponibilizar, na página de cada experiência, uma opção para compartilhar seu conteúdo.",
-    "O conteúdo compartilhado deve identificar a experiência (nome e descrição resumida).",
-    "O link compartilhado deve direcionar para a página de detalhes da experiência identificada."
+    "O sistema deve disponibilizar, na página de cada pacote, uma opção para compartilhar seu conteúdo.",
+    "O conteúdo compartilhado deve identificar o pacote (nome e descrição resumida).",
+    "O link compartilhado deve direcionar para a página de detalhes do pacote identificado."
    ],
    "issue": 69,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/69",
@@ -468,9 +472,9 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic4",
    "valorNegocio": "4 / 2,22",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para garantir minha vaga na experiência desejada.",
+   "historia": "Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para garantir minha vaga no pacote desejado.",
    "criterios": [
-    "O sistema deve permitir que o cliente autenticado selecione uma experiência com vaga disponível e informe os dados da reserva.",
+    "O sistema deve permitir que o cliente autenticado selecione um pacote com vaga disponível e informe os dados da reserva.",
     "Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.",
     "O sistema deve verificar a disponibilidade de vagas via transação ACID no banco de dados, bloqueando concorrência (overbooking). Caso não haja vagas deve retornar mensagem de erro.",
     "Havendo vagas, registrar reserva Pendente e iniciar cronômetro de 30 minutos de retenção temporária das vagas.",
@@ -495,7 +499,7 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como cliente, quero visualizar um resumo completo da minha reserva e confirmar os dados antes do pagamento, para validar as informações do passeio e os valores, evitando erros ou cobranças indevidas.",
    "criterios": [
-    "Antes do pagamento, o sistema deve exibir um resumo da reserva com experiência, data, quantidade, valores, condições e tempo regressivo restante da pré-reserva.",
+    "Antes do pagamento, o sistema deve exibir um resumo da reserva com pacote, data, quantidade, valores, condições e tempo regressivo restante da pré-reserva.",
     "O sistema deve permitir que o cliente volte e altere os dados da reserva dentro do prazo de 30 minutos antes de confirmá-la.",
     "O sistema só deve prosseguir para o pagamento após a confirmação explícita dos dados pelo cliente.",
     "Cancelar automaticamente a reserva e liberar a vaga se o tempo de retenção temporária expirar antes do checkout."
@@ -542,10 +546,10 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como gestor do IBRADA, quero cadastrar novos pacotes de ecoturismo, informando seus roteiros, datas, valores e disponibilidade, para oferecê-los aos clientes interessados.",
    "criterios": [
-    "O sistema deve verificar o preenchimento dos campos obrigatórios da experiência (roteiro, datas, valores e disponibilidade).",
-    "O cadastro de experiências deve ser permitido apenas ao gestor autenticado.",
-    "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a experiência seja salva.",
-    "A experiência cadastrada deve aparecer no catálogo conforme sua disponibilidade."
+    "O sistema deve verificar o preenchimento dos campos obrigatórios do pacote (roteiro, datas, valores e disponibilidade).",
+    "O cadastro de pacotes deve ser permitido apenas ao gestor autenticado.",
+    "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso o pacote seja salvo.",
+    "O pacote cadastrado deve aparecer no catálogo conforme sua disponibilidade."
    ],
    "feitos": [0, 1, 2, 3],
    "issue": 64,
@@ -566,8 +570,8 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como gestor, quero habilitar ou desabilitar a disponibilidade de pacotes de ecoturismo, para controlar a oferta dos pacotes.",
    "criterios": [
-    "O sistema deve permitir que o gestor autenticado marque uma experiência como disponível ou indisponível.",
-    "Experiências indisponíveis devem ser sinalizadas no catálogo e não devem aceitar novas reservas.",
+    "O sistema deve permitir que o gestor autenticado marque um pacote como disponível ou indisponível.",
+    "Pacotes indisponíveis devem ser sinalizados no catálogo e não devem aceitar novas reservas.",
     "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário."
    ],
    "feitos": [0, 2],
@@ -784,7 +788,7 @@ window.MAPA_DATA = {
    "historia": "Como visitante da plataforma, quero visualizar as informações detalhadas de uma oportunidade de voluntariado selecionada, para conhecer o projeto associado, a duração, a disponibilidade e as habilidades requeridas.",
    "criterios": [
     "A página de cada oportunidade deve conter todas as informações sobre a atividade de voluntariado (projeto associado, atividades planejadas, duração, disponibilidade e habilidades requeridas).",
-    "O sistema deve exibir uma opção para se candidatar, e bloqueá-la caso a oportunidade não esteja disponível ou não esteja aceitando candidatos."
+    "O sistema deve exibir uma opção para se candidatar. Oportunidades pausadas pelo gestor deixam de ser exibidas na listagem pública, em vez de aparecer com a opção bloqueada."
    ],
    "issue": 41,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/41",
@@ -878,7 +882,8 @@ window.MAPA_DATA = {
     "O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.",
     "Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.",
     "O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.",
-    "Estruturar os candidatos nas 4 etapas mínimas: 1. Inscritos, 2. Em Triagem, 3. Em Avaliação/Contato, 4. Concluídos (Aprovados ou Não Selecionados)."
+    "Estruturar os candidatos nas 4 etapas mínimas: 1. Inscritos, 2. Em Triagem, 3. Em Avaliação/Contato, 4. Concluídos (Aprovados ou Não Selecionados).",
+    "O sistema deve permitir que o gestor altere a etapa das candidaturas no funil."
    ],
    "issue": 68,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/68",
