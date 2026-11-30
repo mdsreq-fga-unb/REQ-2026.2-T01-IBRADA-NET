@@ -3,7 +3,7 @@ import {
   Injectable,
   Logger,
 } from '@nestjs/common';
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { PaymentStatus } from '../generated/prisma/enums.js';
 import { MAX_PARCELAS_SEM_JUROS } from './pagamentos.constants.js';
 
@@ -233,6 +233,19 @@ export class PagBankService {
     };
   }
 
+  private async getJson<T>(path: string): Promise<T | null> {
+    const response = await fetch(`${this.apiUrl}${path}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+        Accept: 'application/json',
+      },
+    });
+
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  }
+
   /**
    * Consulta o status atual de um checkout/pedido no PagBank (usado no retorno do cliente).
    */
@@ -240,16 +253,10 @@ export class PagBankService {
     if (!this.token) return null;
 
     try {
-      const response = await fetch(`${this.apiUrl}/checkouts/${encodeURIComponent(checkoutId)}`, {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${this.token}`,
-          Accept: 'application/json',
-        },
-      });
-
-      if (!response.ok) return null;
-      const body = (await response.json()) as PagBankWebhookBody;
+      const body = await this.getJson<PagBankWebhookBody>(
+        `/checkouts/${encodeURIComponent(checkoutId)}`,
+      );
+      if (!body) return null;
 
       if (Array.isArray(body.charges) && body.charges.length > 0) {
         return this.parseNotificationPayload(body);
@@ -270,19 +277,11 @@ export class PagBankService {
         }
 
         if (latestOrder.id) {
-          const orderResp = await fetch(
-            `${this.apiUrl}/orders/${encodeURIComponent(latestOrder.id)}`,
-            {
-              method: 'GET',
-              headers: {
-                Authorization: `Bearer ${this.token}`,
-                Accept: 'application/json',
-              },
-            },
+          const orderBody = await this.getJson<PagBankWebhookBody>(
+            `/orders/${encodeURIComponent(latestOrder.id)}`,
           );
 
-          if (orderResp.ok) {
-            const orderBody = (await orderResp.json()) as PagBankWebhookBody;
+          if (orderBody) {
             const parsed = this.parseNotificationPayload(orderBody);
             return {
               ...parsed,
@@ -350,10 +349,14 @@ export class PagBankService {
     if (!this.token || !signatureHeader) {
       return false;
     }
-    const expected = createHash('sha256')
-      .update(`${this.token}-${rawBody}`)
-      .digest('hex');
-    return expected === signatureHeader.trim().toLowerCase();
+    const expected = Buffer.from(
+      createHash('sha256')
+        .update(`${this.token}-${rawBody}`)
+        .digest('hex'),
+      'utf8',
+    );
+    const received = Buffer.from(signatureHeader.trim().toLowerCase(), 'utf8');
+    return expected.length === received.length && timingSafeEqual(expected, received);
   }
 
   /**
@@ -364,7 +367,7 @@ export class PagBankService {
     headerEventId?: string,
   ): NormalizedPagBankNotification {
     const body = (rawPayload ?? {}) as PagBankWebhookBody;
-    const charge = Array.isArray(body.charges) && body.charges.length > 0 ? body.charges[0] : undefined;
+    const charge = this.selectPrimaryCharge(body.charges);
 
     const rawStatus = (charge?.status ?? body.status ?? 'WAITING').toUpperCase();
     const status = this.mapPagBankStatus(rawStatus);
@@ -397,6 +400,19 @@ export class PagBankService {
       installments,
       failureReason,
     };
+  }
+
+  private selectPrimaryCharge(charges?: PagBankChargePayload[]): PagBankChargePayload | undefined {
+    if (!Array.isArray(charges) || charges.length === 0) {
+      return undefined;
+    }
+
+    const approvedCharge = charges.find((c) => {
+      const status = c.status?.toUpperCase();
+      return status === 'PAID' || status === 'AUTHORIZED';
+    });
+
+    return approvedCharge ?? charges[charges.length - 1];
   }
 
   private mapPagBankStatus(rawStatus: string): PaymentStatus {
