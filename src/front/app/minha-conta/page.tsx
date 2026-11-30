@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  ArrowLeft,
   CheckCircle2,
   ClipboardList,
   HeartHandshake,
@@ -49,8 +50,33 @@ import { formatarPeriodoExperiencia } from "@/lib/experiencias";
 import { mensagemDeErro } from "@/lib/gestor-oportunidades";
 import {
   calcularSegundosRestantesReserva,
+  resolverDestinoPosLogin,
   type StatusReserva,
 } from "@/lib/reservas-helpers";
+
+function RetornoReservaBanner() {
+  const searchParams = useSearchParams();
+  const destino = resolverDestinoPosLogin(searchParams.get("retorno"));
+  const podeVoltarParaReserva =
+    destino.startsWith("/ecoturismo/") || destino.startsWith("/reservas/");
+
+  if (!podeVoltarParaReserva) return null;
+
+  return (
+    <div className="mb-6 flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm font-medium text-foreground">
+        Após atualizar seus dados cadastrais, retorne para concluir sua reserva.
+      </p>
+      <Link
+        href={destino}
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+      >
+        <ArrowLeft className="size-4" />
+        <span>Voltar para a reserva</span>
+      </Link>
+    </div>
+  );
+}
 
 const ROLE_LABELS: Record<Role, string> = {
   CLIENTE: "Cliente IBRADA",
@@ -749,6 +775,9 @@ export default function MinhaConta() {
                 id="dados-pessoais"
                 className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8"
               >
+                <Suspense fallback={null}>
+                  <RetornoReservaBanner />
+                </Suspense>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 className="font-serif text-2xl font-bold text-foreground">Dados pessoais</h2>
