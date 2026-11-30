@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-IBRADA-NET/evidencias/analise-dominio/">
       
       
-        <link rel="prev" href="../ciclos/ciclo3/">
+        <link rel="prev" href="../ciclos/ciclo4/">
       
       
         <link rel="next" href="../oficina-validacao/">
@@ -710,6 +710,34 @@
     
   
     Incremento 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ciclos/ciclo4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremento 4
   
 
     
@@ -2751,7 +2779,7 @@
 <p>A análise de domínio é uma etapa fundamental para traduzir os valores e objetivos de alto nível do IBRADA em regras de negócio concretas e operacionais. Embora os princípios de ecoturismo sustentável e fortalecimento comunitário orientem o projeto, é necessário aprofundar o entendimento técnico e processual de quatro eixos centrais do portal:  Reserva, Pagamento, Seleção de Voluntários e Atendimento.</p>
 <p>Como já explicado na <a href="../../documento-visao/5_requisitos/">Engenharia de Requisitos</a>, este artefato mapeia as questões cruciais a serem investigadas junto aos representantes (stakeholders). Nenhuma regra de negócio é implementada sem validação prévia; portanto, as questões ainda não respondidas encontram-se sinalizadas como pendentes, aguardando as próximas rodadas de elicitação (entrevistas e reuniões).</p>
 <h2 id="registro-de-analise-de-dominio">Registro de Análise de Domínio</h2>
-<p>As regras de negócio e as user stories associadas as partes de reserva, pagamento e notificação estão previstas para ciclos futuros, de modo que seu detalhamento ocorrerá num momento posterior, em preparação para o início de seus respectivos ciclos.</p>
+<p>As regras de reserva e pagamento foram detalhadas durante os Incrementos 3 e 4 e estão parcialmente definidas na tabela abaixo. As histórias US08 a US10 entraram em construção com essas regras como exceção registrada na <a href="../ciclos/ciclo4/#definition-of-ready">DoR do Incremento 4</a>. As regras de notificação permanecem fora do MVP.</p>
 <table>
 <thead>
 <tr>
@@ -2767,18 +2795,18 @@
 <tr>
 <td>Reserva</td>
 <td>Como funciona o controle de disponibilidade, quais são os estados possíveis da reserva, as regras de cancelamento, políticas de alteração e os mecanismos de prevenção de conflitos de agenda?</td>
-<td>A levantar com os representantes</td>
-<td>A definir (Operações IBRADA)</td>
-<td>A definir</td>
-<td>Pendente</td>
+<td>Definido: reserva exige login; as vagas ficam retidas com status "Pendente" por 30 minutos em transação ACID, o que impede overbooking; pacote indisponível bloqueia novas reservas; o fechamento acontece no site, e o WhatsApp fica só para dúvidas. Ainda não definido: regras de cancelamento e alteração da reserva, e a origem do limite de 6 participantes por compra.</td>
+<td>Atas de <a href="../../atas-reuniao/unidade-3/22-11/">22/11</a> e <a href="../../atas-reuniao/unidade-3/29-11/">29/11</a>; critérios da US08</td>
+<td>US08, US09, US12</td>
+<td>Parcialmente definido</td>
 </tr>
 <tr>
 <td>Pagamento</td>
 <td>Quais serão as formas de pagamento aceitas, como gerenciar os estados da transação, e quais são os fluxos para falhas, cancelamentos e eventual reembolso?</td>
-<td>A levantar com os representantes</td>
-<td>A definir (Financeiro IBRADA)</td>
-<td>A definir</td>
-<td>Pendente</td>
+<td>Definido: pagamento terceirizado para o PagSeguro (PagBank), com status aprovado, pendente ou recusado; vaga confirmada só após aprovação. Ainda não definido com o cliente: formas de pagamento aceitas, fluxo de reembolso e regras de cancelamento.</td>
+<td>Atas de <a href="../../atas-reuniao/unidade-3/01-11/">01/11</a> e <a href="../../atas-reuniao/unidade-3/08-11/">08/11</a>; critérios da US10</td>
+<td>US10</td>
+<td>Parcialmente definido</td>
 </tr>
 <tr>
 <td>Seleção de voluntários</td>

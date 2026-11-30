@@ -716,6 +716,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidencias/ciclos/ciclo4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremento 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1606,6 +1634,17 @@
     <span class="md-ellipsis">
       
         9.2 Definition of Done (DoD)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-registro-da-situacao-das-entregas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Registro da situação das entregas
       
     </span>
   </a>
@@ -2750,6 +2789,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#93-registro-da-situacao-das-entregas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Registro da situação das entregas
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2870,6 +2920,98 @@
 <p><strong>Maturidade e Progresso:</strong> A ausência do checklist preenchido em itens que ainda estão em desenvolvimento não configura falha do processo enquanto o projeto não os apresentar como concluídos.</p>
 </li>
 </ul>
+<h2 id="93-registro-da-situacao-das-entregas">9.3 Registro da situação das entregas</h2>
+<p>Para que o status de uma história corresponda ao que foi de fato avaliado, os registros de DoR, DoD e validação usam o vocabulário abaixo.</p>
+<h3 id="objeto-avaliado">Objeto avaliado</h3>
+<table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>O que foi avaliado</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Protótipo</strong></td>
+<td>Tela ou fluxo no Figma, sem código.</td>
+<td>Sessão de <a href="../../atas-reuniao/unidade-3/01-11/">01/11</a></td>
+</tr>
+<tr>
+<td><strong>Back testado</strong></td>
+<td>Serviço ou endpoint com testes automatizados, sem interface.</td>
+<td>US11 e US12 em <a href="../../atas-reuniao/unidade-3/15-11/">15/11</a></td>
+</tr>
+<tr>
+<td><strong>Front estático</strong></td>
+<td>Tela implementada com dados fictícios, sem integração com o back-end.</td>
+<td>US02 e US03 em <a href="../../atas-reuniao/unidade-3/15-11/">15/11</a></td>
+</tr>
+<tr>
+<td><strong>Integrado parcial</strong></td>
+<td>Front e back integrados, mas a jornada não pode ser percorrida pelo caminho real do usuário ou falha em uma etapa.</td>
+<td>US14 por rota direta em 15/11; US09 em <a href="../../atas-reuniao/unidade-3/29-11/">29/11</a></td>
+</tr>
+<tr>
+<td><strong>Integrado ponta a ponta</strong></td>
+<td>Jornada completa percorrida pelo caminho real do usuário, em execução.</td>
+<td>US06 e US07 em 15/11</td>
+</tr>
+</tbody>
+</table>
+<p>O resultado de um nível inferior é preservado como evidência, mas não é apresentado como validação de um nível superior: um back-end testado não valida a jornada do gestor, e uma tela estática não valida o fluxo integrado.</p>
+<h3 id="tipos-de-evidencia">Tipos de evidência</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Quem produz</th>
+<th>Onde fica registrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inspeção de requisitos</strong></td>
+<td>Equipe de requisitos (checklists, walkthroughs)</td>
+<td>Página de evidência do incremento, com artefato e versão examinados</td>
+</tr>
+<tr>
+<td><strong>Teste de código</strong></td>
+<td>Equipe de desenvolvimento</td>
+<td>PR e suíte de testes (Jest/Supertest)</td>
+</tr>
+<tr>
+<td><strong>Aceite do cliente</strong></td>
+<td>Cliente ou proxy</td>
+<td>Ata da reunião de validação ou vídeo de validação assíncrona</td>
+</tr>
+</tbody>
+</table>
+<p>Esses três tipos permanecem separados: o aceite do cliente não substitui o teste de código, e o teste de código não substitui o aceite.</p>
+<h3 id="status-usados-nas-paginas-de-incremento">Status usados nas páginas de incremento</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aceita pelo cliente</strong></td>
+<td>Validada sem pendências na reunião indicada. Os demais critérios do DoD são avaliados na mesma linha.</td>
+</tr>
+<tr>
+<td><strong>Não concluída</strong></td>
+<td>Validada com ressalvas, postergada ou com erro. A pendência fica registrada e a história é transportada.</td>
+</tr>
+<tr>
+<td><strong>Não comprovada</strong></td>
+<td>A ata declara a validação, mas não há registro da sessão ou da demonstração.</td>
+</tr>
+</tbody>
+</table>
+<p>Uma história só é declarada concluída (Done) quando o aceite e os demais critérios do DoD estão atendidos ou com exceção registrada, conforme a seção 9.2. O registro da DoR é feito na página do incremento em que a história foi construída e resumido no campo <em>Maturidade</em> da própria história.</p>
 
 
 
