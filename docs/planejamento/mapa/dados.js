@@ -408,7 +408,7 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve exibir uma lista dos pacotes de ecoturismo com imagem de destaque, nome, descrição, data, vagas disponíveis e valor por pessoa.",
     "Pacotes sem vagas ou indisponíveis devem ser sinalizados na listagem, desabilitando o clique para compra.",
-    "O catálogo deve carregar em até 3 segundos em condições normais de conexão (RNF03).",
+    "O catálogo deve carregar em até 3 segundos, pelo menos 95% das medições, em conexões de 15 mbps ou mais (RNF03).",
     "O sistema deve permitir que o usuário selecione um pacote e direcione para sua própria página de detalhes."
    ],
    "feitos": [0, 1],

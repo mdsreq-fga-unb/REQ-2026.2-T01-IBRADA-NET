@@ -165,7 +165,7 @@
 
 # Definition of Done
 
-Cada linha registra o resultado dos critérios do DoD para uma história. O objeto avaliado segue o vocabulário da [seção 9.3](../../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas). A coluna de RNFs indica os requisitos aplicáveis; a condição de verificação de cada um é tratada no catálogo de requisitos.
+Cada linha registra o resultado dos critérios do DoD para uma história. O objeto avaliado segue o vocabulário da [seção 9.3](../../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas). A coluna de RNFs indica os requisitos aplicáveis; o estado e a evidência de verificação de cada um constam na seção [Estado dos RNFs no Incremento](#estado-dos-rnfs-no-incremento), e a definição geral no catálogo de requisitos.
 
 | História | Objeto avaliado | Aceite (ata) | Revisão e integração (PR) | Testes automatizados | RNFs aplicáveis | Status | Pendências |
 |-|-|-|-|-|-|-|-|
@@ -182,6 +182,17 @@ Cada linha registra o resultado dos critérios do DoD para uma história. O obje
 | [US22](../../user-stories/us22.md) | Integrado ponta a ponta | Sem ata; checklist completo na issue — [15/11](../../atas-reuniao/unidade-3/15-11.md) | Não identificado pelo título | `auth` (unitários e e2e) | [RNF01](../../documento-visao/8_requisitos.md#rnf01), [RNF04](../../documento-visao/8_requisitos.md#rnf04), [RNF08](../../documento-visao/8_requisitos.md#rnf08) | **Aceita pelo cliente** | Critérios e DoD marcados na [issue #47](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47) (14/14). Não há ata que registre a demonstração. |
 | [US23](../../user-stories/us23.md) | Integrado ponta a ponta | Validada — [15/11](../../atas-reuniao/unidade-3/15-11.md) | Não identificado pelo título (candidatos: [#57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/57), [#72](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/72)) | `user` (unitários e e2e) | [RNF01](../../documento-visao/8_requisitos.md#rnf01), [RNF04](../../documento-visao/8_requisitos.md#rnf04), [RNF08](../../documento-visao/8_requisitos.md#rnf08) | **Aceita pelo cliente** | — |
 
+## Estado dos RNFs no Incremento
+
+Cada RNF aplicável às histórias deste incremento é classificado conforme a evidência verificada (`previsto`, `implementado`, `verificado`, `parcialmente verificado` ou `pendente`):
+
+| RNF | Histórias vinculadas | Estado | Evidência e lacunas registradas |
+|-|-|-|-|
+| [RNF01](../../documento-visao/8_requisitos.md#rnf01) — Responsividade da interface | Todas do incremento (`US04`–`US07`, `US14`, `US15`, `US17`, `US19`–`US23`) | **parcialmente verificado** | Telas demonstradas ao vivo em navegador desktop nas atas de [15/11](../../atas-reuniao/unidade-3/15-11.md), [22/11](../../atas-reuniao/unidade-3/22-11.md) e [29/11](../../atas-reuniao/unidade-3/29-11.md). Sem evidência registrada de verificação em múltiplos *breakpoints* (laptop, tablet e smartphone) nem testes automatizados de interface. |
+| [RNF04](../../documento-visao/8_requisitos.md#rnf04) — Autenticação e autorização | Todas do incremento (`US04`–`US07`, `US14`, `US15`, `US17`, `US19`–`US23`) | **parcialmente verificado** | Bloqueio de rotas protegidas sem login (`US07` em [15/11](../../atas-reuniao/unidade-3/15-11.md#42-autenticacao-cadastro-geral-e-lgpd-us04-us06-us07-us23); rota administrativa em [22/11](../../atas-reuniao/unidade-3/22-11.md)) e suítes `auth`, `user`, `oportunidades` e `parcerias`. Falta anexar a saída dos testes e comprovar o registro em log de tentativas não autorizadas (data/hora e rota). |
+| [RNF07](../../documento-visao/8_requisitos.md#rnf07) — Disponibilidade do sistema | `US14`, `US19`, `US20`, `US21` | **pendente** | Demonstrações ocorreram em ambiente local ([15/11](../../atas-reuniao/unidade-3/15-11.md), [22/11](../../atas-reuniao/unidade-3/22-11.md), [29/11](../../atas-reuniao/unidade-3/29-11.md)). A disponibilidade mínima de 98% com monitoramento externo a cada 5 min depende da publicação acordada na [ata de 29/11](../../atas-reuniao/unidade-3/29-11.md#41-deploy-em-producao-paginas-estaticas-e-correcoes-visuais). |
+| [RNF08](../../documento-visao/8_requisitos.md#rnf08) — Proteção de dados pessoais e credenciais (LGPD) | Todas do incremento (`US04`–`US07`, `US14`, `US15`, `US17`, `US19`–`US23`) | **parcialmente verificado** | Política de senha segura e consentimento LGPD (`US23`) demonstrados em [15/11](../../atas-reuniao/unidade-3/15-11.md#42-autenticacao-cadastro-geral-e-lgpd-us04-us06-us07-us23) e [22/11](../../atas-reuniao/unidade-3/22-11.md), com suítes `user` e `auth`. Falta anexar resultado da execução dos testes e validar a transmissão exclusiva via HTTPS/TLS após o deploy em ambiente publicado. |
+
 ## Exceções ao DoD
 
 !!! warning "Proposta — confirmar com a equipe"
@@ -192,6 +203,7 @@ Cada linha registra o resultado dos critérios do DoD para uma história. O obje
 | Ausência de testes automatizados de interface | Todas deste incremento | O projeto não tem suíte de testes de front-end; a verificação das telas foi feita por demonstração ao cliente. | Regressões visuais ou de fluxo só são percebidas em nova demonstração. | Registrar como débito técnico; priorizar testes de interface dos fluxos de reserva e cadastro. |
 | Demonstração fora do ambiente de homologação | Todas deste incremento | Não havia ambiente de homologação publicado; as demonstrações ocorreram em ambiente de desenvolvimento ou local. | O comportamento pode diferir no ambiente publicado. | Repetir a verificação das jornadas principais após a publicação do MVP ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md)). |
 | Resultado da execução dos testes não registrado | Histórias com suíte de back-end | As suítes existem no repositório, mas o resultado da execução não foi anexado aos PRs ou às issues. | Não é possível comprovar que os testes passavam no momento do aceite. | Anexar a saída da execução (ou da integração contínua) ao PR de fechamento do incremento. |
+| Verificação do RNF07 (disponibilidade de 98%) não comprovada | US14, US19, US20, US21 | Demonstração pontual e testes locais não comprovam disponibilidade contínua em produção com monitoramento externo a cada 5 minutos. | Indisponibilidade ou instabilidade do ambiente publicado permanecerem sem detecção nem comprovação do compromisso de 98%. | Não considerar o RNF07 atendido genericamente; após publicar no ambiente acordado ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md)), configurar monitoramento externo a cada 5 minutos, registrar as medições por um período e documentar esta exceção nas issues correspondentes. |
 
 ## Documentação
 
