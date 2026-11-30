@@ -604,6 +604,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#auditoria-por-ciclo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auditoria por ciclo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2794,6 +2805,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#auditoria-por-ciclo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auditoria por ciclo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2817,7 +2839,9 @@
 <p>O processo de atualização é aplicado de diferentes formas no decorrer do projeto, podendo ser separado em três etapas:</p>
 <p><strong>Verificação de novas funcionalidades:</strong> Durante a construção de novas funcionalidades, é essencial aplicar uma verificação de walkthrough para garantir que todas as funcionalidades estejam atendendo ao DoD (Definition of Done) das histórias de usuário relacionadas ao trabalho realizado. Esses registros devem ser feitos nas pull requests das funcionalidades, contendo os registros de adições e feedback. Após a aprovação, deve-se marcar as checklists do DoD das issues relacionadas e registrar as evidências na página do ciclo.</p>
 <p><strong>Atualização pós-validação:</strong> Após as validações com o cliente, devem ser registradas todas as alterações ou adições de regras de negócio e funcionalidades (no formato de US e RF) apresentadas durante a reunião. Essas alterações devem ser documentadas nesta página, e a sua rastreabilidade deve ser implementada nas demais seções do documento.</p>
-<p><strong>Auditoria de encerramento:</strong> Além disso, será feita uma verificação geral das evidências e da documentação no final de cada ciclo para garantir que tudo esteja em ordem.</p>
+<p><strong>Auditoria de encerramento:</strong> Além disso, será feita uma verificação geral das evidências e da documentação no final de cada ciclo para garantir que tudo esteja em ordem. O resultado de cada auditoria fica registrado na seção <a href="#auditoria-por-ciclo">Auditoria por ciclo</a>.</p>
+<p><strong>Fonte vigente:</strong> o <a href="../rastreabilidade/#mapa-interativo">mapa de rastreabilidade</a> é a fonte vigente das histórias do MVP: nome, história, critérios de aceitação e vínculos com RF, RN, RNF, épico e característica. Os <strong>checklists das issues</strong> registram o status de cada critério e dos itens de DoR e DoD, e o mapa os lê <strong>pela posição</strong>; por isso, a lista de critérios de cada issue deve ter o mesmo texto, a mesma ordem e a mesma quantidade que o mapa. As páginas individuais em <code>user-stories/</code> são cópias de trabalho da equipe, e a página <code>10_userStories.md</code> é um registro histórico. Toda alteração de critério é feita primeiro no mapa e propagada, no mesmo PR, para a issue e para a página da história.</p>
+<p><strong>Tratamento de achados na construção:</strong> quando a construção ou a validação revela uma divergência, o achado é (1) classificado (ajuste de critério, nova regra, mudança de escopo ou defeito), (2) avaliado quanto ao impacto nas histórias, regras e no mapa, e (3) decidido com o cliente e registrado em ata, antes de ser propagado. O ajuste do critério de vaga pausada da US14, abaixo, é um exemplo aplicado.</p>
 <h2 id="alteracoes-dos-requisitos">Alterações dos Requisitos</h2>
 <table>
 <thead>
@@ -2900,6 +2924,34 @@
 <td>Detalhamento do comportamento esperado: revisão dos dados antes do checkout (RF13), confirmação da participação após pagamento aprovado (RF14), controle de visibilidade dos projetos (RF01) e distinção entre resultados alcançados e impactos pretendidos (RF04).</td>
 <td>US09 e US10: dentro do MVP; demais: <em>fora do MVP</em></td>
 </tr>
+<tr>
+<td>US14</td>
+<td>RF22</td>
+<td>Ajuste de critério</td>
+<td>Achado na validação de <a href="../../atas-reuniao/unidade-3/22-11/">22/11</a>: ao pausar uma oportunidade, ela deixa de aparecer na listagem pública, em vez de exibir a opção de candidatura bloqueada. Classificação: ajuste de critério; impacto: critério 2 da US14 no mapa, na issue #41 e na página da história; decisão: aprovada pelo cliente na mesma reunião.</td>
+<td>Dentro do MVP</td>
+</tr>
+<tr>
+<td>US01, US18, US19, US20</td>
+<td>RF05, RF28, RF33, RF34</td>
+<td>Sincronização de critérios</td>
+<td>O mapa foi alinhado às issues, que tinham a versão validada: mensagem de erro sem encaminhamento ao WhatsApp (US01); alteração de etapa no funil (US18); campos obrigatórios, erro e estado "Nova" (US19); lista vazia e alteração livre de estado (US20).</td>
+<td>Dentro do MVP</td>
+</tr>
+<tr>
+<td>US09, US10, US15, US23</td>
+<td>RF13, RF14, RF23, RF29</td>
+<td>Sincronização de critérios</td>
+<td>As issues foram alinhadas ao mapa, que tinha os critérios complementados: retenção de 30 minutos e cancelamento automático (US09), notificação sem duplicidade conforme RNF05 (US10), palavras-chave conforme RF23 (US15) e registro do aceite conforme RF29 (US23).</td>
+<td>Dentro do MVP</td>
+</tr>
+<tr>
+<td>US02, US03, US08, US09, US11, US12, US24</td>
+<td>RF06, RF07, RF12, RF13, RF15, RF17, RF36</td>
+<td>Nomenclatura</td>
+<td>Os critérios vigentes no mapa, nas issues e nas histórias passaram a usar "pacote" em vez de "experiência", completando a decisão de <a href="../../atas-reuniao/unidade-2/11-10/">11/10</a>. Os épicos EP02 e EP05 passaram a "Descoberta de pacotes" e "Gestão de pacotes". Referências históricas (atas) foram mantidas.</td>
+<td>Dentro do MVP</td>
+</tr>
 </tbody>
 </table>
 <h2 id="alteracoes-das-regras-de-negocio-e-dos-requisitos-nao-funcionais">Alterações das Regras de Negócio e dos Requisitos Não Funcionais</h2>
@@ -2914,6 +2966,13 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Vínculos de RN01 a RN05</td>
+<td>Correção de rastreabilidade</td>
+<td>Após a renumeração, backlog, matriz de características, páginas das histórias, issues, mapa e comentários do código ainda usavam a numeração antiga. Correspondência aplicada: antiga RN03 → <a href="../../documento-visao/8_requisitos/#rn02">RN02</a> (e-mail único; EP03 e EP06), antiga RN04 → <a href="../../documento-visao/8_requisitos/#rn03">RN03</a> (pagamento; EP04), antiga RN05 → <a href="../../documento-visao/8_requisitos/#rn04">RN04</a> (filtro do funil; EP08, US13 e US18), antiga RN06 → <a href="../../documento-visao/8_requisitos/#rn05">RN05</a> (notificações; CP5).</td>
+<td>Identificadores reaproveitados com outro significado (issue #99).</td>
+<td>Conforme a CP de origem</td>
+</tr>
 <tr>
 <td>RN01 a RN05 (antes RN01 a RN06)</td>
 <td>Reorganização</td>
@@ -2941,6 +3000,41 @@
 <td>Redação revisada com critério de aferição: RNF03 (95% das medições, com até 50 usuários simultâneos), RNF04 (log com data, hora e rota), RNF05 (notificações de pagamento sem processamento em duplicidade), RNF07 (monitoramento externo a cada 5 minutos), RNF08 (HTTPS/TLS e senhas armazenadas com hash); RNF01 passou de Portabilidade para Usabilidade.</td>
 <td>Tornar os requisitos verificáveis, para que possam ser validados nas etapas de verificação e validação.</td>
 <td>Dentro do MVP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="auditoria-por-ciclo">Auditoria por ciclo</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Data</th>
+<th style="text-align: left;">Escopo auditado</th>
+<th style="text-align: left;">O que foi conferido</th>
+<th style="text-align: left;">Correções propagadas</th>
+<th style="text-align: left;">Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">30/11/2026</td>
+<td style="text-align: left;">Incrementos 2, 3 e 4</td>
+<td style="text-align: left;">Status de DoR e DoD de cada história frente às atas de validação.</td>
+<td style="text-align: left;">Tabelas de DoR e DoD por história nas páginas dos incrementos; remoção das marcações "??" nas histórias; resumo de cada incremento.</td>
+<td style="text-align: left;">Issues #105, #106, #103 e #97</td>
+</tr>
+<tr>
+<td style="text-align: left;">30/11/2026</td>
+<td style="text-align: left;">MVP na Unidade 3</td>
+<td style="text-align: left;">Histórias implementadas e demonstradas na entrega de 17/11 e situação atual frente às atas e aos checklists das issues.</td>
+<td style="text-align: left;">Seção <a href="../rastreabilidade/#situacao-do-mvp">Situação do MVP</a>; complemento à ata de <a href="../../atas-reuniao/unidade-3/29-11/#7-complemento-a-ata">29/11</a>.</td>
+<td style="text-align: left;">Issue #108</td>
+</tr>
+<tr>
+<td style="text-align: left;">30/11/2026</td>
+<td style="text-align: left;">Regras de negócio e critérios</td>
+<td style="text-align: left;">Vínculos de RN no backlog, matriz, histórias, issues, mapa e código; critérios do mapa × issues × páginas das histórias; uso de "experiência".</td>
+<td style="text-align: left;">Numeração vigente das RNs em todos os artefatos; critérios das 24 histórias com mesma quantidade e ordem no mapa e nas issues; "pacote" nos textos vigentes.</td>
+<td style="text-align: left;">Issues #99, #104 e #98</td>
 </tr>
 </tbody>
 </table>

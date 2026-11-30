@@ -2730,7 +2730,7 @@
 </tr>
 <tr>
 <td>Jornadas executadas de ponta a ponta</td>
-<td>Triagem com encaminhamento ao WhatsApp (US01) e início da reserva com login, transação ACID e retenção de 30 minutos (US08).</td>
+<td>Triagem com encaminhamento ao WhatsApp (US01) em 29/11. A reserva (US08) foi demonstrada até a retenção de vagas, mas só dois critérios foram validados.</td>
 </tr>
 <tr>
 <td>Componentes isolados ou parciais</td>
@@ -2738,7 +2738,7 @@
 </tr>
 <tr>
 <td>Itens transportados</td>
-<td>US09 e US10 para validação assíncrona por vídeo; US24 (critério 2) do Incremento 3.</td>
+<td>US08 (validada parcialmente em 29/11, depois concluída), US09 e US10 para validação assíncrona por vídeo; US24 (critério 2) do Incremento 3, depois concluída.</td>
 </tr>
 </tbody>
 </table>
@@ -2818,17 +2818,17 @@
 <td>Nenhuma suíte automatizada localizada</td>
 <td><a href="../../../documento-visao/8_requisitos/#rnf01">RNF01</a>, <a href="../../../documento-visao/8_requisitos/#rnf07">RNF07</a>, <a href="../../../documento-visao/8_requisitos/#rnf09">RNF09</a></td>
 <td><strong>Aceita pelo cliente</strong></td>
-<td>—</td>
+<td>Critérios e DoD marcados na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58">issue #58</a> (15/15).</td>
 </tr>
 <tr>
 <td><a href="../../../user-stories/us08/">US08</a></td>
 <td>Integrado ponta a ponta (ambiente local)</td>
-<td>Validada — <a href="../../../atas-reuniao/unidade-3/29-11/">29/11</a></td>
+<td>Validada parcialmente em 29/11; checklist completo na issue — <a href="../../../atas-reuniao/unidade-3/29-11/">29/11</a></td>
 <td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/95">#95</a></td>
 <td>Nenhuma suíte automatizada localizada</td>
 <td><a href="../../../documento-visao/8_requisitos/#rnf01">RNF01</a>, <a href="../../../documento-visao/8_requisitos/#rnf02">RNF02</a>, <a href="../../../documento-visao/8_requisitos/#rnf04">RNF04</a>, <a href="../../../documento-visao/8_requisitos/#rnf05">RNF05</a>, <a href="../../../documento-visao/8_requisitos/#rnf08">RNF08</a></td>
 <td><strong>Aceita pelo cliente</strong></td>
-<td>Verificar a regra do limite de 6 participantes por compra.</td>
+<td>Critérios e DoD marcados na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/61">issue #61</a> (17/17).</td>
 </tr>
 <tr>
 <td><a href="../../../user-stories/us09/">US09</a></td>
@@ -2838,7 +2838,7 @@
 <td>Nenhuma suíte automatizada localizada</td>
 <td><a href="../../../documento-visao/8_requisitos/#rnf01">RNF01</a>, <a href="../../../documento-visao/8_requisitos/#rnf02">RNF02</a>, <a href="../../../documento-visao/8_requisitos/#rnf04">RNF04</a>, <a href="../../../documento-visao/8_requisitos/#rnf05">RNF05</a>, <a href="../../../documento-visao/8_requisitos/#rnf08">RNF08</a></td>
 <td><strong>Não concluída</strong></td>
-<td>Erro ao avançar para a revisão da reserva; validação assíncrona por vídeo prevista.</td>
+<td>Na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62">issue #62</a> faltam o resumo antes do pagamento, a alteração dos dados, a confirmação explícita e o aceite (10/14).</td>
 </tr>
 <tr>
 <td><a href="../../../user-stories/us10/">US10</a></td>
@@ -2848,7 +2848,46 @@
 <td>Nenhuma suíte automatizada localizada</td>
 <td><a href="../../../documento-visao/8_requisitos/#rnf01">RNF01</a>, <a href="../../../documento-visao/8_requisitos/#rnf02">RNF02</a>, <a href="../../../documento-visao/8_requisitos/#rnf04">RNF04</a>, <a href="../../../documento-visao/8_requisitos/#rnf05">RNF05</a>, <a href="../../../documento-visao/8_requisitos/#rnf08">RNF08</a></td>
 <td><strong>Não concluída</strong></td>
-<td>Integração com PagSeguro/PagBank implementada, mas não demonstrada; validação assíncrona por vídeo prevista.</td>
+<td>Na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63">issue #63</a> faltam o encaminhamento ao gateway, a exibição do status, a confirmação ou recusa da vaga e o aceite (10/15).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="excecoes-ao-dod">Exceções ao DoD</h2>
+<div class="admonition warning">
+<p class="admonition-title">Proposta — confirmar com a equipe</p>
+<p>As exceções abaixo foram identificadas na revisão de 30/11/2026. A justificativa e o encaminhamento precisam ser confirmados pela equipe e registrados nas issues das histórias, conforme exige a seção 9.2.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Exceção</th>
+<th>Histórias afetadas</th>
+<th>Justificativa</th>
+<th>Risco</th>
+<th>Encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ausência de testes automatizados de interface</td>
+<td>Todas deste incremento</td>
+<td>O projeto não tem suíte de testes de front-end; a verificação das telas foi feita por demonstração ao cliente.</td>
+<td>Regressões visuais ou de fluxo só são percebidas em nova demonstração.</td>
+<td>Registrar como débito técnico; priorizar testes de interface dos fluxos de reserva e cadastro.</td>
+</tr>
+<tr>
+<td>Demonstração fora do ambiente de homologação</td>
+<td>Todas deste incremento</td>
+<td>Não havia ambiente de homologação publicado; as demonstrações ocorreram em ambiente de desenvolvimento ou local.</td>
+<td>O comportamento pode diferir no ambiente publicado.</td>
+<td>Repetir a verificação das jornadas principais após a publicação do MVP (<a href="../../../atas-reuniao/unidade-3/29-11/">ata de 29/11</a>).</td>
+</tr>
+<tr>
+<td>Resultado da execução dos testes não registrado</td>
+<td>Histórias com suíte de back-end</td>
+<td>As suítes existem no repositório, mas o resultado da execução não foi anexado aos PRs ou às issues.</td>
+<td>Não é possível comprovar que os testes passavam no momento do aceite.</td>
+<td>Anexar a saída da execução (ou da integração contínua) ao PR de fechamento do incremento.</td>
 </tr>
 </tbody>
 </table>
