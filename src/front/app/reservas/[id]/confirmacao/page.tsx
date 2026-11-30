@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Calendar,
   Users,
   FileText,
@@ -19,7 +20,7 @@ import {
   formatarPrecoExperiencia,
   resolverMetaVisual,
 } from "@/lib/experiencias";
-import { obterReservaPorId, type ReservaResumo } from "@/lib/pagamentos";
+import { confirmarReserva, obterReservaPorId, type ReservaResumo } from "@/lib/pagamentos";
 import { construirCondicoesReserva, estaReservaExpirada } from "@/lib/reservas-helpers";
 import { ReservaTimer } from "@/components/reserva-timer";
 import { mensagemDeErro } from "@/lib/gestor-oportunidades";
@@ -34,6 +35,7 @@ function ConfirmacaoContent() {
   const [regrasConservacao, setRegrasConservacao] = useState<readonly string[]>([]);
   const [loading, setLoading] = useState(true);
   const [concordouCondicoes, setConcordouCondicoes] = useState(false);
+  const [confirmando, setConfirmando] = useState(false);
   const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -48,6 +50,9 @@ function ConfirmacaoContent() {
         ]);
         if (!ativo) return;
 
+        setConfirmando(false);
+        setErro("");
+        setConcordouCondicoes(false);
         setReserva(dados);
         setPerfil(me);
 
@@ -97,17 +102,43 @@ function ConfirmacaoContent() {
   const condicoes = construirCondicoesReserva(regrasConservacao);
   const reservaExpirada = estaReservaExpirada(reserva.status, reserva.expiresAt);
   const valorUnitario = reserva.seats > 0 ? reserva.totalAmount / reserva.seats : reserva.totalAmount;
+  const podeEditar =
+    reserva.status === "PENDING" &&
+    !reservaExpirada &&
+    (reserva.canEdit ?? !reserva.checkoutConfirmedAt);
+  const editarHref = reserva.experience?.slug
+    ? `/ecoturismo/${encodeURIComponent(reserva.experience.slug)}/reserva?reservaId=${encodeURIComponent(reserva.id)}`
+    : null;
 
-  const handleIrParaPagamento = () => {
+  const handleIrParaPagamento = async () => {
     if (!concordouCondicoes) {
       setErro("É necessário concordar com as condições da reserva para prosseguir.");
       return;
     }
-    router.push(`/reservas/${encodeURIComponent(reserva.id)}/pagamento`);
+    setConfirmando(true);
+    setErro("");
+    try {
+      await confirmarReserva(reserva.id, { revision: reserva.revision ?? 1 });
+      router.push(`/reservas/${encodeURIComponent(reserva.id)}/pagamento`);
+    } catch (err) {
+      setErro(mensagemDeErro(err, "Erro ao confirmar a reserva."));
+    } finally {
+      setConfirmando(false);
+    }
   };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      {podeEditar && editarHref && (
+        <Link
+          href={editarHref}
+          className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="size-4" />
+          Voltar e alterar dados da reserva
+        </Link>
+      )}
+
       <div className="mb-8 flex items-center justify-between border-b pb-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -235,15 +266,26 @@ function ConfirmacaoContent() {
           </div>
         )}
 
-        <div className="rounded-2xl border bg-card p-6 shadow-xs flex justify-end">
+        <div className="rounded-2xl border bg-card p-6 shadow-xs flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+          {podeEditar && editarHref ? (
+            <Link
+              href={editarHref}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 py-3.5 text-sm font-semibold text-foreground hover:bg-secondary transition-colors"
+            >
+              <ArrowLeft className="size-4" />
+              <span>Voltar e alterar dados</span>
+            </Link>
+          ) : (
+            <div />
+          )}
           <button
             type="button"
-            disabled={!concordouCondicoes || reservaExpirada || reserva.status !== "PENDING"}
+            disabled={!concordouCondicoes || reservaExpirada || reserva.status !== "PENDING" || confirmando}
             onClick={handleIrParaPagamento}
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-50"
           >
             <CreditCard className="size-4" />
-            <span>Confirmar e ir para o pagamento</span>
+            <span>{confirmando ? "Confirmando..." : "Confirmar e ir para o pagamento"}</span>
           </button>
         </div>
       </div>
