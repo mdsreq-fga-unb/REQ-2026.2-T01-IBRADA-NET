@@ -12,7 +12,7 @@ Os níveis e suas relações (Tema → OE, Épico → CP, User Story → RF) est
 Navegue pelo caminho **Objetivo → Tema → Épico → User Story**. Clique em qualquer item para abrir os detalhes, inclusive características de produto, regras de negócio e requisitos não funcionais.
 
 !!! note "Sobre os critérios de aceitação"
-    O mapa (`mapa/dados.js`) é a fonte vigente do texto dos critérios. As issues registram marcações de execução, lidas por seção (critérios, DoR e DoD) e texto correspondente, sem associação por posição. Critérios novos, alterados ou ambíguos não herdam marcações. As páginas das histórias são propagadas por `node scripts/sincronizar-historias.cjs`; `--check` confere a correspondência. Consulte a [conferência da issue #118](../evidencias/sincronizacao-criterios-118.md) para evidências e propostas de atualização do GitHub.
+    O mapa (`mapa/dados.js`) é a fonte vigente do texto dos critérios. As issues registram marcações de execução, lidas por seção (critérios, DoR e DoD) e texto correspondente, sem associação por posição. Critérios novos, alterados ou ambíguos não herdam marcações. As páginas das histórias são propagadas por `node scripts/sincronizar-historias.cjs`; `--check` confere a correspondência.
 
 <div id="mapa-rastreabilidade" data-base="../../"></div>
 
