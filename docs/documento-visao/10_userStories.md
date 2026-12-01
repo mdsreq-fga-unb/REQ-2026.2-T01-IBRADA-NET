@@ -332,7 +332,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve verificar o preenchimento dos campos obrigatórios da oportunidade (habilidades requeridas, duração, disponibilidade e projeto associado).
-- [ ] O sistema deve permitir que o gestor selecione, no cadastro, os critérios usados para filtrar os candidatos no funil.
+- [ ] O gestor deve poder configurar os critérios opcionais de triagem da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas ([RN04](8_requisitos.md#rn04)).
 - [ ] O cadastro de oportunidades deve ser permitido apenas ao gestor autenticado.
 - [ ] O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva.
 
@@ -456,7 +456,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.
-- [ ] O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.
+- [ ] O sistema deve avaliar automaticamente os critérios da oportunidade e exibir o resultado em **Vaga e Triagem** para apoiar a análise do gestor; candidaturas que não atendem aos critérios permanecem visíveis na etapa atual, com os motivos disponíveis ao gestor ([RN04](8_requisitos.md#rn04)).
 - [ ] Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.
 - [ ] O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.
 
