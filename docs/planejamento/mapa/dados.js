@@ -397,7 +397,7 @@ window.MAPA_DATA = {
     "Caso o registro não possa ser salvo, o sistema deve informar a falha ao usuário com uma mensagem de erro.",
     "Ao enviar uma solicitação de parceria, o sistema deve salvá-la no estado \"Nova\"."
    ],
-   "feitos": [0, 1],
+   "feitos": [1],
    "issue": 44,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44",
    "adaptado": false,
@@ -704,7 +704,7 @@ window.MAPA_DATA = {
     "Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT stateless) e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [0, 2, 3],
    "issue": 40,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/40",
    "adaptado": false,
@@ -728,7 +728,7 @@ window.MAPA_DATA = {
     "O sistema deve permitir que o usuário aceite explicitamente os termos de uso de dados pessoais durante o cadastro e registrar data, hora e versão do termo aceito, conforme RF29.",
     "O sistema deve bloquear o cadastro de uma nova conta caso os termos de uso de dados pessoais não sejam aceitos."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [0],
    "issue": 48,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/48",
    "adaptado": true,
@@ -802,7 +802,7 @@ window.MAPA_DATA = {
     "Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT stateless) e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [0, 2, 3],
    "issue": 47,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47",
    "adaptado": false,
@@ -867,9 +867,10 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como interessado em voluntariado, quero consultar as oportunidades abertas, para encontrar formas de contribuir compatíveis com meus interesses e disponibilidade.",
    "criterios": [
-    "O sistema deve exibir uma lista de todas as oportunidades de voluntariado abertas.",
-    "Cada item da lista deve exibir informações resumidas como nome, duração e disponibilidade.",
-    "O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção."
+    "O sistema deve listar somente oportunidades abertas para candidatura.",
+    "Cada item deve exibir o nome da oportunidade, sua duração e sua disponibilidade.",
+    "Ao selecionar uma oportunidade, o usuário deve ser direcionado aos detalhes da mesma oportunidade (US14).",
+    "Se não houver oportunidades abertas, o sistema deve exibir 'Não há oportunidades abertas no momento' e um botão 'Criar perfil de voluntário' que direcione ao cadastro da US15."
    ],
    "issue": 46,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/46",

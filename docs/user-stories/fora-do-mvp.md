@@ -42,4 +42,4 @@ Estas histórias permanecem no backlog geral do produto, mas não fazem parte do
 
 -->
 
-As histórias dentro do MVP e seus vínculos estão em [Rastreabilidade](../planejamento/rastreabilidade.md).
+As histórias dentro do MVP e seus vínculos estão em [Rastreabilidade](../planejamento/rastreabilidade.md). Os procedimentos operacionais e responsáveis adotados durante o MVP para suprir as funcionalidades postergadas (`US25`–`US27`, `US30`, `US31`, `US32` e `US33`) estão detalhados na [Seção 10.3.2 do Backlog do Produto](../documento-visao/10_backlog.md#1032-dependencias-operacionais-responsaveis-e-evidencias-de-atendimento).
