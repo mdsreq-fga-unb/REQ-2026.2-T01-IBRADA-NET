@@ -1668,6 +1668,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#103-ordem-de-trabalho-preparacao-e-dependencias-operacionais-do-mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Ordem de Trabalho, Preparação e Dependências Operacionais do MVP
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2806,6 +2817,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#103-ordem-de-trabalho-preparacao-e-dependencias-operacionais-do-mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Ordem de Trabalho, Preparação e Dependências Operacionais do MVP
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3320,10 +3342,11 @@ Após todos os calculos, a tabela final ficou assim:
 <p><strong>Exceções por Dependência ou Obrigação (Impacto do Peso da Frequência de Uso)</strong></p>
 <p>Como a fórmula de Valor de Negócio atribui peso maior à frequência de uso (<code>0,4 × MoSCoW + 0,6 × Frequência</code>), requisitos classificados como <em>Must have</em> (<code>MoSCoW = 4</code>) mas de uso pouco frequente (<code>Frequência = 2</code>) obtiveram pontuação consolidada <code>2,8</code>, sendo posicionados na faixa <code>2 — Moderado</code> da matriz e ficando fora do recorte automático do MVP. A conferência desses itens em relação aos fluxos selecionados identificou as seguintes exceções e tratamentos obrigatórios:</p>
 <ul>
-<li><strong><a href="../8_requisitos/#rf20">RF20</a> / <a href="../../user-stories/us32/">US32</a> — Gerenciar papel de gestor (Dependência operacional e de segurança — RNF04):</strong> Os fluxos administrativos do MVP (US11, US12, US13, US18 e US20) e a regra de controle de acesso (<a href="../8_requisitos/#rnf04">RNF04</a>) dependem da existência prévia de usuários autenticados com papel de Gestor. Embora a interface gráfica de gerenciamento dinâmico de gestores (US32) permaneça fora do MVP, essa dependência é suprida obrigatoriamente na primeira entrega por meio do <strong>provisionamento inicial das contas de gestores via script de carga/migração (<em>Database Seeding / Migrations</em>)</strong>, com troca obrigatória de senha no primeiro acesso (conforme decisão registrada em <a href="../../user-stories/fora-do-mvp/#registro-de-decisao-tecnica-e-provisionamento-inicial-do-acesso-de-gestor-mvp">User Stories fora do MVP</a>).</li>
-<li><strong><a href="../8_requisitos/#rf24">RF24</a> / <a href="../../user-stories/us33/">US33</a> — Editar perfil do voluntário (Obrigação legal LGPD e consistência de EP06):</strong> Apesar de possuir <code>MoSCoW = 4</code> e baixo esforço técnico (<code>1,39</code>), foi rebaixado pela frequência semestral (<code>2</code>), enquanto o equivalente para clientes (<a href="../8_requisitos/#rf09">RF09</a> / US05) entrou no MVP por ter frequência mensal (<code>3</code>). Considerando a obrigação legal de permitir a retificação de dados pessoais pelo titular (LGPD / <a href="../8_requisitos/#rnf08">RNF08</a>) e a necessidade de manter habilidades e disponibilidade atualizadas para candidaturas (US16), registra-se a dependência: enquanto a interface própria de edição (US33) não for entregue, o IBRADA deve assegurar canal administrativo de atendimento para atualização ou retificação cadastral dos voluntários.</li>
-<li><strong><a href="../8_requisitos/#rf19">RF19</a> / <a href="../../user-stories/us31/">US31</a> — Editar oportunidades de voluntariado (Dependência de manutenção de EP08):</strong> Classificado com <code>MoSCoW = 4</code> e esforço <code>1,61</code>, também foi rebaixado pela frequência (<code>2</code>). No MVP, o fluxo mínimo é viabilizado pelo cadastro inicial (<a href="../8_requisitos/#rf18">RF18</a> / US13) e visualização de candidatos (US18), assumindo-se a restrição operacional de que eventuais correções em oportunidades já publicadas exigirão ajuste administrativo ou novo cadastro até a entrega de US31.</li>
+<li><strong><a href="../8_requisitos/#rf20">RF20</a> / <a href="../../user-stories/us32/">US32</a> — Gerenciar papel de gestor (Dependência operacional e de segurança — RNF04):</strong> Os fluxos administrativos do MVP (<code>US11</code>, <code>US12</code>, <code>US13</code>, <code>US18</code> e <code>US20</code>) e a regra de controle de acesso (<a href="../8_requisitos/#rnf04">RNF04</a>) dependem da existência prévia de usuários autenticados com papel de Gestor. Como a interface dinâmica de gestão de administradores (<code>US32</code>) permanece fora do MVP, essa dependência é atendida pelo <strong>provisionamento inicial de ao menos 2 contas administrativas via script de carga/migração (<em>Database Seeding / Migrations</em>)</strong>, conforme detalhado na <a href="#1032-dependencias-operacionais-responsaveis-e-evidencias-de-atendimento">Seção 10.3.2</a>.</li>
+<li><strong><a href="../8_requisitos/#rf24">RF24</a> / <a href="../../user-stories/us33/">US33</a> — Editar perfil do voluntário (Obrigação legal LGPD e consistência de EP06):</strong> Apesar de possuir <code>MoSCoW = 4</code> e baixo esforço técnico (<code>1,39</code>), foi rebaixado pela frequência semestral (<code>2</code>), enquanto a edição de dados básicos da conta (<a href="../8_requisitos/#rf09">RF09</a> / <a href="../../user-stories/us05/">US05</a>) entrou no MVP. Para assegurar o direito de retificação de dados pessoais pelo titular (LGPD / <a href="../8_requisitos/#rnf08">RNF08</a>) e a atualização de habilidades/escolaridade para candidaturas (<a href="../../user-stories/us16/">US16</a>), aplica-se o fluxo de atendimento e retificação definido na <a href="#1032-dependencias-operacionais-responsaveis-e-evidencias-de-atendimento">Seção 10.3.2</a>.</li>
+<li><strong><a href="../8_requisitos/#rf19">RF19</a> / <a href="../../user-stories/us31/">US31</a> — Editar oportunidades de voluntariado (Dependência de manutenção de EP08):</strong> Classificado com <code>MoSCoW = 4</code> e esforço <code>1,61</code>, também foi rebaixado pela frequência (<code>2</code>). No MVP, a manutenção de oportunidades publicadas segue o procedimento operacional com responsável definido na <a href="#1032-dependencias-operacionais-responsaveis-e-evidencias-de-atendimento">Seção 10.3.2</a>.</li>
 <li><strong><a href="../8_requisitos/#rf01">RF01</a> / <a href="../../user-stories/us25/">US25</a> — Cadastrar projetos como pré-requisito de <a href="../8_requisitos/#rf18">RF18</a> / <a href="../../user-stories/us13/">US13</a> (Dependência estrutural entre T03 e T05):</strong> Embora o módulo de Gestão e Transparência de Projetos (T05 — <code>RF01</code> a <code>RF04</code>) tenha sido adiado para fora do MVP (<code>RF01</code> com <code>MoSCoW = 3</code> e <code>Frequência = 2</code>), o requisito <code>RF18</code> (e sua visualização em <code>RF22</code> / US14) exige que toda oportunidade de voluntariado possua um projeto associado. Para sustentar esse fluxo no MVP sem antecipar o épico EP10, <strong>o sistema operará com uma lista de projetos previamente preparados via carga inicial no banco de dados (<em>Database Seeding / Migrations</em>)</strong>. Como <strong>limites explícitos</strong> dessa escolha: (I) os gestores não poderão criar, editar ou remover projetos pela interface durante o MVP (funcionalidades restritas a US25, US26 e US27); (II) apenas os projetos pré-cadastrados na carga inicial estarão disponíveis para vínculo em novas oportunidades; e (III) qualquer inclusão ou ajuste na lista de projetos durante o MVP dependerá de atualização técnica via script/migração até a entrega do módulo T05.</li>
+<li><strong><a href="../8_requisitos/#rf16">RF16</a> / <a href="../../user-stories/us30/">US30</a> — Editar pacotes de ecoturismo (Dependência operacional de EP05):</strong> Avaliado com <code>MoSCoW = 3</code> e frequência semestral (<code>2</code>), ficou fora do MVP conforme acordado nas atas de <a href="../../atas-reuniao/unidade-2/11-10/">11/10/2026</a> e <a href="../../atas-reuniao/unidade-3/08-11/">08/11/2026</a>. Durante a operação inicial, alterações de disponibilidade (como bloqueio no período de chuvas) são atendidas pela <a href="../../user-stories/us12/">US12</a>, enquanto correções de conteúdo seguem o procedimento operacional descrito na <a href="#1032-dependencias-operacionais-responsaveis-e-evidencias-de-atendimento">Seção 10.3.2</a>.</li>
 </ul>
 <p>Os demais requisitos fora do MVP com baixa frequência de uso pertencem a módulos postergados (T05 — Gestão e Transparência de Projetos, ressalvada a carga inicial acima para sustentar <code>RF18</code>, e T06 — Notificações e Engajamento) ou possuem <code>MoSCoW = 2</code> com fluxos mínimos já sustentados no MVP (<a href="../8_requisitos/#rf16">RF16</a> mitigado pelo controle de disponibilidade em <a href="../8_requisitos/#rf17">RF17</a>/US12, e <a href="../8_requisitos/#rf35">RF35</a> atendido por contato externo a partir dos dados visualizados em US20), não configurando bloqueio aos fluxos selecionados.</p>
 <p><strong>Tratamento dos Requisitos Não Funcionais (RNF) no Recorte do MVP</strong></p>
@@ -3400,6 +3423,118 @@ Após todos os calculos, a tabela final ficou assim:
 </tr>
 </tbody>
 </table>
+<h2 id="103-ordem-de-trabalho-preparacao-e-dependencias-operacionais-do-mvp">10.3 Ordem de Trabalho, Preparação e Dependências Operacionais do MVP</h2>
+<p>A priorização pela matriz <code>4 × 4</code> define <strong>o que</strong> compõe o MVP, mas não determina isoladamente <strong>em que ordem</strong> os itens devem ser refinados e construídos nem <strong>quais condições prévias</strong> precisam estar prontas antes da execução de cada história. Em alinhamento com os critérios de prontidão da <a href="../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (Seção 9.1)</a> e os níveis de acompanhamento da <a href="../9_dor_dod/#93-registro-da-situacao-das-entregas">Seção 9.3</a>, esta seção explicita o sequenciamento técnico, os procedimentos operacionais que substituem funcionalidades fora do MVP e as dependências externas do fluxo financeiro.</p>
+<h3 id="1031-ordem-de-refinamento-e-construcao-ondas-do-mvp">10.3.1 Ordem de Refinamento e Construção (Ondas do MVP)</h3>
+<p>O refinamento, a implementação e a validação do MVP seguem quatro ondas sequenciais de dependência funcional:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Onda</th>
+<th style="text-align: left;">Foco e Épicos</th>
+<th style="text-align: left;">Histórias / Itens</th>
+<th style="text-align: left;">Pré-condições e Justificativa de Ordem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Onda 0 — Base e Preparação de Dados</strong></td>
+<td style="text-align: left;">Fundação técnica, controle de acesso e carga inicial (<code>EP03</code>, <code>EP10</code> via <em>seed</em>, <code>EP12</code> via <em>seed</em>)</td>
+<td style="text-align: left;">Provisionamento de gestores (<code>US32</code> via <em>seed</em>), carga inicial de projetos (<code>US25</code> via <em>seed</em>), <code>US04</code>, <code>US06</code>, <code>US07</code>, <code>US23</code></td>
+<td style="text-align: left;">Viabiliza autenticação, consentimento LGPD (<code>RNF08</code>), perfis de acesso (<code>RNF04</code>) e os registros mínimos de banco (gestores e projetos) exigidos pelos módulos administrativos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Onda 1 — Triagem e Oferta Pública</strong></td>
+<td style="text-align: left;">Canais de entrada e vitrines públicas (<code>EP01</code>, <code>EP02</code>, <code>EP05</code>, <code>EP07</code>, <code>EP08</code>)</td>
+<td style="text-align: left;"><code>US01</code>, <code>US11</code>, <code>US12</code>, <code>US02</code>, <code>US03</code>, <code>US24</code>, <code>US13</code>, <code>US21</code>, <code>US14</code></td>
+<td style="text-align: left;">Depende da Onda 0: gestores autenticados precisam cadastrar pacotes (<code>US11</code>/<code>US12</code>) e oportunidades vinculadas a projetos (<code>US13</code>) antes que visitantes e usuários consultem os catálogos (<code>US02</code>, <code>US03</code>, <code>US21</code>, <code>US14</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Onda 2 — Operação de Voluntariado, Perfil e Parcerias</strong></td>
+<td style="text-align: left;">Fluxos autenticados de engajamento e triagem (<code>EP03</code>, <code>EP06</code>, <code>EP08</code>, <code>EP09</code>)</td>
+<td style="text-align: left;"><code>US05</code>, <code>US15</code>, <code>US17</code>, <code>US22</code>, <code>US16</code>, <code>US18</code>, <code>US19</code>, <code>US20</code></td>
+<td style="text-align: left;">Depende das Ondas 0 e 1: exige conta autenticada, perfil complementar de voluntário (<code>US15</code>) e oportunidades abertas (<code>US13</code>/<code>US14</code>) para permitir candidaturas (<code>US16</code>) e triagem no funil (<code>US18</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Onda 3 — Fluxo Transacional de Reserva e Pagamento</strong></td>
+<td style="text-align: left;">Reserva com bloqueio de vagas, revisão e checkout externo (<code>EP04</code>)</td>
+<td style="text-align: left;"><code>US08</code> → <code>US09</code> → <code>US10</code></td>
+<td style="text-align: left;">Depende das Ondas 0 e 1 (conta autenticada e pacote disponível com saldo de vagas) e da preparação prévia das regras de reserva e integração com o gateway PagBank/PagSeguro (detalhada na Seção 10.3.3).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1032-dependencias-operacionais-responsaveis-e-evidencias-de-atendimento">10.3.2 Dependências Operacionais, Responsáveis e Evidências de Atendimento</h3>
+<p>Quando funcionalidades de cadastro ou edição ficam fora do MVP, o fluxo só se sustenta na operação inicial se houver procedimento acordado, responsável definido e forma objetiva de verificação no acompanhamento do MVP (<a href="../../planejamento/rastreabilidade/#situacao-do-mvp">Rastreabilidade — Situação do MVP</a>). A tabela abaixo consolida essas dependências:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dependência Operacional</th>
+<th style="text-align: left;">História Impactada no MVP</th>
+<th style="text-align: left;">Item Fora do MVP Relacionado</th>
+<th style="text-align: left;">Procedimento e Encaminhamento Acordados</th>
+<th style="text-align: left;">Responsável</th>
+<th style="text-align: left;">Evidência de Atendimento / Acompanhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Contas iniciais de gestor administrativo</strong></td>
+<td style="text-align: left;"><code>US11</code>, <code>US12</code>, <code>US13</code>, <code>US18</code>, <code>US20</code> (<code>RNF04</code>)</td>
+<td style="text-align: left;"><a href="../../user-stories/us32/">US32</a> (<code>EP12</code>)</td>
+<td style="text-align: left;">Criação inicial de <strong>ao menos 2 contas administrativas</strong> diretamente no banco de dados via <em>seed</em>/migração (<a href="../../atas-reuniao/unidade-3/08-11/">ata de 08/11</a>), sem tela de criação de novos admins no MVP. No acompanhamento do MVP, entra como pré-requisito da <strong>Onda 0</strong> antes da validação das histórias administrativas.</td>
+<td style="text-align: left;"><strong>Equipe de Desenvolvimento</strong> (provisionamento) e <strong>Gestor IBRADA</strong> (guarda e troca de senha)</td>
+<td style="text-align: left;">Execução do <em>seed</em> no banco, demonstração ao vivo dos fluxos administrativos com a conta <code>gestor 01</code> e bloqueio de rotas sem login (<a href="../../atas-reuniao/unidade-3/22-11/">ata de 22/11</a>), e entrega das credenciais no ambiente publicado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Base de projetos para vínculo em oportunidades</strong></td>
+<td style="text-align: left;"><code>US13</code> (e exibição em <code>US14</code>, <code>US21</code>)</td>
+<td style="text-align: left;"><a href="../../user-stories/us25/">US25</a>, <a href="../../user-stories/us26/">US26</a>, <a href="../../user-stories/us27/">US27</a> (<code>EP10</code>)</td>
+<td style="text-align: left;">Como <code>US13</code> exige projeto associado, os projetos ativos do IBRADA são inseridos previamente via carga inicial no banco (<em>seed</em>/migração), conforme <a href="../../atas-reuniao/unidade-2/11-10/">ata de 11/10</a>. Novas inclusões durante o MVP ocorrem por demanda via atualização técnica.</td>
+<td style="text-align: left;"><strong>Cliente / IBRADA</strong> (fornecer lista e resumos dos projetos) e <strong>Equipe de Desenvolvimento</strong> (executar carga e atualizações no banco)</td>
+<td style="text-align: left;">Existência dos projetos na tabela do banco e seleção bem-sucedida do campo <em>"Projeto associado"</em> no cadastro de oportunidade (<code>US13</code>, validada em <a href="../../atas-reuniao/unidade-3/22-11/">22/11</a>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manutenção e correção de pacotes de ecoturismo</strong></td>
+<td style="text-align: left;"><code>US11</code>, <code>US12</code>, <code>US02</code>, <code>US03</code></td>
+<td style="text-align: left;"><a href="../../user-stories/us30/">US30</a> (<code>EP05</code>)</td>
+<td style="text-align: left;">Alterações de disponibilidade (ex.: período de chuvas) são feitas diretamente pela <code>US12</code>. Correções de texto, data ou valor são feitas desativando/excluindo o pacote e recadastrando-o via <code>US11</code> (<a href="../../atas-reuniao/unidade-2/11-10/">atas de 11/10</a> e <a href="../../atas-reuniao/unidade-3/22-11/">22/11</a>). Se já houver reservas vinculadas, o ajuste é feito pontualmente no banco.</td>
+<td style="text-align: left;"><strong>Gestor IBRADA</strong> (desativação/recadastro via painel) e <strong>Equipe de Desenvolvimento</strong> (ajuste direto no banco em casos com reservas ativas)</td>
+<td style="text-align: left;">Pacote atualizado refletido no catálogo público (<code>US02</code>) e bloqueio funcional de pacotes indisponíveis (<code>US12</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manutenção e correção de oportunidades de voluntariado</strong></td>
+<td style="text-align: left;"><code>US13</code>, <code>US14</code>, <code>US21</code>, <code>US18</code></td>
+<td style="text-align: left;"><a href="../../user-stories/us31/">US31</a> (<code>EP08</code>)</td>
+<td style="text-align: left;">Para corrigir ou encerrar uma oportunidade publicada, o gestor altera o status da vaga para pausada/fechada (ocultando-a da vitrine pública, conforme <a href="../../atas-reuniao/unidade-3/22-11/">ata de 22/11</a>) e cadastra nova vaga (<code>US13</code>), ou solicita ajuste pontual no banco quando já houver candidatos inscritos.</td>
+<td style="text-align: left;"><strong>Gestor IBRADA</strong> (pausar/encerrar e recadastrar vaga) e <strong>Equipe de Desenvolvimento</strong> (ajuste pontual no banco com candidaturas ativas)</td>
+<td style="text-align: left;">Ocultação imediata da vaga pausada na listagem pública (<code>US14</code>/<code>US21</code>) e integridade das candidaturas existentes no funil (<code>US18</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Retificação de perfil complementar de voluntário (LGPD)</strong></td>
+<td style="text-align: left;"><code>US15</code>, <code>US16</code>, <code>US18</code> (<code>RNF08</code>)</td>
+<td style="text-align: left;"><a href="../../user-stories/us33/">US33</a> (<code>EP06</code>)</td>
+<td style="text-align: left;">Dados cadastrais básicos são editados pelo próprio usuário na <code>US05</code>. Para atualizar escolaridade, habilidades ou experiência do perfil de voluntário, o titular solicita retificação pelos canais oficiais do IBRADA (e-mail <code>ibrada.org.br@gmail.com</code> ou WhatsApp institucional da triagem <code>US01</code>), atendendo à LGPD.</td>
+<td style="text-align: left;"><strong>Voluntário</strong> (solicitação), <strong>Gestor IBRADA</strong> (validação do pedido) e <strong>Equipe de Desenvolvimento</strong> (atualização no banco durante o MVP)</td>
+<td style="text-align: left;">Registro dos canais oficiais na Política de Privacidade (<code>US23</code>) e atualização refletida na triagem do candidato no painel (<code>US18</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1033-sequenciamento-e-dependencias-do-fluxo-transacional-us08-a-us10">10.3.3 Sequenciamento e Dependências do Fluxo Transacional (US08 a US10)</h3>
+<p>Embora a <strong>US10</strong> (<em>Pagar reserva</em>) tenha sido incluída no MVP por prioridade estratégica de negócio, a <a href="../9_dor_dod/#91-definition-of-ready-dor">Definition of Ready (Seção 9.1)</a> exige que fluxo, regras de negócio e bloqueios estejam resolvidos antes da construção. Assim, sua execução e validação dependem de preparação prévia em três frentes:</p>
+<ol>
+<li><strong>Preparação das Regras de Reserva e Integridade (<code>RNF02</code> e <code>RN03</code>):</strong></li>
+<li><strong>Controle de concorrência (ACID):</strong> bloqueio transacional do saldo de vagas no momento da reserva (<code>US08</code>) para impedir <em>overbooking</em> simultâneo (<a href="../../atas-reuniao/unidade-2/11-10/">ata de 11/10</a>).</li>
+<li><strong>Retenção temporária de 30 minutos:</strong> expiração automática de reservas pendentes não pagas dentro da janela de 30 minutos, devolvendo as vagas ao pacote (<code>US08</code> e <code>US09</code>, validada em <a href="../../atas-reuniao/unidade-3/29-11/">29/11</a>).</li>
+<li><strong>Regras comerciais de pagamento e cancelamento:</strong> cobrança em valor único por reserva, limite de participantes por compra e política de reembolso (estorno integral de 100% para cancelamentos solicitados em até 7 dias corridos após a aprovação do pagamento; retenção de 10% com estorno de 90% após esse prazo antes da realização do pacote).</li>
+<li><strong>Preparação das Dependências Externas do Gateway (<code>RNF05</code>):</strong></li>
+<li><strong>Definição do provedor:</strong> terceirização do checkout para o <strong>PagBank / PagSeguro</strong> via redirecionamento (<a href="../../atas-reuniao/unidade-3/01-11/">atas de 01/11</a> e <a href="../../atas-reuniao/unidade-3/08-11/">08/11</a>), evitando custódia de dados de cartão pela aplicação.</li>
+<li><strong>Dependência externa do cliente:</strong> criação da conta PJ de operadora/vendedor no PagBank pelo representante do IBRADA, emissão do token de integração (<code>PAGBANK_TOKEN</code>) e publicação da aplicação em endereço HTTPS acessível para recepção de <em>webhooks</em> idempotentes (<code>RNF05</code>).</li>
+<li><strong>Estratégia de preparação e validação:</strong> enquanto as credenciais produtivas do cliente não são disponibilizadas, o desenvolvimento e as demonstrações utilizam um <strong>modo de checkout simulado</strong> em ambiente não produtivo que executa o fluxo real de banco, <em>webhook</em>, tratamento de recusa e emissão de comprovante PDF, permitindo avançar do nível <em>Back testado</em> para <em>Integrado ponta a ponta</em> (<a href="../9_dor_dod/#93-registro-da-situacao-das-entregas">Seção 9.3</a>) sem bloqueio externo.</li>
+<li><strong>Ordem Obrigatória de Construção e Validação (<code>US08</code> → <code>US09</code> → <code>US10</code>):</strong></li>
+<li><strong>1º — <code>US08</code> (Reservar pacote):</strong> deve ser refinada e concluída primeiro, pois cria a reserva <code>PENDING</code>, aplica a trava ACID de vagas e inicia o cronômetro de 30 minutos.</li>
+<li><strong>2º — <code>US09</code> (Revisar e confirmar reserva):</strong> depende diretamente da reserva gerada na <code>US08</code> e funciona como etapa obrigatória de conferência financeira, regras de conservação e aceite explícito das condições de cancelamento antes da cobrança (conforme constatado na <a href="../../atas-reuniao/unidade-3/29-11/">ata de 29/11</a>, falhas na transição da <code>US09</code> bloqueiam completamente a execução da <code>US10</code>).</li>
+<li><strong>3º — <code>US10</code> (Pagar reserva):</strong> só pode ser executada e validada após a confirmação da <code>US09</code>, encadeando o redirecionamento ao gateway, o processamento do retorno/<em>webhook</em> (aprovado, pendente ou recusado), a efetivação definitiva da vaga e a emissão do comprovante em PDF.</li>
+</ol>
 <!--
 Após a consolidação das avaliações de valor de negócio e esforço técnico, os requisitos funcionais foram posicionados em uma matriz **4 × 4**, permitindo visualizar conjuntamente a importância de cada requisito para o negócio e o esforço necessário para sua implementação.
 
