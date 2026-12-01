@@ -193,17 +193,6 @@ Cada RNF aplicável às histórias deste incremento é classificado conforme a e
 | [RNF07](../../documento-visao/8_requisitos.md#rnf07) — Disponibilidade do sistema | `US14`, `US19`, `US20`, `US21` | **pendente** | Demonstrações ocorreram em ambiente local ([15/11](../../atas-reuniao/unidade-3/15-11.md), [22/11](../../atas-reuniao/unidade-3/22-11.md), [29/11](../../atas-reuniao/unidade-3/29-11.md)). A disponibilidade mínima de 98% com monitoramento externo a cada 5 min depende da publicação acordada na [ata de 29/11](../../atas-reuniao/unidade-3/29-11.md#41-deploy-em-producao-paginas-estaticas-e-correcoes-visuais). |
 | [RNF08](../../documento-visao/8_requisitos.md#rnf08) — Proteção de dados pessoais e credenciais (LGPD) | Todas do incremento (`US04`–`US07`, `US14`, `US15`, `US17`, `US19`–`US23`) | **parcialmente verificado** | Política de senha segura e consentimento LGPD (`US23`) demonstrados em [15/11](../../atas-reuniao/unidade-3/15-11.md#42-autenticacao-cadastro-geral-e-lgpd-us04-us06-us07-us23) e [22/11](../../atas-reuniao/unidade-3/22-11.md), com suítes `user` e `auth`. Falta anexar resultado da execução dos testes e validar a transmissão exclusiva via HTTPS/TLS após o deploy em ambiente publicado. |
 
-## Exceções ao DoD
-
-!!! warning "Proposta — confirmar com a equipe"
-    As exceções abaixo foram identificadas na revisão de 30/11/2026. A justificativa e o encaminhamento precisam ser confirmados pela equipe e registrados nas issues das histórias, conforme exige a seção 9.2.
-
-| Exceção | Histórias afetadas | Justificativa | Risco | Encaminhamento |
-|-|-|-|-|-|
-| Ausência de testes automatizados de interface | Todas deste incremento | O projeto não tem suíte de testes de front-end; a verificação das telas foi feita por demonstração ao cliente. | Regressões visuais ou de fluxo só são percebidas em nova demonstração. | Registrar como débito técnico; priorizar testes de interface dos fluxos de reserva e cadastro. |
-| Demonstração fora do ambiente de homologação | Todas deste incremento | Não havia ambiente de homologação publicado; as demonstrações ocorreram em ambiente de desenvolvimento ou local. | O comportamento pode diferir no ambiente publicado. | Repetir a verificação das jornadas principais após a publicação do MVP ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md)). |
-| Resultado da execução dos testes não registrado | Histórias com suíte de back-end | As suítes existem no repositório, mas o resultado da execução não foi anexado aos PRs ou às issues. | Não é possível comprovar que os testes passavam no momento do aceite. | Anexar a saída da execução (ou da integração contínua) ao PR de fechamento do incremento. |
-| Verificação do RNF07 (disponibilidade de 98%) não comprovada | US14, US19, US20, US21 | Demonstração pontual e testes locais não comprovam disponibilidade contínua em produção com monitoramento externo a cada 5 minutos. | Indisponibilidade ou instabilidade do ambiente publicado permanecerem sem detecção nem comprovação do compromisso de 98%. | Não considerar o RNF07 atendido genericamente; após publicar no ambiente acordado ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md)), configurar monitoramento externo a cada 5 minutos, registrar as medições por um período e documentar esta exceção nas issues correspondentes. |
 
 ## Documentação
 

@@ -18,6 +18,17 @@ A documentação completa do projeto está disponível no **GitHub Pages**:
 > 🔗 **[Acessar a documentação do projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-IBRADA-NET/index.html)**
 
 
+## 🚀 Sistema publicado
+
+O MVP está publicado em ambiente gratuito de homologação, acordado com o cliente na reunião de 29/11/2026:
+
+> 🔗 **[Acessar o IBRADA-NET](https://req-2026-2-t01-ibrada-net.vercel.app/)**
+
+- **Infraestrutura:** front-end na Vercel, back-end (API) no Render e banco MySQL no TiDB Cloud Serverless, todos em planos gratuitos.
+- **Primeiro acesso lento:** o back-end no Render hiberna após um período sem uso. Na primeira requisição, o sistema pode levar cerca de um minuto para responder; depois disso, funciona normalmente.
+- **Uso:** o ambiente serve à homologação acadêmica. Ele não garante os requisitos de desempenho e disponibilidade (RNF03, RNF06 e RNF07); a hospedagem definitiva será contratada pelo IBRADA.
+- **Passo a passo de publicação e configuração:** [Deploy e Ambiente de Homologação](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-IBRADA-NET/deploy/homologacao/).
+
 ## 🔗 Links
 
 *  [Documentação do Projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-IBRADA-NET/index.html)
@@ -27,6 +38,8 @@ A documentação completa do projeto está disponível no **GitHub Pages**:
 * [Entrega Vídeo Unidade 1](https://youtu.be/Tbwe6YTXCpU)
 * [Entrega Vídeo Unidade 2](https://youtu.be/wUdjf5uPtsc)
 * [Entrega Vídeo Unidade 3](https://youtu.be/5Fm4chCAIHY)
+* [Entrega Vídeo Unidade 4](https://youtu.be/SDf8mdsV0KM)
+*  [Sistema publicado (homologação)](https://req-2026-2-t01-ibrada-net.vercel.app/)
 
 ##  Equipe
 
@@ -68,6 +81,11 @@ A documentação completa do projeto está disponível no **GitHub Pages**:
 - Cronograma atualizado
 - Implementação do sistema
 - [Vídeo de apresentação](https://youtu.be/5Fm4chCAIHY)
+
+**Entrega da unidade 4 realizada**
+
+- [MVP publicado em homologação](https://req-2026-2-t01-ibrada-net.vercel.app/)
+- [Vídeo de apresentação](https://youtu.be/SDf8mdsV0KM)
 
 
 ## Como rodar o projeto
@@ -138,4 +156,4 @@ mkdocs serve
 
 O site abre em http://127.0.0.1:8000.
 
-**Última atualização:** 17/11/2026
+**Última atualização:** 01/12/2026

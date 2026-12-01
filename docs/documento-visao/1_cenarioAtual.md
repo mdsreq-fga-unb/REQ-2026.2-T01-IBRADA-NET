@@ -58,6 +58,7 @@
 |30/11/2026|3.6 |Ajustes em UserStorys|Cauã|
 |30/11/2026| |Novos Diagramas|Gabriel|
 |30/11/2026| |Adição de lições aprendidas da unidade 4|Gabriel|
+|01/12/2026|4.0|Entrega da Unidade 4 c/ Vídeo; remoção das exceções ao DoD dos incrementos|Toda a Equipe|
 
 
 *Tabela 1: Tabela de versionamento*
