@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import * as bcrypt from 'bcrypt';
 import { PrismaClient } from '../src/generated/prisma/client.js';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { createMariaDbAdapter } from '../src/prisma/mariadb-adapter.js';
 
 // Seed idempotente: pode rodar várias vezes sem duplicar registros.
 // Os projetos, oportunidades e usuários abaixo são DADOS DE DEMONSTRAÇÃO para testes;
@@ -248,7 +248,7 @@ async function main() {
     throw new Error('DATABASE_URL não está definida para executar o seed.');
   }
 
-  const adapter = new PrismaMariaDb(url);
+  const adapter = createMariaDbAdapter(url);
   const prisma = new PrismaClient({ adapter });
 
   try {

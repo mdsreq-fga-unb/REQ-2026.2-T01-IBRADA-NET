@@ -216,7 +216,7 @@ window.MAPA_DATA = {
   },
   "RN04": {
    "nome": "Filtro de candidatos",
-   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.",
+   "desc": "O sistema avalia automaticamente se cada candidatura atende aos critérios opcionais configurados pelo gestor no cadastro da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas. Sem critérios configurados, todas as candidaturas atendem à triagem. Essa avaliação apenas apoia a análise do gestor, sem gerar classificação automática nem alterar etapas: candidaturas que não atendam aos critérios permanecem visíveis na etapa atual do funil, com os motivos exibidos em “Vaga e Triagem” ao revisar a candidatura; somente o gestor altera a etapa e decide manualmente o resultado da seleção.",
    "rel": "CP4",
    "cps": [
     "CP4"
@@ -443,7 +443,7 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve exibir uma lista dos pacotes de ecoturismo com imagem de destaque, nome, descrição, data, vagas disponíveis e valor por pessoa.",
     "Pacotes sem vagas ou indisponíveis devem ser sinalizados na listagem, desabilitando o clique para compra.",
-    "O catálogo deve carregar em até 3 segundos em condições normais de conexão (RNF03).",
+    "O catálogo deve carregar em até 3 segundos, pelo menos 95% das medições, em conexões de 15 mbps ou mais (RNF03).",
     "O sistema deve permitir que o usuário selecione um pacote e direcione para sua própria página de detalhes."
    ],
    "feitos": [0, 1],
@@ -674,11 +674,11 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic2",
    "valorNegocio": "4 / 2,06",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como cliente, quero autenticar-me no sistema informando minhas credenciais, para acessar minha conta de forma segura e utilizar as funcionalidades de compra de pacotes de ecoturismo.",
+   "historia": "Como usuário com conta cadastrada (cliente ou voluntário), quero autenticar-me no sistema informando minhas credenciais na conta única, para acessar com segurança minha área logada e utilizar as funcionalidades de ecoturismo e voluntariado.",
    "criterios": [
-    "O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.",
-    "Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.",
-    "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial."
+    "O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (RN02, usando o mesmo fluxo de login de US17).",
+    "Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro (\"Credenciais inválidas\"), sem informar qual dado está incorreto.",
+    "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (next, como reserva ou oportunidade)."
    ],
    "feitos": [0, 1, 2],
    "issue": 39,
@@ -698,10 +698,10 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic2",
    "valorNegocio": "4 / 1,5",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como cliente, quero encerrar minha sessão ativa no sistema, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.",
+   "historia": "Como usuário autenticado (cliente ou voluntário), quero encerrar minha sessão ativa na conta única, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.",
    "criterios": [
-    "O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.",
-    "Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.",
+    "O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (Minha Conta).",
+    "Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT stateless) e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
    "feitos": [0, 1, 2],
@@ -746,14 +746,14 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic2",
    "valorNegocio": "4 / 1,89",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como interessado em atuar como voluntário, quero criar um perfil informando minhas habilidades, experiências, áreas de interesse e disponibilidade, para apresentar ao IBRADA como posso contribuir com seus projetos.",
+   "historia": "Como interessado em atuar como voluntário (com conta de cliente já autenticada ou realizando meu cadastro único), quero criar o perfil complementar de voluntário informando escolaridade, apresentação e áreas de interesse, para apresentar ao IBRADA como posso contribuir com seus projetos.",
    "criterios": [
-    "O sistema deve verificar o preenchimento dos campos obrigatórios.",
-    "A senha do cadastro deve ter no mínimo 8 caracteres, contendo um caractere maiúsculo, um número e um caractere especial.",
-    "O sistema deve verificar se o email já foi registrado.",
-    "O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.",
-    "Durante o cadastro, o sistema deve permitir se cadastrar como voluntário, selecionar palavras-chave de habilidades e registrar experiências, interesses e disponibilidade, conforme RF23 e a ata de 11/10/2026.",
-    "Caso o usuário já possua um login salvo de um acesso anterior, o sistema deve autenticá-lo automaticamente ao concluir o perfil de voluntário e direcioná-lo à página principal; caso contrário, deve direcioná-lo à página de login, como no cadastro de cliente (US04)."
+    "Jornada do cliente já autenticado: quem já possui conta única (CLIENTE) deve poder criar apenas o perfil complementar de voluntário na mesma conta em Minha Conta (#perfil-voluntario), sem novo cadastro de conta, senha, e-mail único ou aceite inicial de criação de conta; caso já possua perfil de voluntário, o sistema deve impedir criação duplicada e exibir o perfil existente.",
+    "Dados e validações do perfil de voluntário: no perfil complementar, nível de escolaridade, situação da formação e apresentação, experiências e disponibilidade são obrigatórios; áreas de interesse (palavras-chave/categorias) e outras habilidades são opcionais.",
+    "Jornada da pessoa sem conta: durante o cadastro único (US04/US23), o visitante pode marcar a opção de cadastrar-se também como voluntário, aplicando-se as validações da conta (nome, e-mail único, telefone, data de nascimento, cidade, estado, senha forte com hash e aceite LGPD) em conjunto com os dados do perfil de voluntário.",
+    "Validação e retorno de erro: o sistema deve verificar os campos obrigatórios do perfil e retornar mensagem de erro caso a criação não seja concluída com sucesso.",
+    "Sessão após concluir o perfil: quando o perfil complementar é criado por cliente já autenticado em Minha Conta, a sessão ativa é atualizada com o novo token/papel sem exigir novo login; quando o cadastro único com opção de voluntário é concluído por pessoa sem conta no formulário público, o usuário é direcionado à página de login (/login), sem autenticação automática.",
+    "Retorno à oportunidade durante a candidatura: quando a criação do perfil complementar for iniciada a partir de uma oportunidade por usuário autenticado (US16), o sistema deve retornar automaticamente à página da oportunidade após salvar o perfil em Minha Conta."
    ],
    "issue": 42,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42",
@@ -772,11 +772,11 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic2",
    "valorNegocio": "4 / 2",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como voluntário cadastrado, quero autenticar-me com minhas credenciais, para acessar com segurança meu perfil e as funcionalidades destinadas aos voluntários.",
+   "historia": "Como usuário com conta cadastrada e perfil de voluntário, quero autenticar-me com minhas credenciais na conta única, para acessar com segurança meu perfil e as funcionalidades destinadas aos voluntários.",
    "criterios": [
-    "O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.",
-    "Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.",
-    "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial."
+    "O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (RN02, usando o mesmo fluxo de login de US06).",
+    "Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro (\"Credenciais inválidas\"), sem informar qual dado está incorreto.",
+    "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta, restringindo rotas administrativas a GESTOR conforme RNF04) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (next, como oportunidade de voluntariado)."
    ],
    "feitos": [0, 1, 2],
    "issue": 43,
@@ -796,10 +796,10 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic2",
    "valorNegocio": "4 / 1,39",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como voluntário autenticado, quero encerrar minha sessão, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.",
+   "historia": "Como usuário autenticado com perfil de voluntário, quero encerrar minha sessão ativa na conta única, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.",
    "criterios": [
-    "O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.",
-    "Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.",
+    "O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (Minha Conta).",
+    "Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT stateless) e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
    "feitos": [0, 1, 2],
@@ -891,7 +891,7 @@ window.MAPA_DATA = {
    "historia": "Como gestor, quero cadastrar oportunidades de voluntariado, definindo habilidades requeridas, duração, disponibilidade e projeto associado, para divulgar as vagas disponíveis e atrair voluntários com o perfil adequado às necessidades de cada ação.",
    "criterios": [
     "O sistema deve verificar o preenchimento dos campos obrigatórios da oportunidade (habilidades requeridas, duração, disponibilidade e projeto associado).",
-    "O sistema deve permitir que o gestor selecione, no cadastro, os critérios usados para filtrar os candidatos no funil.",
+    "O gestor deve poder configurar os critérios opcionais de triagem da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas (RN04).",
     "O cadastro de oportunidades deve ser permitido apenas ao gestor autenticado.",
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva."
    ],
@@ -914,7 +914,7 @@ window.MAPA_DATA = {
    "historia": "Como gestor membro da equipe do IBRADA, quero poder alterar o estado das candidaturas dos voluntários de uma oportunidade listados em formato de funil, para acompanhar com clareza o processo de seleção e avaliar quais candidatos são mais adequados.",
    "criterios": [
     "O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.",
-    "O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.",
+    "O sistema deve avaliar automaticamente os critérios da oportunidade e exibir o resultado em “Vaga e Triagem” para apoiar a análise do gestor; candidaturas que não atendem aos critérios permanecem visíveis na etapa atual, com os motivos disponíveis ao gestor (RN04).",
     "Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.",
     "O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.",
     "Estruturar os candidatos nas 4 etapas mínimas: 1. Inscritos, 2. Em Triagem, 3. Em Avaliação/Contato, 4. Concluídos (Aprovados ou Não Selecionados).",
