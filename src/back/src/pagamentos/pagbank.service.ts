@@ -3,7 +3,7 @@ import {
   Injectable,
   Logger,
 } from '@nestjs/common';
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { PaymentStatus } from '../generated/prisma/enums.js';
 import { MAX_PARCELAS_SEM_JUROS } from './pagamentos.constants.js';
 
@@ -60,6 +60,12 @@ interface PagBankWebhookBody {
   reference_id?: string;
   status?: string;
   charges?: PagBankChargePayload[];
+  orders?: Array<{
+    id?: string;
+    reference_id?: string;
+    status?: string;
+    charges?: PagBankChargePayload[];
+  }>;
   payment_method?: {
     type?: string;
     installments?: number;
@@ -130,9 +136,24 @@ export class PagBankService {
       );
     }
 
-    const payload = {
+    const isHttpsRedirect = redirectUrl.startsWith('https://');
+    const isHttpsNotification = notificationUrl.startsWith('https://');
+
+    if (!isHttpsNotification) {
+      this.logger.warn(
+        `BACKEND_PUBLIC_URL (${this.backendPublicUrl}) não usa HTTPS; omitindo notification_urls e payment_notification_urls para evitar erro de validação no PagBank.`,
+      );
+    }
+
+    if (!isHttpsRedirect) {
+      this.logger.warn(
+        `FRONTEND_URL (${this.frontendUrl}) não usa HTTPS; omitindo redirect_url para evitar erro de validação no PagBank.`,
+      );
+    }
+
+    const payload: Record<string, unknown> = {
       reference_id: input.bookingId,
-      expiration_date: input.expiresAt.toISOString(),
+      expiration_date: input.expiresAt.toISOString().replace(/\.\d{3}Z$/, '+00:00'),
       customer: {
         name: input.customerName.slice(0, 120),
         email: input.customerEmail,
@@ -159,8 +180,13 @@ export class PagBankService {
           ],
         },
       ],
-      redirect_url: redirectUrl,
-      notification_urls: [notificationUrl],
+      ...(isHttpsRedirect ? { redirect_url: redirectUrl } : {}),
+      ...(isHttpsNotification
+        ? {
+            notification_urls: [notificationUrl],
+            payment_notification_urls: [notificationUrl],
+          }
+        : {}),
     };
 
     let response: Response;
@@ -207,6 +233,19 @@ export class PagBankService {
     };
   }
 
+  private async getJson<T>(path: string): Promise<T | null> {
+    const response = await fetch(`${this.apiUrl}${path}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${this.token}`,
+        Accept: 'application/json',
+      },
+    });
+
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  }
+
   /**
    * Consulta o status atual de um checkout/pedido no PagBank (usado no retorno do cliente).
    */
@@ -214,16 +253,45 @@ export class PagBankService {
     if (!this.token) return null;
 
     try {
-      const response = await fetch(`${this.apiUrl}/checkouts/${encodeURIComponent(checkoutId)}`, {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${this.token}`,
-          Accept: 'application/json',
-        },
-      });
+      const body = await this.getJson<PagBankWebhookBody>(
+        `/checkouts/${encodeURIComponent(checkoutId)}`,
+      );
+      if (!body) return null;
 
-      if (!response.ok) return null;
-      const body = (await response.json()) as PagBankWebhookBody;
+      if (Array.isArray(body.charges) && body.charges.length > 0) {
+        return this.parseNotificationPayload(body);
+      }
+
+      if (Array.isArray(body.orders) && body.orders.length > 0) {
+        const latestOrder = body.orders[body.orders.length - 1];
+        if (Array.isArray(latestOrder.charges) && latestOrder.charges.length > 0) {
+          const parsed = this.parseNotificationPayload({
+            ...latestOrder,
+            reference_id: latestOrder.reference_id ?? body.reference_id,
+          });
+          return {
+            ...parsed,
+            checkoutId: parsed.checkoutId ?? checkoutId,
+            bookingId: parsed.bookingId ?? body.reference_id,
+          };
+        }
+
+        if (latestOrder.id) {
+          const orderBody = await this.getJson<PagBankWebhookBody>(
+            `/orders/${encodeURIComponent(latestOrder.id)}`,
+          );
+
+          if (orderBody) {
+            const parsed = this.parseNotificationPayload(orderBody);
+            return {
+              ...parsed,
+              checkoutId: parsed.checkoutId ?? checkoutId,
+              bookingId: parsed.bookingId ?? body.reference_id,
+            };
+          }
+        }
+      }
+
       return this.parseNotificationPayload(body);
     } catch {
       return null;
@@ -281,10 +349,14 @@ export class PagBankService {
     if (!this.token || !signatureHeader) {
       return false;
     }
-    const expected = createHash('sha256')
-      .update(`${this.token}-${rawBody}`)
-      .digest('hex');
-    return expected === signatureHeader.trim().toLowerCase();
+    const expected = Buffer.from(
+      createHash('sha256')
+        .update(`${this.token}-${rawBody}`)
+        .digest('hex'),
+      'utf8',
+    );
+    const received = Buffer.from(signatureHeader.trim().toLowerCase(), 'utf8');
+    return expected.length === received.length && timingSafeEqual(expected, received);
   }
 
   /**
@@ -295,7 +367,7 @@ export class PagBankService {
     headerEventId?: string,
   ): NormalizedPagBankNotification {
     const body = (rawPayload ?? {}) as PagBankWebhookBody;
-    const charge = Array.isArray(body.charges) && body.charges.length > 0 ? body.charges[0] : undefined;
+    const charge = this.selectPrimaryCharge(body.charges);
 
     const rawStatus = (charge?.status ?? body.status ?? 'WAITING').toUpperCase();
     const status = this.mapPagBankStatus(rawStatus);
@@ -328,6 +400,19 @@ export class PagBankService {
       installments,
       failureReason,
     };
+  }
+
+  private selectPrimaryCharge(charges?: PagBankChargePayload[]): PagBankChargePayload | undefined {
+    if (!Array.isArray(charges) || charges.length === 0) {
+      return undefined;
+    }
+
+    const approvedCharge = charges.find((c) => {
+      const status = c.status?.toUpperCase();
+      return status === 'PAID' || status === 'AUTHORIZED';
+    });
+
+    return approvedCharge ?? charges[charges.length - 1];
   }
 
   private mapPagBankStatus(rawStatus: string): PaymentStatus {

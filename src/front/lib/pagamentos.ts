@@ -30,6 +30,9 @@ export interface ReservaResumo {
   totalAmountFormatted: string;
   expiresAt: string;
   createdAt: string;
+  revision?: number;
+  canEdit?: boolean;
+  checkoutConfirmedAt?: string | null;
   experience: {
     id: string;
     slug: string;
@@ -39,6 +42,8 @@ export interface ReservaResumo {
     endsAt: string;
     meetingPoint?: string | null;
     meetingTime?: string | null;
+    capacity?: number;
+    availableSeats?: number;
   };
   payments: PaymentResumo[];
 }
@@ -49,7 +54,7 @@ export async function criarReserva(payload: {
 }): Promise<{ message: string; data: { id: string } }> {
   return api("/reservas", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: payload,
   });
 }
 
@@ -61,6 +66,26 @@ export async function obterReservaPorId(bookingId: string): Promise<ReservaResum
   return api(`/reservas/${encodeURIComponent(bookingId)}`);
 }
 
+export async function alterarQuantidadeReserva(
+  bookingId: string,
+  payload: { seats: number; revision: number },
+): Promise<ReservaResumo> {
+  return api(`/reservas/${encodeURIComponent(bookingId)}`, {
+    method: "PATCH",
+    body: payload,
+  });
+}
+
+export async function confirmarReserva(
+  bookingId: string,
+  payload: { revision: number },
+): Promise<ReservaResumo> {
+  return api(`/reservas/${encodeURIComponent(bookingId)}/confirmar`, {
+    method: "POST",
+    body: payload,
+  });
+}
+
 export async function iniciarCheckoutPagBank(bookingId: string): Promise<{
   message: string;
   checkoutUrl: string;
@@ -68,7 +93,7 @@ export async function iniciarCheckoutPagBank(bookingId: string): Promise<{
 }> {
   return api("/pagamentos/checkout", {
     method: "POST",
-    body: JSON.stringify({ bookingId }),
+    body: { bookingId },
   });
 }
 
@@ -100,7 +125,7 @@ export async function cancelarReserva(bookingId: string, motivo?: string): Promi
 }> {
   return api(`/pagamentos/reserva/${encodeURIComponent(bookingId)}/cancelar`, {
     method: "POST",
-    body: JSON.stringify({ motivo }),
+    body: { motivo },
   });
 }
 

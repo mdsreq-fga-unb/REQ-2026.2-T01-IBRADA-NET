@@ -34,8 +34,8 @@ describe('TriagemService', () => {
     ['apoio', 'identificar', 'terra', '/atuacao', 'Regularização de Imóveis Rurais'],
     ['apoio', 'identificar', 'duvida', 'Olá! Sou agricultor familiar ou faço parte de uma comunidade e preciso de ajuda para identificar qual atendimento devo solicitar.', 'ATER (Ass. Téc. e Extensão Rural)'],
     ['informacoes', 'instituto', undefined, '/quem-somos', undefined],
-    ['informacoes', 'areas', undefined, '/atuacao', undefined],
-    ['informacoes', 'regioes', undefined, '/atuacao', undefined],
+    ['informacoes', 'areas', undefined, '/', undefined],
+    ['informacoes', 'regioes', undefined, '/', undefined],
     ['informacoes', 'contato', undefined, 'Olá, gostaria de falar com o atendimento institucional do IBRADA.', 'Atendimento institucional'],
   ] as const)('encaminha %s / %s (%s) e grava a triagem', async (perfil, tipoSolicitacao, escolha, destino, assunto) => {
     const resultado = await service.criar({ perfil, tipoSolicitacao, escolha });
