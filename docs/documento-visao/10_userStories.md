@@ -30,14 +30,14 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como visitante da plataforma, quero responder a um formulário de triagem guiado e simplificado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.
+> Como visitante da plataforma, quero responder a um formulário de triagem guiado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.
-- [ ] O sistema deve identificar o tipo de solicitação e o perfil do visitante a partir das respostas e armazenar os dados informados.
-- [ ] Após o envio, o sistema deve encaminhar o visitante ao canal ou departamento correspondente às respostas fornecidas.
-- [ ] O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido.
+- [ ] Sem exigir cadastro, a primeira etapa deve apresentar a pergunta “Quem é você?” e as opções do protótipo: participar de trilhas/ecoturismo comunitário, ser voluntário, propor parceria ou apoio como organização, buscar apoio técnico/regularização fundiária como agricultor ou comunidade, e outras dúvidas institucionais.
+- [ ] O visitante deve conseguir avançar pelo formulário respondendo às perguntas obrigatórias; ao concluir, o sistema deve armazenar as respostas enviadas.
+- [ ] Após o envio, o sistema deve encaminhar a solicitação conforme [RN01](8_requisitos.md#rn01) e [RN02](8_requisitos.md#rn02): abrir o WhatsApp do IBRADA com mensagem pré-configurada ou encaminhar a solicitação ao departamento pertinente.
+- [ ] Se uma resposta obrigatória estiver ausente, o sistema deve impedir o envio e identificar a pergunta pendente; se o armazenamento ou encaminhamento falhar, deve informar que a triagem não foi concluída.
 
 ### DoR da história
 
@@ -61,7 +61,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 - [ ] O sistema deve exibir uma lista das experiências de ecoturismo com nome, descrição, data, vagas disponíveis e valor.
 - [ ] Experiências sem vagas ou indisponíveis devem ser sinalizadas na listagem.
-- [ ] O sistema deve permitir que o usuário selecione uma experiência e direcione para sua própria página de detalhes.
+- [ ] Ao selecionar uma experiência, o visitante deve ser direcionado à página de detalhes da mesma experiência (US03).
+- [ ] Se não houver experiências cadastradas, o catálogo deve exibir um estado vazio e não apresentar itens selecionáveis.
+- [ ] O catálogo deve atender aos limites de carregamento definidos em [RNF03](8_requisitos.md#rnf03).
 
 ### DoR da história
 
@@ -83,8 +85,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] A página de cada experiência deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).
-- [ ] O sistema deve exibir uma opção para reservar, e bloqueá-la caso a experiência esteja indisponível ou sem vagas.
+- [ ] A página da experiência selecionada deve exibir sua descrição, roteiro, data, vagas disponíveis e valor.
+- [ ] Se a experiência estiver indisponível ou sem vagas, a página deve indicar essa situação e desabilitar a opção de reserva.
+- [ ] Se houver vagas e a experiência estiver disponível, a opção de reserva deve iniciar o fluxo da US08 para essa experiência.
 
 ### DoR da história
 
@@ -180,6 +183,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.
+- [ ] Se o usuário cancelar a confirmação, a sessão deve permanecer ativa.
 - [ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.
 - [ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.
 
@@ -203,10 +207,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve permitir que o cliente autenticado selecione uma experiência com vaga disponível e informe os dados da reserva.
-- [ ] Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.
-- [ ] O sistema deve impedir a reserva quando não houver vagas suficientes e retornar uma mensagem de erro.
-- [ ] O sistema deve impedir reservas concorrentes para a mesma vaga (overbooking).
+- [ ] O cliente autenticado deve conseguir selecionar uma experiência disponível, informar a quantidade de vagas desejada e concluir a criação da reserva; em seguida, deve ser direcionado à revisão da reserva (US09).
+- [ ] Se o usuário não estiver autenticado, o sistema deve direcioná-lo ao login e, após autenticação bem-sucedida, retomar a reserva da experiência selecionada.
+- [ ] Se não houver vagas suficientes no momento da confirmação, o sistema não deve criar a reserva e deve informar que a disponibilidade mudou.
+- [ ] Em tentativas concorrentes pela última vaga, no máximo uma reserva pode ser criada, conforme [RNF02](8_requisitos.md#rnf02).
 
 ### DoR da história
 
@@ -228,9 +232,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] Antes do pagamento, o sistema deve exibir um resumo da reserva com experiência, data, quantidade, valores e condições.
-- [ ] O sistema deve permitir que o cliente volte e altere os dados da reserva antes de confirmá-la.
-- [ ] O sistema só deve prosseguir para o pagamento após a confirmação explícita dos dados pelo cliente.
+- [ ] Antes do pagamento, o sistema deve exibir a experiência, a data, a quantidade de vagas, o valor unitário e o valor total da reserva.
+- [ ] Se o cliente voltar para alterar a experiência ou a quantidade, o resumo deve refletir os dados e valores atualizados.
+- [ ] Se a experiência deixar de ter vagas suficientes antes da confirmação, o sistema deve impedir o avanço ao pagamento e informar o cliente.
+- [ ] O sistema só deve iniciar o pagamento da US10 após a confirmação explícita do resumo pelo cliente.
 
 ### DoR da história
 
@@ -255,7 +260,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 - [ ] O sistema deve encaminhar o cliente ao gateway de pagamento externo para realizar o pagamento da reserva.
 - [ ] O sistema deve exibir o status do pagamento retornado pelo gateway (aprovado, pendente ou recusado).
 - [ ] Caso o pagamento seja aprovado, o sistema deve confirmar a reserva e disponibilizar o comprovante da transação.
-- [ ] Caso o pagamento falhe ou seja recusado, o sistema não deve confirmar a vaga e deve retornar uma mensagem de erro.
+- [ ] Caso o pagamento esteja pendente, o sistema deve exibir esse status e não apresentar a reserva como confirmada até receber a confirmação do provedor.
+- [ ] Caso o pagamento seja recusado ou ocorra uma falha, o sistema não deve confirmar a reserva e deve informar que o pagamento não foi concluído.
+- [ ] Notificações repetidas do provedor não devem duplicar a atualização do pagamento ou da reserva, conforme [RNF05](8_requisitos.md#rnf05).
 
 ### DoR da história
 
@@ -351,8 +358,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] A página de cada oportunidade deve conter todas as informações sobre a atividade de voluntariado (projeto associado, atividades planejadas, duração, disponibilidade e habilidades requeridas).
-- [ ] O sistema deve exibir uma opção para se candidatar, e bloqueá-la caso a oportunidade não esteja disponível ou não esteja aceitando candidatos.
+- [ ] A página da oportunidade selecionada deve exibir o projeto associado, as atividades planejadas, a duração, a disponibilidade e as habilidades requeridas, conforme [RF22](8_requisitos.md#rf22).
+- [ ] Se a oportunidade estiver aberta, a página deve oferecer acesso ao fluxo de candidatura da US16.
+- [ ] Se a oportunidade estiver indisponível ou encerrada, a página deve indicar essa situação e desabilitar a candidatura.
 
 ### DoR da história
 
@@ -451,9 +459,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.
-- [ ] O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.
-- [ ] Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.
+- [ ] O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade, conforme [RN05](8_requisitos.md#rn05).
+- [ ] Cada candidato deve exibir as habilidades, experiências e disponibilidade informadas em seu perfil.
 - [ ] O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.
+- [ ] Se ainda não houver candidaturas para a oportunidade, o sistema deve exibir uma lista vazia com essa informação.
 
 ### DoR da história
 
@@ -475,9 +484,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve permitir o preenchimento dos dados de identificação e contato da organização e do representante interessado.
-- [ ] O sistema deve disponibilizar uma seção de texto livre para que o usuário possa descrever o tipo de parceria que queira sugerir ou trabalhar.
-- [ ] Deve haver um botão para enviar a proposta. O botão deve ser bloqueado caso algum campo de identificação não seja preenchido.
+- [ ] O formulário deve coletar identificação e contato da organização e do representante, além da data, do tipo e da área da parceria, conforme [RF33](8_requisitos.md#rf33).
+- [ ] O formulário deve disponibilizar um campo de texto para descrever a proposta de parceria.
+- [ ] O envio deve ser bloqueado enquanto algum campo obrigatório de identificação ou contato estiver vazio.
+- [ ] Após o envio válido, o sistema deve confirmar o recebimento da solicitação e disponibilizá-la na lista da US20; se o envio falhar, deve informar que a solicitação não foi registrada.
 
 ### DoR da história
 
@@ -499,8 +509,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve disponibilizar um ambiente com uma lista com as propostas enviadas para os gestores. Deve ser possível selecionar um item da lista para sua própria seção.
-- [ ] Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta).
+- [ ] O gestor autenticado deve visualizar a lista de solicitações recebidas; se não houver solicitações, o sistema deve exibir um estado vazio.
+- [ ] Ao selecionar uma solicitação, o sistema deve exibir, para o mesmo registro, a identificação e o contato da organização e do representante, a data, o tipo, a área e o texto da proposta.
+- [ ] O acesso à lista e aos detalhes deve ser restrito a gestores autenticados, conforme [RNF04](8_requisitos.md#rnf04).
 
 ### DoR da história
 
@@ -522,9 +533,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve exibir uma lista de todas as oportunidades de voluntariado abertas.
-- [ ] Cada item da lista deve exibir informações resumidas como nome, duração e disponibilidade.
-- [ ] O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção.
+- [ ] O sistema deve listar somente oportunidades abertas para candidatura.
+- [ ] Cada item deve exibir o nome da oportunidade, sua duração e sua disponibilidade.
+- [ ] Ao selecionar uma oportunidade, o usuário deve ser direcionado aos detalhes da mesma oportunidade (US14).
+- [ ] Se não houver oportunidades abertas, o sistema deve exibir “Não há oportunidades abertas no momento” e um botão “Criar perfil de voluntário” que direcione ao cadastro da US15.
 
 ### DoR da história
 
@@ -547,6 +559,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.
+- [ ] Se o usuário cancelar a confirmação, a sessão deve permanecer ativa.
 - [ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.
 - [ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.
 
@@ -571,8 +584,8 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] Durante o cadastro, o sistema deve exibir uma opção para ver os termos de uso de dados pessoais.
-- [ ] O sistema deve permitir que o usuário aceite os termos de uso de dados pessoais durante o cadastro.
-- [ ] O sistema deve bloquear o cadastro de uma nova conta caso os termos de uso de dados pessoais não sejam aceitos.
+- [ ] O usuário deve aceitar explicitamente o termo durante o cadastro; o sistema deve registrar a data, a hora e a versão aceita, conforme [RF29](8_requisitos.md#rf29).
+- [ ] Se o usuário não aceitar o termo, o sistema deve bloquear o cadastro e não registrar um consentimento.
 
 ### DoR da história
 
