@@ -1,6 +1,8 @@
 # Deploy e Ambiente de Homologação
 
-Esta página descreve o ambiente **gratuito de homologação** do IBRADA-NET, usado na apresentação da disciplina de Engenharia de Requisitos. Ele **não é o ambiente de produção** do cliente (ver [Restrição RES01](#res01)).
+Esta página descreve o ambiente **gratuito de homologação** do IBRADA-NET, usado na apresentação da disciplina de Engenharia de Requisitos. Endereço publicado: **<https://req-2026-2-t01-ibrada-net.vercel.app/>**.
+
+Ele **não é o ambiente de produção** do cliente (ver [Restrição RES01](#res01)).
 
 ## Arquitetura
 

@@ -4,7 +4,8 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 import { createMariaDbAdapter } from '../src/prisma/mariadb-adapter.js';
 
 // Seed idempotente: pode rodar várias vezes sem duplicar registros.
-// Os projetos, oportunidades e usuários abaixo são DADOS DE DEMONSTRAÇÃO para testes;
+// Os projetos, oportunidades, experiências, usuários, reservas, parcerias e triagens abaixo são
+// DADOS DE DEMONSTRAÇÃO para testes;
 // troque pelos projetos reais do instituto quando existirem.
 
 const CATEGORIAS_INICIAIS = [
@@ -169,77 +170,314 @@ const OPORTUNIDADES: Array<{
 // Só fora de produção. Senha de desenvolvimento, nunca use em ambiente real.
 const SENHA_TESTE = 'Teste@123';
 
-const USUARIOS_TESTE = [
+// O gestor NÃO é criado aqui: ele vem de GESTOR_EMAIL/GESTOR_PASSWORD no startup (user.service.ts).
+
+type Perfil = {
+  bio: string;
+  outros: string;
+  educacaoNivel: 'FUNDAMENTAL' | 'MEDIO' | 'GRADUACAO' | 'POS_GRADUACAO' | 'MESTRADO' | 'DOUTORADO';
+  educacaoCompletude: 'COMPLETO' | 'EM_ANDAMENTO' | 'INCOMPLETO';
+  interesses: string[];
+};
+type StatusCandidaturaSeed = 'INSCRITO' | 'EM_ANALISE' | 'ENTREVISTA' | 'APROVADO' | 'REJEITADO';
+type CandidaturaSeed = {
+  oportunidade: string;
+  experienciaNaArea: boolean;
+  status: StatusCandidaturaSeed;
+  mensagem?: string;
+};
+
+const USUARIOS_TESTE: Array<{
+  name: string;
+  email: string;
+  role: 'CLIENTE' | 'VOLUNTARIO';
+  cidade: string;
+  estado: string;
+  perfil?: Perfil;
+  candidaturas?: CandidaturaSeed[];
+}> = [
   {
     name: 'Cliente Teste',
     email: 'cliente@exemplo.com',
-    role: 'CLIENTE' as const,
+    role: 'CLIENTE',
+    cidade: 'Brasília',
+    estado: 'DF',
   },
   {
     name: 'Voluntária Teste',
     email: 'voluntario1@exemplo.com',
-    role: 'VOLUNTARIO' as const,
+    role: 'VOLUNTARIO',
+    cidade: 'Planaltina',
+    estado: 'DF',
     perfil: {
       bio: 'Disponível aos finais de semana. Tenho experiência com educação ambiental.',
       outros: 'Primeiros socorros, Educação ambiental',
-      educacaoNivel: 'GRADUACAO' as const,
-      educacaoCompletude: 'COMPLETO' as const,
-      interesses: ['Ecoturismo e Trilhas', 'Agroecologia e Produção Orgânica'],
+      educacaoNivel: 'GRADUACAO',
+      educacaoCompletude: 'COMPLETO',
+      interesses: ['Ecoturismo e Trilhas', 'Agroecologia e Produção Orgânica', 'Primeiros Socorros em Áreas Remotas'],
     },
     candidaturas: [
-      { oportunidade: 'Monitor(a) de Trilhas Ecológicas', experienciaNaArea: true },
-      { oportunidade: 'Oficinas de Agroecologia', experienciaNaArea: false },
+      // Atende todos os critérios da vaga (experiência, ensino médio, primeiros socorros).
+      {
+        oportunidade: 'Monitor(a) de Trilhas Ecológicas',
+        experienciaNaArea: true,
+        status: 'ENTREVISTA',
+        mensagem: 'Já conduzi grupos escolares em trilhas no Cerrado.',
+      },
+      { oportunidade: 'Oficinas de Agroecologia', experienciaNaArea: false, status: 'APROVADO' },
     ],
   },
   {
     name: 'Voluntário em Formação',
     email: 'voluntario2@exemplo.com',
-    role: 'VOLUNTARIO' as const,
+    role: 'VOLUNTARIO',
+    cidade: 'Formosa',
+    estado: 'GO',
     perfil: {
       bio: 'Estudante, disponível à noite e aos sábados.',
       outros: 'Pesquisa de editais',
-      educacaoNivel: 'MEDIO' as const,
-      educacaoCompletude: 'EM_ANDAMENTO' as const,
-      interesses: ['Captação de Recursos e Elaboração de Projetos'],
+      educacaoNivel: 'MEDIO',
+      educacaoCompletude: 'EM_ANDAMENTO',
+      interesses: ['Captação de Recursos e Elaboração de Projetos', 'Estudante de Ensino Médio'],
     },
     candidaturas: [
-      { oportunidade: 'Monitor(a) de Trilhas Ecológicas', experienciaNaArea: false },
-      { oportunidade: 'Apoio na Captação de Recursos', experienciaNaArea: false },
+      // Não atende os critérios (sem experiência e sem primeiros socorros): fica para o gestor recusar.
+      { oportunidade: 'Monitor(a) de Trilhas Ecológicas', experienciaNaArea: false, status: 'REJEITADO' },
+      // Educação abaixo do mínimo (GRADUACAO), ainda na primeira etapa.
+      { oportunidade: 'Apoio na Captação de Recursos', experienciaNaArea: false, status: 'INSCRITO' },
+    ],
+  },
+  {
+    name: 'Voluntária Jurídica',
+    email: 'voluntario3@exemplo.com',
+    role: 'VOLUNTARIO',
+    cidade: 'Brasília',
+    estado: 'DF',
+    perfil: {
+      bio: 'Advogada, atuo com direito ambiental e agrário. Disponível remotamente.',
+      outros: 'Direito ambiental, Redação jurídica',
+      educacaoNivel: 'POS_GRADUACAO',
+      educacaoCompletude: 'COMPLETO',
+      interesses: ['Direito Ambiental e Agrário', 'Regularização Fundiária e Ambiental (CAR)'],
+    },
+    candidaturas: [
+      {
+        oportunidade: 'Apoio Jurídico em Regularização Fundiária',
+        experienciaNaArea: true,
+        status: 'EM_ANALISE',
+        mensagem: 'Trabalho com CAR e regularização de áreas rurais há 4 anos.',
+      },
+      { oportunidade: 'Apoio na Captação de Recursos', experienciaNaArea: true, status: 'INSCRITO' },
     ],
   },
 ];
 
-const EXPERIENCIAS_DEMONSTRACAO = [
+// Fotos do próprio IBRADA servidas pelo front (src/front/public). O DTO de experiência exige
+// link http(s), então a URL é montada com a origem do front (primeira de FRONTEND_URL).
+const FOTOS_FRONT = {
+  oficina: 'oficina.jpg',
+  escola: 'escola_vai_fazenda.jpg',
+  equipe: 'equipe_login.jpg',
+};
+
+type ExperienciaSeed = {
+  slug: string;
+  title: string;
+  description: string;
+  itinerary: string;
+  price: string;
+  capacity: number;
+  isAvailable: boolean;
+  diasAteInicio: number;
+  duracaoHoras: number;
+  location: string;
+  community: string;
+  biome: 'Cerrado' | 'Amazônia' | 'Caatinga' | 'Mata Atlântica' | 'Pantanal' | 'Pampa';
+  difficulty: 'LEVE' | 'MODERADA' | 'INTENSA';
+  meetingPoint: string;
+  meetingTime: string;
+  includedItems: string[];
+  rules: string[];
+  clothingTips: string[];
+  communityImpact: string;
+  guideName: string | null;
+  guideRole: string | null;
+  maxPerBooking: number;
+  fotos: Array<keyof typeof FOTOS_FRONT>;
+};
+
+const EXPERIENCIAS_DEMONSTRACAO: ExperienciaSeed[] = [
   {
     slug: 'trilha-das-nascentes-do-cerrado',
     title: 'Trilha das Nascentes do Cerrado',
-    description: 'Experiência de demonstração. Caminhada guiada em Planaltina/DF para observar veredas e conhecer iniciativas de recuperação de nascentes.',
-    itinerary: '08h00 – Recepção e orientações\n09h00 – Caminhada pelas veredas\n12h00 – Pausa para almoço\n16h00 – Encerramento',
+    description:
+      'Experiência de demonstração. Caminhada guiada em Planaltina/DF para observar veredas e conhecer iniciativas de recuperação de nascentes.',
+    itinerary:
+      '08h00 – Recepção e orientações\n09h00 – Caminhada pelas veredas\n12h00 – Pausa para almoço\n16h00 – Encerramento',
     price: '95.00',
     capacity: 15,
+    isAvailable: true,
     diasAteInicio: 14,
     duracaoHoras: 8,
+    location: 'Planaltina/DF',
+    community: 'Agricultores familiares do Núcleo Rural Pipiripau',
+    biome: 'Cerrado',
+    difficulty: 'LEVE',
+    meetingPoint: 'Sede do IBRADA em Planaltina/DF',
+    meetingTime: '07h30',
+    includedItems: ['Condução por guia local', 'Almoço com produtos da agricultura familiar', 'Seguro de acidentes pessoais'],
+    rules: ['Não sair da trilha demarcada', 'Não coletar plantas, sementes ou animais', 'Levar todo o lixo de volta'],
+    clothingTips: ['Calçado fechado com solado firme', 'Chapéu ou boné', 'Protetor solar e repelente', 'Garrafa de água reutilizável'],
+    communityImpact: 'Parte do valor financia o viveiro de mudas usado na recuperação das nascentes da região.',
+    guideName: 'Guia local do Pipiripau',
+    guideRole: 'Condutor(a) de turismo',
+    maxPerBooking: 6,
+    fotos: ['escola', 'oficina'],
   },
   {
     slug: 'vivencia-de-saberes-quilombolas',
     title: 'Pacote Vivência de Saberes Quilombolas',
-    description: 'Experiência de demonstração. Roteiro de dois dias em Cavalcante/GO, com atividades culturais, oficina de artesanato e caminhada leve.',
+    description:
+      'Experiência de demonstração. Roteiro de dois dias em Cavalcante/GO, com atividades culturais, oficina de artesanato e caminhada leve.',
     itinerary: 'Dia 1 – Chegada, roda de conversa e oficina de artesanato\nDia 2 – Caminhada guiada e encerramento',
     price: '320.00',
     capacity: 8,
+    isAvailable: true,
     diasAteInicio: 28,
     duracaoHoras: 32,
+    location: 'Cavalcante/GO',
+    community: 'Comunidade quilombola Kalunga',
+    biome: 'Cerrado',
+    difficulty: 'MODERADA',
+    meetingPoint: 'Centro de Atendimento ao Turista de Cavalcante/GO',
+    meetingTime: '08h00',
+    includedItems: ['Hospedagem em casa de família (1 noite)', 'Refeições do roteiro', 'Oficina de artesanato', 'Condução por guia da comunidade'],
+    rules: ['Pedir autorização antes de fotografar moradores', 'Respeitar os espaços de uso da comunidade', 'Não deixar resíduos nas trilhas'],
+    clothingTips: ['Roupas leves e confortáveis', 'Calçado fechado', 'Agasalho para a noite', 'Lanterna'],
+    communityImpact: 'A maior parte do valor fica com as famílias anfitriãs e com a associação da comunidade.',
+    guideName: 'Guia da comunidade Kalunga',
+    guideRole: 'Condutor(a) quilombola',
+    maxPerBooking: 4,
+    fotos: ['oficina', 'equipe'],
   },
   {
     slug: 'rio-e-floresta-ribeirinha',
     title: 'Pacote Rio e Floresta Ribeirinha',
-    description: 'Experiência de demonstração. Roteiro de quatro dias em Novo Airão/AM, com navegação e caminhadas guiadas para conhecer a floresta amazônica.',
-    itinerary: 'Dia 1 – Recepção e orientações\nDia 2 – Navegação e observação da paisagem\nDia 3 – Caminhada guiada na floresta\nDia 4 – Retorno e encerramento',
+    description:
+      'Experiência de demonstração. Roteiro de quatro dias em Novo Airão/AM, com navegação e caminhadas guiadas para conhecer a floresta amazônica.',
+    itinerary:
+      'Dia 1 – Recepção e orientações\nDia 2 – Navegação e observação da paisagem\nDia 3 – Caminhada guiada na floresta\nDia 4 – Retorno e encerramento',
     price: '790.00',
     capacity: 12,
+    isAvailable: true,
     diasAteInicio: 42,
     duracaoHoras: 80,
+    location: 'Novo Airão/AM',
+    community: 'Comunidades ribeirinhas do Rio Negro',
+    biome: 'Amazônia',
+    difficulty: 'INTENSA',
+    meetingPoint: 'Porto de Novo Airão/AM',
+    meetingTime: '07h00',
+    includedItems: ['Transporte fluvial', 'Hospedagem em pousada comunitária (3 noites)', 'Todas as refeições', 'Coletes salva-vidas'],
+    rules: ['Usar colete salva-vidas durante a navegação', 'Não alimentar animais silvestres', 'Seguir sempre as orientações do guia'],
+    clothingTips: ['Roupas de secagem rápida', 'Capa de chuva', 'Repelente', 'Calçado que possa molhar'],
+    communityImpact: 'O valor remunera barqueiros, cozinheiras e guias das comunidades ribeirinhas.',
+    guideName: null,
+    guideRole: null,
+    maxPerBooking: 6,
+    fotos: ['equipe'],
   },
+  {
+    // Indisponível: serve para testar a US12 (gestor liga/desliga a oferta) e o catálogo filtrando.
+    slug: 'oficina-de-sementes-crioulas',
+    title: 'Oficina de Sementes Crioulas',
+    description:
+      'Experiência de demonstração. Manhã em uma propriedade agroecológica em Formosa/GO, com troca de sementes e visita ao viveiro.',
+    itinerary: '08h00 – Recepção\n08h30 – Visita ao viveiro\n10h00 – Oficina de troca de sementes\n12h00 – Encerramento',
+    price: '60.00',
+    capacity: 20,
+    isAvailable: false,
+    diasAteInicio: 21,
+    duracaoHoras: 4,
+    location: 'Formosa/GO',
+    community: 'Agricultores familiares de Formosa',
+    biome: 'Cerrado',
+    difficulty: 'LEVE',
+    meetingPoint: 'Feira do produtor de Formosa/GO',
+    meetingTime: '07h45',
+    includedItems: ['Kit de sementes', 'Lanche da agricultura familiar'],
+    rules: ['Não retirar mudas do viveiro sem orientação'],
+    clothingTips: ['Chapéu', 'Calçado fechado'],
+    communityImpact: 'O valor apoia o banco comunitário de sementes.',
+    guideName: null,
+    guideRole: null,
+    maxPerBooking: 6,
+    fotos: ['oficina'],
+  },
+];
+
+// Reservas do Cliente Teste. Os IDs do gateway têm prefixo SEED_ (não existem no PagBank).
+const RESERVAS_DEMONSTRACAO = [
+  {
+    chave: 'SEED_RESERVA_CONFIRMADA',
+    experiencia: 'trilha-das-nascentes-do-cerrado',
+    seats: 2,
+    status: 'CONFIRMED' as const,
+    pagamento: { status: 'PAID' as const, installments: 1, percentualEstorno: undefined as number | undefined },
+  },
+  {
+    // Cancelada fora do prazo de 7 dias: estorno de 90% e retenção de 10%.
+    chave: 'SEED_RESERVA_CANCELADA',
+    experiencia: 'vivencia-de-saberes-quilombolas',
+    seats: 1,
+    status: 'CANCELED' as const,
+    pagamento: { status: 'REFUNDED' as const, installments: 2, percentualEstorno: 0.9 },
+  },
+];
+
+const PEDIDOS_PARCERIA = [
+  {
+    organization: 'Cooperativa Cerrado Vivo',
+    cnpj: '12.345.678/0001-90',
+    contactName: 'Responsável pela Cooperativa',
+    contactEmail: 'contato@cerradovivo.exemplo.com',
+    contactPhone: '61988887777',
+    proposal: 'Pedido de demonstração. Doação de mudas nativas para o projeto de restauração de nascentes.',
+    tipoApoio: 'doacao',
+    status: 'RECEIVED' as const,
+  },
+  {
+    organization: 'Agência Trilhas do Planalto',
+    cnpj: null,
+    contactName: 'Comercial da Agência',
+    contactEmail: 'comercial@trilhasdoplanalto.exemplo.com',
+    contactPhone: null,
+    proposal: 'Pedido de demonstração. Patrocínio da formação de monitores de trilha nas comunidades.',
+    tipoApoio: 'patrocinio',
+    status: 'IN_ANALYSIS' as const,
+  },
+  {
+    organization: 'Universidade Parceira',
+    cnpj: null,
+    contactName: 'Coordenação de Extensão',
+    contactEmail: 'extensao@universidade.exemplo.com',
+    contactPhone: '6133334444',
+    proposal: 'Pedido de demonstração. Acordo institucional para estágios em geoprocessamento e regularização fundiária.',
+    tipoApoio: 'institucional',
+    status: 'ACCEPTED' as const,
+  },
+];
+
+// Registros de triagem no mesmo formato que o TriagemService grava.
+const TRIAGENS_DEMONSTRACAO = [
+  { perfil: 'ecoturismo', departamento: 'Ecoturismo', tipoSolicitacao: 'disponiveis', escolha: undefined },
+  {
+    perfil: 'apoio',
+    departamento: 'Apoio técnico e regularização fundiária',
+    tipoSolicitacao: 'regularizacao',
+    escolha: undefined,
+  },
+  { perfil: 'voluntariado', departamento: 'Voluntariado', tipoSolicitacao: 'duvidas', escolha: undefined },
 ];
 
 async function main() {
@@ -328,29 +566,77 @@ async function main() {
       `Oportunidades: ${oportunidadesCriadas} criada(s), ${OPORTUNIDADES.length - oportunidadesCriadas} já existiam.`,
     );
 
-    // Experiências e usuários de demonstração ficam restritos ao ambiente de desenvolvimento.
+    // Daqui para baixo tudo é demonstração e fica restrito ao ambiente de desenvolvimento.
     if (process.env.NODE_ENV === 'production') {
-      console.log('Experiências de demonstração e usuários de teste ignorados (NODE_ENV=production).');
+      console.log('Dados de demonstração ignorados (NODE_ENV=production).');
       return;
     }
 
+    // 4. Experiências (upsert pelo slug; o update mantém vagas, datas e o que o gestor já editou de preço)
+    const origemFront = (process.env.FRONTEND_URL ?? 'http://localhost:3000').split(',')[0].trim().replace(/\/$/, '');
     const inicio = new Date();
     inicio.setUTCHours(11, 0, 0, 0);
-    for (const { diasAteInicio, duracaoHoras, ...experiencia } of EXPERIENCIAS_DEMONSTRACAO) {
+    const experiencias = new Map<string, { id: string; price: string }>();
+    for (const { diasAteInicio, duracaoHoras, fotos, ...e } of EXPERIENCIAS_DEMONSTRACAO) {
       const startsAt = new Date(inicio);
       startsAt.setUTCDate(startsAt.getUTCDate() + diasAteInicio);
       const endsAt = new Date(startsAt);
       endsAt.setUTCHours(endsAt.getUTCHours() + duracaoHoras);
 
-      await prisma.experiencia.upsert({
-        where: { slug: experiencia.slug },
-        update: {},
-        create: { ...experiencia, availableSeats: experiencia.capacity, startsAt, endsAt, isAvailable: true },
-      });
-    }
-    console.log(`Experiências de demonstração: ${EXPERIENCIAS_DEMONSTRACAO.length} verificadas/criadas.`);
+      const detalhes = {
+        location: e.location,
+        community: e.community,
+        biome: e.biome,
+        difficulty: e.difficulty,
+        meetingPoint: e.meetingPoint,
+        meetingTime: e.meetingTime,
+        includedItems: e.includedItems,
+        rules: e.rules,
+        clothingTips: e.clothingTips,
+        communityImpact: e.communityImpact,
+        guideName: e.guideName,
+        guideRole: e.guideRole,
+        maxPerBooking: e.maxPerBooking,
+      };
 
+      const experiencia = await prisma.experiencia.upsert({
+        where: { slug: e.slug },
+        // Bancos com o seed antigo: completa os campos do catálogo (US02/US03) sem mexer em vagas e datas.
+        update: detalhes,
+        create: {
+          slug: e.slug,
+          title: e.title,
+          description: e.description,
+          itinerary: e.itinerary,
+          price: e.price,
+          capacity: e.capacity,
+          availableSeats: e.capacity,
+          isAvailable: e.isAvailable,
+          startsAt,
+          endsAt,
+          ...detalhes,
+        },
+      });
+      experiencias.set(e.slug, { id: experiencia.id, price: String(experiencia.price) });
+
+      // Mídias (US11): só cria se o pacote ainda não tiver nenhuma.
+      const totalMidias = await prisma.midiaExperiencia.count({ where: { experienciaId: experiencia.id } });
+      if (totalMidias === 0) {
+        await prisma.midiaExperiencia.createMany({
+          data: fotos.map((foto, ordem) => ({
+            experienciaId: experiencia.id,
+            tipo: 'FOTO' as const,
+            url: `${origemFront}/${FOTOS_FRONT[foto]}`,
+            ordem,
+          })),
+        });
+      }
+    }
+    console.log(`Experiências de demonstração: ${EXPERIENCIAS_DEMONSTRACAO.length} verificadas/criadas (com mídias).`);
+
+    // 5. Usuários de teste, perfis de voluntário e candidaturas em etapas diferentes do funil (US18)
     const passwordHash = await bcrypt.hash(SENHA_TESTE, 10);
+    const usuarios = new Map<string, string>();
     let usuariosCriados = 0;
     for (const u of USUARIOS_TESTE) {
       let user = await prisma.user.findUnique({ where: { email: u.email } });
@@ -362,11 +648,11 @@ async function main() {
             passwordHash,
             phone: '61999999999',
             dataNascimento: new Date('1998-05-20'),
-            cidade: 'Brasília',
-            estado: 'DF',
+            cidade: u.cidade,
+            estado: u.estado,
             role: u.role,
             consents: { create: { termVersion: 'seed' } },
-            ...('perfil' in u && u.perfil && {
+            ...(u.perfil && {
               perfilVoluntario: {
                 create: {
                   bio: u.perfil.bio,
@@ -385,17 +671,25 @@ async function main() {
         });
         usuariosCriados++;
       }
+      usuarios.set(u.email, user.id);
 
-      if ('candidaturas' in u && u.candidaturas) {
+      if (u.candidaturas) {
         const perfil = await prisma.perfilVoluntario.findUnique({ where: { userId: user.id } });
         if (perfil) {
           for (const c of u.candidaturas) {
             const oportunidadeId = oportunidades.get(c.oportunidade);
             if (!oportunidadeId) throw new Error(`Oportunidade não encontrada no seed: ${c.oportunidade}`);
+            // update vazio: não desfaz o andamento que o gestor já deu no funil.
             await prisma.candidatura.upsert({
               where: { perfilId_oportunidadeId: { perfilId: perfil.id, oportunidadeId } },
               update: {},
-              create: { perfilId: perfil.id, oportunidadeId, experienciaNaArea: c.experienciaNaArea },
+              create: {
+                perfilId: perfil.id,
+                oportunidadeId,
+                experienciaNaArea: c.experienciaNaArea,
+                status: c.status,
+                mensagem: c.mensagem ?? null,
+              },
             });
           }
         }
@@ -404,6 +698,88 @@ async function main() {
     console.log(
       `Usuários de teste: ${usuariosCriados} criado(s) (senha de desenvolvimento: ${SENHA_TESTE}).`,
     );
+
+    // 6. Reservas e pagamentos do Cliente Teste (US08–US10 e cancelamento com estorno)
+    const clienteId = usuarios.get('cliente@exemplo.com');
+    let reservasCriadas = 0;
+    if (clienteId) {
+      for (const r of RESERVAS_DEMONSTRACAO) {
+        const existe = await prisma.payment.findUnique({ where: { externalId: r.chave } });
+        if (existe) continue;
+
+        const experiencia = experiencias.get(r.experiencia);
+        if (!experiencia) throw new Error(`Experiência não encontrada no seed: ${r.experiencia}`);
+        const totalCents = Math.round(Number(experiencia.price) * 100) * r.seats;
+        const total = (totalCents / 100).toFixed(2);
+        const agora = new Date();
+        const pagoEm = new Date(agora.getTime() - 10 * 24 * 60 * 60 * 1000); // há 10 dias
+
+        await prisma.$transaction(async (tx) => {
+          await tx.booking.create({
+            data: {
+              userId: clienteId,
+              experienceId: experiencia.id,
+              seats: r.seats,
+              totalAmount: total,
+              status: r.status,
+              expiresAt: new Date(pagoEm.getTime() + 30 * 60 * 1000),
+              createdAt: pagoEm,
+              checkoutConfirmedAt: pagoEm,
+              payments: {
+                create: {
+                  amount: total,
+                  method: 'CHECKOUT_PAGBANK',
+                  status: r.pagamento.status,
+                  externalId: r.chave,
+                  checkoutId: `${r.chave}_CHEC`,
+                  chargeId: `${r.chave}_CHAR`,
+                  installments: r.pagamento.installments,
+                  paidAt: pagoEm,
+                  ...(r.pagamento.percentualEstorno !== undefined && {
+                    refundedAmount: ((totalCents * r.pagamento.percentualEstorno) / 100).toFixed(2),
+                    retainedAmount: ((totalCents * (1 - r.pagamento.percentualEstorno)) / 100).toFixed(2),
+                    refundedAt: agora,
+                  }),
+                },
+              },
+            },
+          });
+          // Só reserva confirmada ocupa vaga; a cancelada já devolveu.
+          if (r.status === 'CONFIRMED') {
+            await tx.experiencia.update({
+              where: { id: experiencia.id },
+              data: { availableSeats: { decrement: r.seats } },
+            });
+          }
+        });
+        reservasCriadas++;
+      }
+    }
+    console.log(`Reservas de demonstração: ${reservasCriadas} criada(s).`);
+
+    // 7. Pedidos de parceria (confere pelo e-mail de contato)
+    let parceriasCriadas = 0;
+    for (const p of PEDIDOS_PARCERIA) {
+      const existe = await prisma.pedidoParceria.findFirst({ where: { contactEmail: p.contactEmail } });
+      if (!existe) {
+        await prisma.pedidoParceria.create({ data: p });
+        parceriasCriadas++;
+      }
+    }
+    console.log(`Pedidos de parceria: ${parceriasCriadas} criado(s).`);
+
+    // 8. Triagens (sem campo único: só cria se a tabela estiver vazia)
+    if ((await prisma.triagem.count()) === 0) {
+      await prisma.triagem.createMany({
+        data: TRIAGENS_DEMONSTRACAO.map(({ perfil, departamento, tipoSolicitacao, escolha }) => ({
+          perfil,
+          departamento,
+          tipoSolicitacao,
+          respostas: { tipoSolicitacao, ...(escolha === undefined ? {} : { escolha }) },
+        })),
+      });
+      console.log(`Triagens de demonstração: ${TRIAGENS_DEMONSTRACAO.length} criada(s).`);
+    }
   } finally {
     await prisma.$disconnect();
   }

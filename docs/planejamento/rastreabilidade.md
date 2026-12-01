@@ -73,6 +73,14 @@ Com a integração da `developer` à `main` ([PR #136](https://github.com/mdsreq
 | Falta um critério de aceitação | [US11](#mapa-interativo), [US13](#mapa-interativo), [US15](#mapa-interativo) | Mensagem de sucesso ao salvar ([#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64), [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66)); login automático, com redação em revisão ([#42](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42)) |
 | Em andamento | [US09](#mapa-interativo), [US10](#mapa-interativo) | Resumo e confirmação da reserva ([#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62)); encaminhamento ao PagSeguro e status do pagamento ([#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63)) |
 
+### Situação final em 01/12/2026 (encerramento da disciplina)
+
+Após a validação assíncrona de 30/11 ([ata de 29/11, seção 8](../atas-reuniao/unidade-3/29-11.md#8-registro-de-validacao-assincrona-30112026)), o quadro acima fica superado da seguinte forma:
+
+| Situação | Histórias | Observação |
+| :--- | :--- | :--- |
+| Validadas com o cliente e com critérios marcados nas issues | [US01](#mapa-interativo), [US02](#mapa-interativo), [US03](#mapa-interativo), [US04](#mapa-interativo), [US05](#mapa-interativo), [US06](#mapa-interativo), [US07](#mapa-interativo), [US08](#mapa-interativo), [US09](#mapa-interativo), [US10](#mapa-interativo), [US11](#mapa-interativo), [US12](#mapa-interativo), [US13](#mapa-interativo), [US14](#mapa-interativo), [US15](#mapa-interativo), [US16](#mapa-interativo), [US17](#mapa-interativo), [US18](#mapa-interativo), [US19](#mapa-interativo), [US20](#mapa-interativo), [US21](#mapa-interativo), [US22](#mapa-interativo), [US23](#mapa-interativo), [US24](#mapa-interativo), [US28](#mapa-interativo) | US09 e US10 validadas por vídeo e formulário em 30/11 (4/4 e 5/5 critérios); US10 em checkout simulado. MVP publicado em <https://req-2026-2-t01-ibrada-net.vercel.app/>. |
+
 !!! note "US28 e complementos sincronizados"
     A US28 já integra o backlog e o cronograma; sua página reproduz o mapa e a issue #126, sem presumir aceite funcional. As contagens das entregas anteriores foram preservadas como histórico. As tabelas de status acima registram as versões avaliadas; complementos da issue #118 exigem evidência própria e não herdam automaticamente o aceite anterior.
 
