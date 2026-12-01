@@ -690,7 +690,7 @@ export function ExperienciaDetalhe({
                   type="button"
                   disabled={!ready}
                   onClick={handleReservar}
-                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-wait disabled:opacity-60"
+                  className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#e31b1b] px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-[#e31b1b]/90 disabled:cursor-wait disabled:opacity-60"
                 >
                   {!ready
                     ? "Verificando sessão..."

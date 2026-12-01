@@ -28,8 +28,7 @@ const FRENTES_TERRITORIO: readonly FrenteTerritorio[] = [
     descricao:
       "Orientamos famílias e associações para conseguir o título de terra, fazer o Cadastro Ambiental Rural (CAR) e elaborar planos de uso do imóvel.",
     tags: [
-      "Assessoria jurídica gratuita",
-      "CAR e PRA",
+      "CAR",
       "Planos de uso e manejo",
     ],
     imagemUrl: "/equipe_login.jpg",
@@ -38,33 +37,24 @@ const FRENTES_TERRITORIO: readonly FrenteTerritorio[] = [
   },
   {
     id: "agroecologia",
-    titulo: "Agroecologia e inclusão socioprodutiva",
+    titulo: "Oficinas Educativas",
     descricao:
-      "Apoiamos assentamentos, quilombos e pequenos produtores a produzir de forma sustentável e a vender melhor o que produzem.",
-    tags: [
-      "Oficinas de agroecologia",
-      "Organização de cooperativas",
-      "Acesso a mercados",
-    ],
+      "Oficinas de educação ambiental e patrimonial na rede de trilhas do Distrito Federal",
+    tags: [],
     imagemUrl:
-      "https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=1000&q=80",
+      "/oficina.jpg",
     imagemAlt:
       "Produtora local apresentando artesanato e produtos da sociobiodiversidade",
   },
   {
     id: "ecoturismo",
-    titulo: "Ecoturismo de base comunitária",
+    titulo: "A Escola Vai a Fazenda",
     descricao:
-      "Estruturamos roteiros conduzidos pelas próprias comunidades, gerando renda local e valorizando a natureza preservada.",
-    tags: [
-      "Formação de condutores locais",
-      "Roteiros no Cerrado e Amazônia",
-      "Turismo responsável",
-    ],
-    imagemUrl:
-      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80",
+      "Projeto de educação, cultura e meio ambiente em parceria com a comunidade, um caminho para superação dos desafios de jovens e famílias da periferia e zona rural do Distrito Federal",
+    tags: [],
+    imagemUrl: "/escola_vai_fazenda.jpg",
     imagemAlt:
-      "Cachoeira de águas cristalinas em área de preservação no Cerrado",
+      "Crianças e educadores em atividade de educação ambiental na mata pelo projeto A Escola Vai a Fazenda",
   },
 ];
 
@@ -73,8 +63,9 @@ export default function QuemSomosPage() {
     <div className="flex flex-col">
       <PageIntro
         eyebrow="Atuação & Projetos"
-        title="Três frentes, um mesmo território"
-        description="Atuamos no Distrito Federal, no Cerrado e na Amazônia, sempre junto das comunidades locais."
+        title="O Brasil é grande,
+nosso trabalho também"
+        description="Da Amazônia ao Pampa, todos os biomas têm uma capacidade de suporte das atividades neles desenvolvidas. Desenvolvimento sustentável é respeitar esses limites. Nossa equipe multidisciplinar sabe como fazer isso."
       />
 
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-14 px-4 py-12 sm:px-6 sm:py-16 lg:gap-20 lg:py-20">
@@ -128,30 +119,6 @@ export default function QuemSomosPage() {
           );
         })}
 
-        {/* Banner CTA inferior */}
-        <section className="rounded-2xl bg-primary px-6 py-10 text-center text-primary-foreground shadow-sm sm:px-10 sm:py-12">
-          <div className="mx-auto flex max-w-xl flex-col items-center gap-3">
-            <h2 className="font-serif text-2xl leading-snug font-semibold text-white sm:text-3xl">
-              É agricultor ou faz parte de uma comunidade tradicional?
-            </h2>
-            <p className="text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
-              Fale com nossa equipe técnica e jurídica pelo WhatsApp.
-            </p>
-            <a
-              href={buildWhatsAppLink(
-                "Olá! Sou agricultor(a) / integrante de comunidade tradicional e gostaria de orientação do IBRADA.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-2 h-11 bg-accent px-6 text-sm font-medium text-accent-foreground hover:bg-accent/90",
-              )}
-            >
-              Pedir orientação
-            </a>
-          </div>
-        </section>
       </section>
 
       {/* Botão Flutuante WhatsApp */}
