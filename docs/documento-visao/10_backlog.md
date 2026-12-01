@@ -29,7 +29,7 @@ Os itens do backlog foram originados a partir das características de produto, d
 
 O backlog contém elementos de diferentes naturezas, que devem permanecer relacionados sem serem tratados como equivalentes; a legenda se encontra no [glossário](../documentacao/glossario.md).
 
-A rastreabilidade do MVP é detalhada na página [Rastreabilidade](../planejamento/rastreabilidade.md) (*Planejamento e Escopo*), e cada [User Story](../user-stories/us01.md) aponta para os itens já existentes nesta documentação em vez de repeti-los. Os vínculos seguem três níveis, do mais estratégico ao mais próximo da implementação:
+A rastreabilidade do MVP é detalhada na página [Rastreabilidade](../planejamento/rastreabilidade.md) (*Planejamento e Escopo*), e cada [User Story](../planejamento/rastreabilidade.md#mapa-interativo) aponta para os itens já existentes nesta documentação em vez de repeti-los. Os vínculos seguem três níveis, do mais estratégico ao mais próximo da implementação:
 
 | Nível do backlog | Relaciona-se com | Como se lê |
 | --- | --- | --- |
