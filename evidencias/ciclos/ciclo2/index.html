@@ -3199,52 +3199,6 @@
 </tr>
 </tbody>
 </table>
-<h2 id="excecoes-ao-dod">Exceções ao DoD</h2>
-<div class="admonition warning">
-<p class="admonition-title">Proposta — confirmar com a equipe</p>
-<p>As exceções abaixo foram identificadas na revisão de 30/11/2026. A justificativa e o encaminhamento precisam ser confirmados pela equipe e registrados nas issues das histórias, conforme exige a seção 9.2.</p>
-</div>
-<table>
-<thead>
-<tr>
-<th>Exceção</th>
-<th>Histórias afetadas</th>
-<th>Justificativa</th>
-<th>Risco</th>
-<th>Encaminhamento</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ausência de testes automatizados de interface</td>
-<td>Todas deste incremento</td>
-<td>O projeto não tem suíte de testes de front-end; a verificação das telas foi feita por demonstração ao cliente.</td>
-<td>Regressões visuais ou de fluxo só são percebidas em nova demonstração.</td>
-<td>Registrar como débito técnico; priorizar testes de interface dos fluxos de reserva e cadastro.</td>
-</tr>
-<tr>
-<td>Demonstração fora do ambiente de homologação</td>
-<td>Todas deste incremento</td>
-<td>Não havia ambiente de homologação publicado; as demonstrações ocorreram em ambiente de desenvolvimento ou local.</td>
-<td>O comportamento pode diferir no ambiente publicado.</td>
-<td>Repetir a verificação das jornadas principais após a publicação do MVP (<a href="../../../atas-reuniao/unidade-3/29-11/">ata de 29/11</a>).</td>
-</tr>
-<tr>
-<td>Resultado da execução dos testes não registrado</td>
-<td>Histórias com suíte de back-end</td>
-<td>As suítes existem no repositório, mas o resultado da execução não foi anexado aos PRs ou às issues.</td>
-<td>Não é possível comprovar que os testes passavam no momento do aceite.</td>
-<td>Anexar a saída da execução (ou da integração contínua) ao PR de fechamento do incremento.</td>
-</tr>
-<tr>
-<td>Verificação do RNF07 (disponibilidade de 98%) não comprovada</td>
-<td>US14, US19, US20, US21</td>
-<td>Demonstração pontual e testes locais não comprovam disponibilidade contínua em produção com monitoramento externo a cada 5 minutos.</td>
-<td>Indisponibilidade ou instabilidade do ambiente publicado permanecerem sem detecção nem comprovação do compromisso de 98%.</td>
-<td>Não considerar o RNF07 atendido genericamente; após publicar no ambiente acordado (<a href="../../../atas-reuniao/unidade-3/29-11/">ata de 29/11</a>), configurar monitoramento externo a cada 5 minutos, registrar as medições por um período e documentar esta exceção nas issues correspondentes.</td>
-</tr>
-</tbody>
-</table>
 <h2 id="documentacao">Documentação</h2>
 <p>O <a href="../../../planejamento/rastreabilidade/#mapa-interativo">Catálogo</a> é atualizado conforme as caixas de seleção dos critérios de aceitação das issues. O status acima prevalece sobre a marcação das caixas quando houver divergência.</p>
 
