@@ -2934,9 +2934,10 @@
 <h2 id="2-pauta-da-reuniao">2. Pauta da Reunião</h2>
 <ol>
 <li>Alinhamento sobre ajustes transversais de terminologia (<em>"ecoturismo"</em> vs. <em>"ecoturismo comunitário"</em>, <em>"pacote"</em> vs. <em>"experiência"</em>), campos de formulário e contraste visual do rodapé.</li>
-<li>Validação formal ao vivo, critério por critério, das <strong>Histórias de Usuário (USs)</strong> do Incremento 3:</li>
+<li>Validação formal ao vivo, critério por critério, das <strong>Histórias de Usuário (USs)</strong> do Incremento 3 e pendências do Incremento 2:</li>
+<li><strong>Módulo de Conta do Cliente e Parcerias (US05, US19, US20):</strong> Visualização e edição de dados pessoais, envio de solicitação de parceria e visualização de solicitações de parceria recebidas.</li>
 <li><strong>Módulo de Ecoturismo (US11, US12, US24):</strong> Cadastro de pacotes, controle de disponibilidade e compartilhamento externo.</li>
-<li><strong>Módulo de Voluntariado e Gestão (US13, US14, US15, US16, US18):</strong> Cadastro de perfil de voluntário, cadastro e detalhes de oportunidades, candidatura e funil de triagem de candidatos.</li>
+<li><strong>Módulo de Voluntariado e Gestão (US13, US14, US15, US16, US17, US18, US22):</strong> Cadastro de perfil, autenticação e encerramento de sessão de voluntário, cadastro e detalhes de oportunidades, candidatura e funil de triagem de candidatos.</li>
 <li>Esclarecimentos sobre hospedagem do banco de dados, integração futura de gateway de pagamento e transparência da documentação pública no GitHub Pages.</li>
 </ol>
 <hr />
@@ -2945,7 +2946,7 @@
 <p><strong>Resultado Geral: VALIDADO COM RESSALVAS PONTUAIS — FUNCIONALIDADES PRINCIPAIS APROVADAS, COM PENDÊNCIAS DE FEEDBACK VISUAL E CRITÉRIOS ESPECÍFICOS PARA REVALIDAÇÃO.</strong></p>
 </blockquote>
 <p>A equipe demonstrou ao vivo, em ambiente funcional, o comportamento de cada História de Usuário frente aos critérios de aceitação registrados no GitHub, verificando regras de negócio, validações de formulário e controle de acesso por perfil.</p>
-<p>Foram <strong>validadas integralmente</strong> as histórias <strong>US12, US14, US16 e US18</strong> (com ajuste textual em um critério da <strong>US14</strong> na documentação), e <strong>validadas parcialmente / com ressalvas</strong> as histórias <strong>US11, US13, US15 e US24</strong>, devido à ausência de mensagens de confirmação de sucesso em tela após cadastros (<strong>US11, US13, US15</strong>), à pendência de incluir a descrição resumida no compartilhamento (<strong>US24</strong>) e à revisão de um critério de redirecionamento automático (<strong>US15</strong>).</p>
+<p>Foram <strong>validadas integralmente</strong> as histórias <strong>US05, US12, US14, US16, US17, US18, US19, US20 e US22</strong> (com ajuste textual em um critério da <strong>US14</strong> na documentação), e <strong>validadas parcialmente / com ressalvas</strong> as histórias <strong>US11, US13, US15 e US24</strong>, devido à ausência de mensagens de confirmação de sucesso em tela após cadastros (<strong>US11, US13, US15</strong>), à pendência de incluir a descrição resumida no compartilhamento (<strong>US24</strong>) e à revisão de um critério de redirecionamento automático (<strong>US15</strong>).</p>
 <p>O cliente aprovou a evolução prática das telas, destacou positivamente a automação da triagem no funil de voluntários e solicitou ajustes pontuais de nomenclatura e contraste visual.</p>
 <hr />
 <h2 id="4-assuntos-debatidos-validacoes-por-us-e-decisoes">4. Assuntos Debatidos, Validações por US e Decisões</h2>
@@ -2976,7 +2977,7 @@
 <li><strong>US12 – Controlar disponibilidade de pacotes (VALIDADA):</strong></li>
 <li><strong>Critérios Validados:</strong> Alternância de status (<em>Disponível</em> / <em>Indisponível</em>) restrita ao gestor autenticado (<code>gestor 01</code>); sinalização visual no catálogo com tag vermelha <strong>"Indisponível"</strong> e bloqueio do botão de reserva (<em>"Indisponível para reserva"</em>); exibição imediata da mensagem de sucesso na própria tela de gestão ao salvar a alteração.</li>
 </ul>
-<h3 id="43-modulo-de-voluntariado-e-triagem-us13-us14-us15-us16-us18">4.3. Módulo de Voluntariado e Triagem (US13, US14, US15, US16, US18)</h3>
+<h3 id="43-modulo-de-voluntariado-e-triagem-us13-us14-us15-us16-us17-us18-us22">4.3. Módulo de Voluntariado e Triagem (US13, US14, US15, US16, US17, US18, US22)</h3>
 <ul>
 <li><strong>US15 – Criar perfil de voluntário (Validada com ressalvas):</strong></li>
 <li><strong>Critérios Validados:</strong> Fluxo de cadastro geral com <em>checkbox</em> opcional <strong>"Quero também me cadastrar como voluntário"</strong>, abrindo o formulário específico (áreas de interesse baseadas no documento enviado pelo cliente, escolaridade, habilidades e disponibilidade); bloqueio de envio com campos obrigatórios em branco; política de senha (mínimo 8 caracteres, maiúscula, número e caractere especial) e verificação de e-mail único.</li>
@@ -2992,8 +2993,21 @@
 <li><strong>US14 – Visualizar detalhes de oportunidade de voluntariado (VALIDADA):</strong></li>
 <li><strong>Critérios Validados:</strong> Acesso livre para visitantes <strong>sem login</strong> visualizarem todas as informações da oportunidade (projeto associado, atividades planejadas, duração, disponibilidade e habilidades requeridas), exigindo login apenas ao clicar para se candidatar.</li>
 <li><strong>Ressalva Documental:</strong> Ao pausar uma oportunidade no painel do gestor, ela deixa de aparecer na listagem pública. O cliente aprovou o comportamento, e a equipe ajustará o texto do critério de aceitação na documentação (que previa exibir a opção bloqueada) para refletir a ocultação da vaga pausada.</li>
+<li><strong>US17 – Autenticar-se como voluntário (VALIDADA):</strong></li>
+<li><strong>Critérios Validados:</strong> Autenticação na conta única com credenciais válidas emitindo sessão segura (token JWT com papel da conta, restringindo rotas administrativas a <code>GESTOR</code>) e redirecionamento à página inicial ou de origem (<code>next</code>); bloqueio de acesso em falha de autenticação com mensagem genérica (<em>"Credenciais inválidas"</em>), sem expor qual dado está incorreto.</li>
+<li><strong>US22 – Encerrar sessão de voluntário (VALIDADA):</strong></li>
+<li><strong>Critérios Validados:</strong> Solicitação de confirmação antes de encerrar a sessão, mantendo a opção de sair acessível na navegação e em <code>Minha Conta</code>; descarte do token JWT e dos dados de sessão no cliente com retorno à página inicial ou de login; bloqueio de acesso a rotas protegidas após o encerramento sem nova autenticação.</li>
 </ul>
-<h3 id="44-alinhamentos-de-infraestrutura-pagamentos-e-documentacao">4.4. Alinhamentos de Infraestrutura, Pagamentos e Documentação</h3>
+<h3 id="44-modulo-de-conta-do-cliente-e-parcerias-us05-us19-us20">4.4. Módulo de Conta do Cliente e Parcerias (US05, US19, US20)</h3>
+<ul>
+<li><strong>US05 – Visualizar e editar dados pessoais (VALIDADA):</strong></li>
+<li><strong>Critérios Validados:</strong> Validação das regras de preenchimento antes do salvamento; bloqueio de alteração para e-mail já em uso por outro usuário; exigência de confirmação da senha atual para alteração de senha; proteção de dados sensíveis (sem exposição em URL ou logs); exibição de mensagens de sucesso ao salvar e de erro caso a edição não seja concluída.</li>
+<li><strong>US19 – Enviar solicitação de parceria (VALIDADA):</strong></li>
+<li><strong>Critérios Validados:</strong> Preenchimento dos dados de identificação e contato da organização e do representante interessado, com seção de texto livre para descrever a proposta de parceria; bloqueio do envio enquanto nome da instituição, responsável, e-mail ou proposta não forem preenchidos (mantendo CNPJ e telefone como opcionais).</li>
+<li><strong>US20 – Visualizar solicitações de parceria (VALIDADA):</strong></li>
+<li><strong>Critérios Validados:</strong> Listagem das solicitações de parceria recebidas no ambiente do gestor, com informativo quando a lista está vazia; seleção de um item da lista com direcionamento para a visualização completa das informações registradas (identificação, contato e proposta).</li>
+</ul>
+<h3 id="45-alinhamentos-de-infraestrutura-pagamentos-e-documentacao">4.5. Alinhamentos de Infraestrutura, Pagamentos e Documentação</h3>
 <ul>
 <li><strong>Banco de Dados e Hospedagem:</strong> A equipe esclareceu que a subida do banco de dados definitivo e o deploy em produção ocorrerão na última semana do cronograma, utilizando a hospedagem parceira (<em>SOS Web Design</em>), mantendo-se o Google Drive apenas para organização pessoal do cliente.</li>
 <li><strong>Pagamentos e Controle de Vagas:</strong> O botão <em>"Reservar"</em> (atualmente apontando para o WhatsApp) será integrado a um gateway de pagamento externo (em estudo, como PagSeguro) para baixa automática de vagas mediante confirmação do pagamento. O cliente confirmou que usará o WhatsApp apenas para tirar dúvidas, direcionando todo fechamento para o link do site.</li>
@@ -3011,6 +3025,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;"><strong>US05</strong></td>
+<td style="text-align: left;">Visualizar e editar dados pessoais</td>
+<td style="text-align: left;"><strong>Validada</strong></td>
+<td style="text-align: left;">Validação de campos, unicidade de e-mail, confirmação de senha atual e mensagens de feedback validados.</td>
+</tr>
 <tr>
 <td style="text-align: left;"><strong>US11</strong></td>
 <td style="text-align: left;">Cadastrar pacote de ecoturismo</td>
@@ -3048,10 +3068,34 @@
 <td style="text-align: left;">Bloqueio sem login, envio com mensagem, status <em>"Inscrito"</em>, bloqueio de duplicidade e mensagem de sucesso validados.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>US17</strong></td>
+<td style="text-align: left;">Autenticar-se como voluntário</td>
+<td style="text-align: left;"><strong>Validada</strong></td>
+<td style="text-align: left;">Login na conta única com JWT, mensagem genérica de erro e redirecionamento validados.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>US18</strong></td>
 <td style="text-align: left;">Visualizar candidatos em funil</td>
 <td style="text-align: left;"><strong>Validada</strong></td>
 <td style="text-align: left;">Funil, filtros, triagem automática e segurança de rota validados; anotada melhoria de <em>scroll</em> automático ao revisar candidato.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>US19</strong></td>
+<td style="text-align: left;">Enviar solicitação de parceria</td>
+<td style="text-align: left;"><strong>Validada</strong></td>
+<td style="text-align: left;">Formulário de contato e proposta em texto livre com bloqueio de campos obrigatórios validados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>US20</strong></td>
+<td style="text-align: left;">Visualizar solicitações de parceria</td>
+<td style="text-align: left;"><strong>Validada</strong></td>
+<td style="text-align: left;">Listagem para gestores, estado vazio e visualização detalhada da proposta validados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>US22</strong></td>
+<td style="text-align: left;">Encerrar sessão de voluntário</td>
+<td style="text-align: left;"><strong>Validada</strong></td>
+<td style="text-align: left;">Confirmação de saída, descarte de sessão/JWT e bloqueio posterior de rotas protegidas validados.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>US24</strong></td>
