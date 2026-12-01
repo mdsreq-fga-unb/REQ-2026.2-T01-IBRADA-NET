@@ -213,7 +213,7 @@ window.MAPA_DATA = {
   },
   "RN04": {
    "nome": "Filtro de candidatos",
-   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.",
+   "desc": "O sistema avalia automaticamente se cada candidatura atende aos critérios opcionais configurados pelo gestor no cadastro da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas. Sem critérios configurados, todas as candidaturas atendem à triagem. Essa avaliação apenas apoia a análise do gestor, sem gerar classificação automática nem alterar etapas: candidaturas que não atendam aos critérios permanecem visíveis na etapa atual do funil, com os motivos exibidos em “Vaga e Triagem” ao revisar a candidatura; somente o gestor altera a etapa e decide manualmente o resultado da seleção.",
    "rel": "CP4",
    "cps": [
     "CP4"
@@ -856,7 +856,7 @@ window.MAPA_DATA = {
    "historia": "Como gestor, quero cadastrar oportunidades de voluntariado, definindo habilidades requeridas, duração, disponibilidade e projeto associado, para divulgar as vagas disponíveis e atrair voluntários com o perfil adequado às necessidades de cada ação.",
    "criterios": [
     "O sistema deve verificar o preenchimento dos campos obrigatórios da oportunidade (habilidades requeridas, duração, disponibilidade e projeto associado).",
-    "O sistema deve permitir que o gestor selecione, no cadastro, os critérios usados para filtrar os candidatos no funil.",
+    "O gestor deve poder configurar os critérios opcionais de triagem da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas (RN04).",
     "O cadastro de oportunidades deve ser permitido apenas ao gestor autenticado.",
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva."
    ],
@@ -879,7 +879,7 @@ window.MAPA_DATA = {
    "historia": "Como gestor membro da equipe do IBRADA, quero visualizar os candidatos voluntários de uma oportunidade em formato de funil, para acompanhar com clareza o processo de triagem e seleção.",
    "criterios": [
     "O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.",
-    "O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.",
+    "O sistema deve avaliar automaticamente os critérios da oportunidade e exibir o resultado em “Vaga e Triagem” para apoiar a análise do gestor; candidaturas que não atendem aos critérios permanecem visíveis na etapa atual, com os motivos disponíveis ao gestor (RN04).",
     "Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.",
     "O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.",
     "Estruturar os candidatos nas 4 etapas mínimas: 1. Inscritos, 2. Em Triagem, 3. Em Avaliação/Contato, 4. Concluídos (Aprovados ou Não Selecionados).",
