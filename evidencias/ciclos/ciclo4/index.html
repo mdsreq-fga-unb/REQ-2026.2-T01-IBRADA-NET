@@ -2754,19 +2754,19 @@
 </tr>
 <tr>
 <td>Versão demonstrada</td>
-<td>Ambiente local, em <a href="../../../atas-reuniao/unidade-3/29-11/">29/11</a>.</td>
+<td>Ambiente local, em <a href="../../../atas-reuniao/unidade-3/29-11/">29/11</a>; US09 e US10 por vídeo em <a href="../../../atas-reuniao/unidade-3/29-11/#8-registro-de-validacao-assincrona-30112026">30/11</a>.</td>
 </tr>
 <tr>
 <td>Jornadas executadas de ponta a ponta</td>
-<td>Triagem com encaminhamento ao WhatsApp (US01) em 29/11. A reserva (US08) foi demonstrada até a retenção de vagas, mas só dois critérios foram validados.</td>
+<td>Triagem com encaminhamento ao WhatsApp (US01) e reserva (US08) em 29/11; revisão da reserva (US09) e pagamento em checkout simulado (US10) em 30/11.</td>
 </tr>
 <tr>
 <td>Componentes isolados ou parciais</td>
-<td>Revisão da reserva (US09) falhou ao avançar; pagamento (US10) implementado com PagBank no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/130">PR #130</a>, mas não demonstrado.</td>
+<td>Em 29/11 a US09 falhou ao avançar e bloqueou a US10; o erro foi corrigido antes da validação de 30/11. O pagamento (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/130">PR #130</a>) foi validado em checkout simulado, sem o gateway real.</td>
 </tr>
 <tr>
 <td>Itens transportados</td>
-<td>US08 (validada parcialmente em 29/11, depois concluída), US09 e US10 para validação assíncrona por vídeo; US24 (critério 2) do Incremento 3, depois concluída.</td>
+<td>Nenhum. US08, US09, US10 e o critério 2 da US24 (Incremento 3) foram concluídos até 30/11. Ficam para depois da disciplina apenas as verificações do RNF05 e do RNF07 (ver exceções abaixo).</td>
 </tr>
 </tbody>
 </table>
@@ -2899,7 +2899,7 @@
 <td>Nenhuma suíte automatizada localizada</td>
 <td><a href="../../../documento-visao/8_requisitos/#rnf01">RNF01</a>, <a href="../../../documento-visao/8_requisitos/#rnf02">RNF02</a>, <a href="../../../documento-visao/8_requisitos/#rnf04">RNF04</a>, <a href="../../../documento-visao/8_requisitos/#rnf05">RNF05</a>, <a href="../../../documento-visao/8_requisitos/#rnf08">RNF08</a></td>
 <td><strong>Aceita pelo cliente</strong></td>
-<td>Validação assíncrona concluída em 30/11 (4/4 critérios no formulário); falta apenas marcar os checkboxes na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62">issue #62</a>.</td>
+<td>Validação assíncrona concluída em 30/11 (4/4 critérios no formulário); checkboxes marcados na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62">issue #62</a>.</td>
 </tr>
 <tr>
 <td><a href="../../../planejamento/rastreabilidade/#mapa-interativo">US10</a></td>
@@ -2909,7 +2909,7 @@
 <td>Nenhuma suíte automatizada localizada</td>
 <td><a href="../../../documento-visao/8_requisitos/#rnf01">RNF01</a>, <a href="../../../documento-visao/8_requisitos/#rnf02">RNF02</a>, <a href="../../../documento-visao/8_requisitos/#rnf04">RNF04</a>, <a href="../../../documento-visao/8_requisitos/#rnf05">RNF05</a>, <a href="../../../documento-visao/8_requisitos/#rnf08">RNF08</a></td>
 <td><strong>Aceita pelo cliente</strong></td>
-<td>Validação assíncrona concluída em 30/11 (5/5 critérios no formulário); falta apenas marcar os checkboxes na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63">issue #63</a> e verificar RNF05 em produção.</td>
+<td>Validação assíncrona concluída em 30/11 (5/5 critérios no formulário); checkboxes marcados na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63">issue #63</a>; falta verificar o RNF05 com o gateway real.</td>
 </tr>
 </tbody>
 </table>
@@ -3016,9 +3016,9 @@
 <tr>
 <td>Verificação do RNF05 (notificações de pagamento) pendente de integração</td>
 <td>US10</td>
-<td>A existência de implementação no back-end (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/130">PR #130</a>) ou de teste isolado não demonstra o recebimento nem o processamento idempotente das notificações com o provedor externo, e a US10 não foi demonstrada em <a href="../../../atas-reuniao/unidade-3/29-11/">29/11</a>.</td>
+<td>A existência de implementação no back-end (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/130">PR #130</a>) ou de teste isolado não demonstra o recebimento nem o processamento idempotente das notificações com o provedor externo, e a US10 foi validada em <a href="../../../atas-reuniao/unidade-3/29-11/#8-registro-de-validacao-assincrona-30112026">30/11</a> apenas no checkout simulado.</td>
 <td>Falhas na atualização de status ou processamento duplicado de webhooks em transações reais com o gateway.</td>
-<td>Concluir a correção da US09, verificar a US10 integrada ao provedor de pagamento (PagBank/PagSeguro) e registrar a evidência de validação na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63">issue #63</a>.</td>
+<td>Verificar a US10 integrada ao provedor de pagamento (PagBank/PagSeguro) e registrar a evidência de validação na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63">issue #63</a>.</td>
 </tr>
 </tbody>
 </table>
