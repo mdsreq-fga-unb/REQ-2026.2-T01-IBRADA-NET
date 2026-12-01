@@ -1,24 +1,26 @@
 # Rastreabilidade do Produto
 
-Esta página reúne, em um só lugar, como os itens do planejamento se relacionam para as histórias do **MVP**. Cada nível do backlog se liga a um nível dos objetivos e requisitos do produto, e as páginas das [User Stories](../user-stories/us01.md) apontam para os itens já existentes na documentação, sem repetir suas descrições.
+Esta página reúne, em um só lugar, como os itens do planejamento se relacionam para as histórias do **MVP**. Cada nível do backlog se liga a um nível dos objetivos e requisitos do produto, e as páginas das User Stories apontam para os itens já existentes na documentação, sem repetir suas descrições.
 
 Os níveis e suas relações (Tema → OE, Épico → CP, User Story → RF) estão descritos na seção [10.1.1 do Backlog](../documento-visao/10_backlog.md#1011-composicao-e-rastreabilidade-do-backlog).
 
 !!! info "Escopo desta página"
-    O mapa interativo e a visão consolidada apresentam apenas as 24 histórias dentro do MVP. As 12 histórias restantes estão listadas em [User Stories fora do MVP](../user-stories/fora-do-mvp.md), sem critérios de aceitação por enquanto. RF20 → US32 → EP12 → CP4 permanece fora do mapa interativo porque não integra o MVP; RF36 → US24 → EP02 → CP3 integra o MVP e aparece no mapa e na tabela.
+    O mapa interativo e a visão consolidada apresentam as 25 histórias atualmente incluídas no MVP, incluindo US28/RF38 já acrescentada ao backlog e ao cronograma. As 12 histórias restantes estão listadas em [User Stories fora do MVP](../user-stories/fora-do-mvp.md), sem critérios de aceitação por enquanto. RF20 → US32 → EP12 → CP4 permanece fora do mapa interativo porque não integra o MVP; RF36 → US24 → EP02 → CP3 integra o MVP e aparece no mapa e na tabela.
 
 ## Mapa Interativo
 
 Navegue pelo caminho **Objetivo → Tema → Épico → User Story**. Clique em qualquer item para abrir os detalhes, inclusive características de produto, regras de negócio e requisitos não funcionais.
 
 !!! note "Sobre os critérios de aceitação"
-    Os critérios são sincronizados automaticamente a partir das issues vinculadas no GitHub de cada história.
+    O mapa (`mapa/dados.js`) é a fonte vigente do texto dos critérios. As issues registram marcações de execução, lidas por seção (critérios, DoR e DoD) e texto correspondente, sem associação por posição. Critérios novos, alterados ou ambíguos não herdam marcações. As páginas das histórias são propagadas por `node scripts/sincronizar-historias.cjs`; `--check` confere a correspondência. Consulte a [conferência da issue #118](../evidencias/sincronizacao-criterios-118.md) para evidências e propostas de atualização do GitHub.
 
 <div id="mapa-rastreabilidade" data-base="../../"></div>
 
 <link rel="stylesheet" href="../mapa/mapa.css">
 
 <script src="../mapa/dados.js"></script>
+
+<script src="../mapa/checklists.js"></script>
 
 <script src="../mapa/mapa.js"></script>
 
@@ -43,35 +45,38 @@ As regras de negócio e os requisitos não funcionais de cada épico já estão 
 
 ## Situação do MVP
 
-O recorte do MVP tem 24 histórias ([backlog](../documento-visao/10_backlog.md#102-priorizacao-do-backlog-e-mvp)). Esta seção registra o que estava implementado e demonstrado em cada entrega; o detalhe por história, com DoR e DoD, está nas páginas dos incrementos [2](../evidencias/ciclos/ciclo2.md#definition-of-done), [3](../evidencias/ciclos/ciclo3.md#definition-of-done) e [4](../evidencias/ciclos/ciclo4.md#definition-of-done). Os níveis de objeto avaliado seguem a [seção 9.3](../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas).
+O recorte vigente do MVP tem 25 histórias, incluindo a US28 ([backlog](../documento-visao/10_backlog.md#102-priorizacao-do-backlog-e-mvp)). Esta seção registra o que estava implementado e demonstrado em cada entrega; o detalhe por história, com DoR e DoD, está nas páginas dos incrementos [2](../evidencias/ciclos/ciclo2.md#definition-of-done), [3](../evidencias/ciclos/ciclo3.md#definition-of-done) e [4](../evidencias/ciclos/ciclo4.md#definition-of-done). Os níveis de objeto avaliado seguem a [seção 9.3](../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas).
 
 ### Entrega da Unidade 3 (17/11/2026)
 
-Na entrega, **19 das 24 histórias estavam implementadas**; faltavam a US24 e as do Incremento 4, iniciado em 19/11. A evidência de demonstração é a reunião de [15/11](../atas-reuniao/unidade-3/15-11.md), a última com o cliente antes da entrega:
+Na entrega, **19 das 24 histórias então consideradas estavam implementadas**; faltavam a US24 e as do Incremento 4, iniciado em 19/11. A evidência de demonstração é a reunião de [15/11](../atas-reuniao/unidade-3/15-11.md), a última com o cliente antes da entrega:
 
 | Como foi demonstrada em 15/11 | Histórias |
 | :--- | :--- |
-| Integrada, de ponta a ponta | [US04](../user-stories/us04.md), [US06](../user-stories/us06.md), [US07](../user-stories/us07.md), [US21](../user-stories/us21.md), [US23](../user-stories/us23.md) (US04 com ressalva) |
-| Integrada, por rota direta | [US14](../user-stories/us14.md) |
-| Tela com dados fictícios | [US02](../user-stories/us02.md), [US03](../user-stories/us03.md), [US15](../user-stories/us15.md) |
-| Resultado de testes de back-end, sem tela | [US11](../user-stories/us11.md), [US12](../user-stories/us12.md) |
-| Implementada, não demonstrada | [US05](../user-stories/us05.md), [US13](../user-stories/us13.md), [US16](../user-stories/us16.md), [US17](../user-stories/us17.md), [US18](../user-stories/us18.md), [US19](../user-stories/us19.md), [US20](../user-stories/us20.md), [US22](../user-stories/us22.md) |
-| Não implementada | [US24](../user-stories/us24.md), [US01](../user-stories/us01.md), [US08](../user-stories/us08.md), [US09](../user-stories/us09.md), [US10](../user-stories/us10.md) |
+| Integrada, de ponta a ponta | US04, US06, US07, US21, US23 (US04 com ressalva) |
+| Integrada, por rota direta | US14 |
+| Tela com dados fictícios | US02, US03, US15 |
+| Resultado de testes de back-end, sem tela | US11, US12 |
+| Implementada, não demonstrada | US05, US13, US16, US17, US18, US19, US20, US22 |
+| Não implementada | US24, US01, US08, US09, US10 |
 
 A única jornada demonstrada de ponta a ponta foi a do **cliente**: cadastro com aceite de termos, login e logout, sem dependências além da conta criada no próprio fluxo. O voluntário viu a lista de oportunidades e os detalhes da vaga por rota direta; as telas de gestor não foram demonstradas. A conclusão do MVP “em aproximadamente duas semanas”, registrada na ata, era uma previsão daquela reunião.
 
-### Situação atual (30/11/2026)
+### Situação registrada em 30/11/2026, antes da sincronização da #118
 
-Com a integração da `developer` à `main` ([PR #136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/136)), a evidência combina as atas de [22/11](../atas-reuniao/unidade-3/22-11.md) e [29/11](../atas-reuniao/unidade-3/29-11.md#7-complemento-a-ata) com os checklists das issues:
+Com a integração da `developer` à `main` ([PR #136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/136)), a evidência combina as atas de [22/11](../atas-reuniao/unidade-3/22-11.md) e [29/11](../atas-reuniao/unidade-3/29-11.md#7-complemento-a-ata) com os checklists das issues. O quadro abaixo preserva o resultado daquela consulta e não atesta os critérios complementados nesta revisão:
 
 | Situação | Histórias | O que falta |
 | :--- | :--- | :--- |
-| Concluídas (checklist completo) | [US01](../user-stories/us01.md), [US02](../user-stories/us02.md), [US03](../user-stories/us03.md), [US04](../user-stories/us04.md), [US05](../user-stories/us05.md), [US06](../user-stories/us06.md), [US07](../user-stories/us07.md), [US08](../user-stories/us08.md), [US14](../user-stories/us14.md), [US16](../user-stories/us16.md), [US17](../user-stories/us17.md), [US18](../user-stories/us18.md), [US21](../user-stories/us21.md), [US22](../user-stories/us22.md), [US23](../user-stories/us23.md), [US24](../user-stories/us24.md) | — |
-| Validadas, com uma caixa do DoD por marcar | [US12](../user-stories/us12.md), [US19](../user-stories/us19.md), [US20](../user-stories/us20.md) | Aceite ([#65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/65), [#44](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44)); documentação ([#45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45)) |
-| Falta um critério de aceitação | [US11](../user-stories/us11.md), [US13](../user-stories/us13.md), [US15](../user-stories/us15.md) | Mensagem de sucesso ao salvar ([#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64), [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66)); login automático, com redação em revisão ([#42](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42)) |
-| Em andamento | [US09](../user-stories/us09.md), [US10](../user-stories/us10.md) | Resumo e confirmação da reserva ([#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62)); encaminhamento ao PagSeguro e status do pagamento ([#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63)) |
+| Concluídas (checklist completo) | US01, US02, US03, US04, US05, US06, US07, US08, US14, US16, US17, US18, US21, US22, US23, US24 | — |
+| Validadas, com uma caixa do DoD por marcar | US12, US19, US20 | Aceite ([#65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/65), [#44](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44)); documentação ([#45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45)) |
+| Falta um critério de aceitação | US11, US13, US15 | Mensagem de sucesso ao salvar ([#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64), [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66)); login automático, com redação confirmada nesta tarefa e aceite funcional pendente ([#42](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42)) |
+| Em andamento | US09, US10 | Resumo e confirmação da reserva ([#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62)); encaminhamento ao PagSeguro e status do pagamento ([#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63)) |
 
-O MVP será considerado completo quando as 24 histórias tiverem critérios e DoD atendidos ou com exceção registrada, a reserva e o pagamento (US09, US10) forem demonstrados ao cliente e o sistema estiver publicado no ambiente acordado em 29/11.
+O MVP será considerado completo quando as 25 histórias tiverem critérios e DoD atendidos ou com exceção registrada, a reserva e o pagamento (US09, US10) forem demonstrados ao cliente e o sistema estiver publicado no ambiente acordado em 29/11.
+
+!!! note "US28 e complementos sincronizados"
+    A US28 já integra o backlog e o cronograma; sua página reproduz o mapa e a issue #126, sem presumir aceite funcional. As contagens das entregas anteriores foram preservadas como histórico. As tabelas de status acima registram as versões avaliadas; complementos da issue #118 exigem evidência própria e não herdam automaticamente o aceite anterior.
 
 ## Referências fora do MVP
 
@@ -79,8 +84,8 @@ Os vínculos abaixo reproduzem o [backlog geral](../documento-visao/10_backlog.m
 
 | Tema | Épico | CP de origem | Histórias → RF |
 | --- | --- | --- | --- |
-| <span id="t05"></span>T05 — Gestão e Transparência de Projetos | <span id="ep10"></span>EP10 — Gestão de projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US25](../user-stories/us25.md) → RF01; [US26](../user-stories/us26.md) → RF02; [US27](../user-stories/us27.md) → RF03 |
-| T05 | <span id="ep11"></span>EP11 — Transparência e impacto dos projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US29](../user-stories/us29.md) → RF04 |
-| T03 — Voluntariado | <span id="ep12"></span>EP12 — Gestão de acesso administrativo | [CP4](../documento-visao/2_solucao.md#cp4) | [US32](../user-stories/us32.md) → [RF20](../documento-visao/8_requisitos.md#rf20) |
-| <span id="t06"></span>T06 — Notificações e Engajamento | <span id="ep13"></span>EP13 — Preferências de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US34](../user-stories/us34.md) → RF30 |
-| T06 | <span id="ep14"></span>EP14 — Gestão e monitoramento de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US35](../user-stories/us35.md) → RF31; [US36](../user-stories/us36.md) → RF32 |
+| <span id="t05"></span>T05 — Gestão e Transparência de Projetos | <span id="ep10"></span>EP10 — Gestão de projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US25](../user-stories/fora-do-mvp.md) → RF01; [US26](../user-stories/fora-do-mvp.md) → RF02; [US27](../user-stories/fora-do-mvp.md) → RF03 |
+| T05 | <span id="ep11"></span>EP11 — Transparência e impacto dos projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US29](../user-stories/fora-do-mvp.md) → RF04 |
+| T03 — Voluntariado | <span id="ep12"></span>EP12 — Gestão de acesso administrativo | [CP4](../documento-visao/2_solucao.md#cp4) | [US32](../user-stories/fora-do-mvp.md) → [RF20](../documento-visao/8_requisitos.md#rf20) |
+| <span id="t06"></span>T06 — Notificações e Engajamento | <span id="ep13"></span>EP13 — Preferências de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US34](../user-stories/fora-do-mvp.md) → RF30 |
+| T06 | <span id="ep14"></span>EP14 — Gestão e monitoramento de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US35](../user-stories/fora-do-mvp.md) → RF31; [US36](../user-stories/fora-do-mvp.md) → RF32 |

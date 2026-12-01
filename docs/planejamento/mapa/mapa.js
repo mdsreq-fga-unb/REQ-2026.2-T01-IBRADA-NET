@@ -221,13 +221,12 @@
             return '<li><label><input type="checkbox" disabled' + (isDone(u, i) ? " checked" : "") + "><span>" + esc(c) + "</span></label></li>";
           }).join("") + "</ul>" +
           '<span class="mapa-src">Fonte vigente: mapa de rastreabilidade. <a href="' + u.issueUrl + '" target="_blank" rel="noopener">Issue #' + u.issue + '</a>: registro de execução' + (u.sincronizacaoIssue === 'pendente' ? ' (atualização do texto aguardando autorização)' : '') + '.</span>' +
-          '<p>As marcações registram declarações da issue e não substituem evidências de implementação, verificação ou validação. <a href="' + BASE + 'user-stories/' + u.id.toLowerCase() + '/#dor-e-dod">Consultar maturidade e evidências da história</a>.</p>' +
+          '<p>As marcações registram declarações da issue e não substituem evidências de implementação, verificação ou validação. <a href="' + BASE + 'evidencias/sincronizacao-criterios-118/">Consultar registros de verificação e validação</a>.</p>' +
           "<h4>DoR (registro da issue)</h4>" + renderCheck(DOR_ITENS, dorPorUs[u.id]) +
           "<h4>DoD (registro da issue)</h4>" + renderCheck(DOD_ITENS, dodPorUs[u.id]) +
           '<h4>Protótipo</h4><div class="mapa-proto"><img src="' + BASE + 'assets/prototipos/' + u.id.toLowerCase() + '.png" alt="Protótipo da ' + u.id + '" onerror="this.parentNode.classList.add(\'vazio\');this.remove()"><span>Espaço reservado para a captura do protótipo.</span></div>' +
           "<h4>Regras de negócio</h4>" + (rn.length ? chipsOf(rn) : '<p class="mapa-nada">Nenhuma regra de negócio específica.</p>') +
           "<h4>Requisitos não funcionais</h4>" + chipsOf(rnf);
-          //'<p class="mapa-pagina"><a href="' + BASE + "user-stories/" + u.id.toLowerCase() + '/">Abrir a página desta história →</a></p>';
       } else if (D.oe[id]) {
         k = "Objetivo específico"; t = id + " — " + D.oe[id].curto;
         h = "<p>" + esc(D.oe[id].texto) + "</p><h4>Temas</h4>" + chipsOf(D.temaOrder.filter(function (x) { return D.temas[x].oe === id; })) +
