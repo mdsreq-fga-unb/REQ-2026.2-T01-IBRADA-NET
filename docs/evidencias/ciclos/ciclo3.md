@@ -12,7 +12,7 @@
 
 # Protótipos de Média/Alta Fidelidade
 
-> Os protótipos foram desenvolvidos para auxiliar na representação do fluxo e do aspecto visual do produto. O conteúdo apresentado nas imagens pode não refletir a versão final planejada.
+> Os protótipos foram desenvolvidos para auxiliar na representação do fluxo e do aspecto visual do produto. Pequenos ajustes não relacionados aos requisitos, como alterações de texto e cores, não foram atualizados aqui, sendo aplicados diretamente durante a implementação. Caso algum protótipo seja rejeitado, sua versão atual será arquivada e substituída pela nova.
 
 === "EP02"
 
@@ -70,7 +70,7 @@
       <div class="swiper-wrapper">
         <div class="swiper-slide">
           <img src="../../../assets/prototipos/us18.png" alt="Protótipo da US18">
-          <p class="slide-caption">US18 e US13</p>
+          <p class="slide-caption">US18, US13 e US28</p>
         </div>
       </div>
       <div class="swiper-pagination"></div>
@@ -87,8 +87,12 @@
     <div class="swiper ibrada-carousel">
       <div class="swiper-wrapper">
         <div class="swiper-slide">
-          <img src="../../../assets/diagramas/atividades/us_02_03_24.png" alt="Diagrama de Atividades da US02, US03 e US24">
-          <p class="slide-caption">US02, US03 e US24</p>
+          <img src="../../../assets/diagramas/atividades/us02_03.png" alt="Diagrama de Atividades da US02, US03">
+          <p class="slide-caption">US02 e US03</p>
+        </div>
+        <div class="swiper-slide">
+          <img src="../../../assets/diagramas/atividades/us24.png" alt="Diagrama de Atividades da US24">
+          <p class="slide-caption">US24</p>
         </div>
       </div>
       <div class="swiper-pagination"></div>
@@ -149,6 +153,10 @@
           <img src="../../../assets/diagramas/atividades/us18.png" alt="Diagrama de Atividades da US18">
           <p class="slide-caption">US18</p>
         </div>
+        <div class="swiper-slide">
+          <img src="../../../assets/diagramas/atividades/us28.png" alt="Diagrama de Atividades da US28">
+          <p class="slide-caption">US28</p>
+        </div>
       </div>
       <div class="swiper-pagination"></div>
       <div class="swiper-button-prev"></div>
@@ -167,13 +175,14 @@
 | [US11](../../planejamento/rastreabilidade.md#mapa-interativo) — Cadastrar pacote de ecoturismo | Sim | [Ata de 08/11](../../atas-reuniao/unidade-3/08-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
 | [US12](../../planejamento/rastreabilidade.md#mapa-interativo) — Controlar disponibilidade de pacotes | Sim | [Ata de 08/11](../../atas-reuniao/unidade-3/08-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
 | [US13](../../planejamento/rastreabilidade.md#mapa-interativo) — Cadastrar oportunidade de voluntariado | Sim | [Ata de 01/11](../../atas-reuniao/unidade-3/01-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
+| [US28](../../planejamento/rastreabilidade.md#mapa-interativo) — Controlar disponibilidade de oportunidades | Sim | [Ata de 01/11](../../atas-reuniao/unidade-3/01-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
 | [US16](../../planejamento/rastreabilidade.md#mapa-interativo) — Candidatar-se a uma oportunidade | Sim | [Ata de 01/11](../../atas-reuniao/unidade-3/01-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
 | [US18](../../planejamento/rastreabilidade.md#mapa-interativo) — Visualizar candidatos em funil | Sim | [Ata de 08/11](../../atas-reuniao/unidade-3/08-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
 | [US24](../../planejamento/rastreabilidade.md#mapa-interativo) — Compartilhar pacote de ecoturismo | Sim | [Ata de 01/11](../../atas-reuniao/unidade-3/01-11.md) | Definidas nos critérios da história | Registro não localizado | Atendida com exceção (estimativa) |
 
 # Definition of Done
 
-Cada linha registra o resultado dos critérios do DoD para uma história. O objeto avaliado segue o vocabulário da [seção 9.3](../../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas). A coluna de RNFs indica os requisitos aplicáveis; a condição de verificação de cada um é tratada no catálogo de requisitos.
+Cada linha registra o resultado dos critérios do DoD para uma história. O objeto avaliado segue o vocabulário da [seção 9.3](../../documento-visao/9_dor_dod.md#93-registro-da-situacao-das-entregas). A coluna de RNFs indica os requisitos aplicáveis; o estado e a evidência de verificação de cada um constam na seção [Estado dos RNFs no Incremento](#estado-dos-rnfs-no-incremento), e a definição geral no catálogo de requisitos.
 
 | História | Objeto avaliado | Aceite (ata) | Revisão e integração (PR) | Testes automatizados | RNFs aplicáveis | Status | Pendências |
 |-|-|-|-|-|-|-|-|
@@ -186,6 +195,18 @@ Cada linha registra o resultado dos critérios do DoD para uma história. O obje
 | [US18](../../planejamento/rastreabilidade.md#mapa-interativo) | Integrado ponta a ponta | Validada — [29/11](../../atas-reuniao/unidade-3/29-11.md#7-complemento-a-ata) | [#94](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/94) | `funil` (unitários) | [RNF01](../../documento-visao/8_requisitos.md#rnf01), [RNF04](../../documento-visao/8_requisitos.md#rnf04), [RNF08](../../documento-visao/8_requisitos.md#rnf08) | **Aceita pelo cliente** | Validada em 22/11; caixas do DoD conferidas em 29/11. Melhoria de rolagem anotada. Checklist completo na [issue #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/68). |
 | [US24](../../planejamento/rastreabilidade.md#mapa-interativo) | Integrado ponta a ponta | Pendente em 29/11; checklist completo na issue — [29/11](../../atas-reuniao/unidade-3/29-11.md) | Não identificado pelo título (candidato: [#120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/120)) | Nenhuma suíte automatizada localizada | [RNF01](../../documento-visao/8_requisitos.md#rnf01), [RNF03](../../documento-visao/8_requisitos.md#rnf03), [RNF07](../../documento-visao/8_requisitos.md#rnf07) | **Aceita pelo cliente** | Descrição resumida incluída; critérios e DoD marcados na [issue #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/69) (14/14). |
 
+## Estado dos RNFs no Incremento
+
+Cada RNF aplicável às histórias deste incremento é classificado conforme a evidência verificada (`previsto`, `implementado`, `verificado`, `parcialmente verificado` ou `pendente`):
+
+| RNF | Histórias vinculadas | Estado | Evidência e lacunas registradas |
+|-|-|-|-|
+| [RNF01](../../documento-visao/8_requisitos.md#rnf01) — Responsividade da interface | Todas do incremento (`US02`, `US03`, `US11`, `US12`, `US13`, `US16`, `US18`, `US24`) | **parcialmente verificado** | Telas demonstradas ao vivo em navegador desktop nas atas de [15/11](../../atas-reuniao/unidade-3/15-11.md), [22/11](../../atas-reuniao/unidade-3/22-11.md) e [29/11](../../atas-reuniao/unidade-3/29-11.md). Sem evidência registrada de verificação em tablets e smartphones nem suíte de interface. |
+| [RNF03](../../documento-visao/8_requisitos.md#rnf03) — Desempenho do catálogo | `US02`, `US03`, `US24` | **pendente** | Catálogo e detalhes demonstrados em ambiente local ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md#7-complemento-a-ata)), mas sem medição registrada de carregamento em até 3 s em pelo menos 95% das amostras com conexão de 15 Mbps ou mais; critério correspondente segue desmarcado em [us02.md](../../user-stories/us02.md#L29). |
+| [RNF04](../../documento-visao/8_requisitos.md#rnf04) — Autenticação e autorização | `US11`, `US12`, `US13`, `US16`, `US18` | **parcialmente verificado** | Restrição a gestor autenticado (`US11`, `US12`, `US13`, `US18`) e exigência de login (`US16`) demonstradas em [22/11](../../atas-reuniao/unidade-3/22-11.md), com suítes `experiencias`, `oportunidades`, `voluntariado` e `funil`. Falta anexar a saída dos testes e comprovar o registro em log das tentativas negadas (data/hora e rota). |
+| [RNF07](../../documento-visao/8_requisitos.md#rnf07) — Disponibilidade do sistema | `US02`, `US03`, `US16`, `US24` | **pendente** | Demonstrações ocorreram em ambiente local ([29/11](../../atas-reuniao/unidade-3/29-11.md#41-deploy-em-producao-paginas-estaticas-e-correcoes-visuais)). A disponibilidade mínima de 98% com monitoramento externo a cada 5 min aguarda publicação em ambiente apropriado e medição contínua. |
+| [RNF08](../../documento-visao/8_requisitos.md#rnf08) — Proteção de dados pessoais e credenciais (LGPD) | `US13`, `US16`, `US18` | **parcialmente verificado** | Fluxos autenticados de voluntariado demonstrados em [22/11](../../atas-reuniao/unidade-3/22-11.md#43-modulo-de-voluntariado-e-triagem-us13-us14-us15-us16-us18), com suítes `oportunidades`, `voluntariado` e `funil`. Falta anexar resultado dos testes e comprovar transmissão exclusiva via HTTPS/TLS após o deploy em produção. |
+
 ## Exceções ao DoD
 
 !!! warning "Proposta — confirmar com a equipe"
@@ -196,6 +217,7 @@ Cada linha registra o resultado dos critérios do DoD para uma história. O obje
 | Ausência de testes automatizados de interface | Todas deste incremento | O projeto não tem suíte de testes de front-end; a verificação das telas foi feita por demonstração ao cliente. | Regressões visuais ou de fluxo só são percebidas em nova demonstração. | Registrar como débito técnico; priorizar testes de interface dos fluxos de reserva e cadastro. |
 | Demonstração fora do ambiente de homologação | Todas deste incremento | Não havia ambiente de homologação publicado; as demonstrações ocorreram em ambiente de desenvolvimento ou local. | O comportamento pode diferir no ambiente publicado. | Repetir a verificação das jornadas principais após a publicação do MVP ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md)). |
 | Resultado da execução dos testes não registrado | Histórias com suíte de back-end | As suítes existem no repositório, mas o resultado da execução não foi anexado aos PRs ou às issues. | Não é possível comprovar que os testes passavam no momento do aceite. | Anexar a saída da execução (ou da integração contínua) ao PR de fechamento do incremento. |
+| Verificação do RNF07 (disponibilidade de 98%) não comprovada | US02, US03, US16, US24 | Demonstração pontual e testes locais não comprovam disponibilidade contínua em produção com monitoramento externo a cada 5 minutos. | Indisponibilidade ou instabilidade do ambiente publicado permanecerem sem detecção nem comprovação do compromisso de 98%. | Não considerar o RNF07 atendido genericamente; após publicar no ambiente acordado ([ata de 29/11](../../atas-reuniao/unidade-3/29-11.md)), configurar monitoramento externo a cada 5 minutos, registrar as medições por um período e documentar esta exceção nas issues correspondentes. |
 
 ## Documentação
 

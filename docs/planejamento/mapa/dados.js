@@ -217,7 +217,7 @@ window.MAPA_DATA = {
   },
   "RN04": {
    "nome": "Filtro de candidatos",
-   "desc": "O sistema de processo seletivo deve filtrar candidatos aptos a uma oportunidade de voluntariado através de um funil baseado em critérios informados durante o cadastro selecionados pelo gestor durante o cadastro da oportunidade (exemplos: aptidão física, conhecimento técnico, experiências poteriores, etc). Essa filtragem deve ser feita de forma automatica pelo sistema e deve listar os cantidos em uma classificação disponibilizada para os gestores.",
+   "desc": "O sistema avalia automaticamente se cada candidatura atende aos critérios opcionais configurados pelo gestor no cadastro da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas. Sem critérios configurados, todas as candidaturas atendem à triagem. Essa avaliação apenas apoia a análise do gestor, sem gerar classificação automática nem alterar etapas: candidaturas que não atendam aos critérios permanecem visíveis na etapa atual do funil, com os motivos exibidos em “Vaga e Triagem” ao revisar a candidatura; somente o gestor altera a etapa e decide manualmente o resultado da seleção.",
    "rel": "CP4",
    "cps": [
     "CP4"
@@ -404,13 +404,7 @@ window.MAPA_DATA = {
     "Caso o registro não possa ser salvo, o sistema deve informar a falha ao usuário com uma mensagem de erro.",
     "Ao enviar uma solicitação de parceria, o sistema deve salvá-la no estado \"Nova\"."
    ],
-   "feitos": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
+   "feitos": [1],
    "issue": 44,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44",
    "sincronizacaoIssue": "alinhada"
@@ -769,9 +763,7 @@ window.MAPA_DATA = {
     "Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT stateless) e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
-   "feitos": [
-    2
-   ],
+   "feitos": [0, 2, 3],
    "issue": 40,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/40",
    "sincronizacaoIssue": "pendente"
@@ -794,11 +786,7 @@ window.MAPA_DATA = {
     "O sistema deve permitir que o usuário aceite explicitamente os termos de uso de dados pessoais durante o cadastro e registrar data, hora e versão do termo aceito, conforme RF29.",
     "O sistema deve bloquear o cadastro de uma nova conta caso os termos de uso de dados pessoais não sejam aceitos."
    ],
-   "feitos": [
-    0,
-    1,
-    2
-   ],
+   "feitos": [0],
    "issue": 48,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/48",
    "sincronizacaoIssue": "alinhada"
@@ -870,9 +858,7 @@ window.MAPA_DATA = {
     "Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT stateless) e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
-   "feitos": [
-    2
-   ],
+   "feitos": [0, 2, 3],
    "issue": 47,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47",
    "sincronizacaoIssue": "pendente"
@@ -944,9 +930,10 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como interessado em voluntariado, quero consultar as oportunidades abertas, para encontrar formas de contribuir compatíveis com meus interesses e disponibilidade.",
    "criterios": [
-    "O sistema deve exibir uma lista de todas as oportunidades de voluntariado abertas.",
-    "Cada item da lista deve exibir informações resumidas como nome, duração e disponibilidade.",
-    "O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção."
+    "O sistema deve listar somente oportunidades abertas para candidatura.",
+    "Cada item deve exibir o nome da oportunidade, sua duração e sua disponibilidade.",
+    "Ao selecionar uma oportunidade, o usuário deve ser direcionado aos detalhes da mesma oportunidade (US14).",
+    "Se não houver oportunidades abertas, o sistema deve exibir 'Não há oportunidades abertas no momento' e um botão 'Criar perfil de voluntário' que direcione ao cadastro da US15."
    ],
    "issue": 46,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/46",

@@ -33,7 +33,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como visitante da plataforma, quero responder a um formulário de triagem guiado e simplificado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.
+> Como visitante da plataforma, quero responder a um formulário de triagem guiado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.
 
 ### Critérios de aceitação
 
@@ -64,7 +64,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 - [ ] O sistema deve exibir uma lista dos pacotes de ecoturismo com nome, descrição, data, vagas disponíveis e valor.
 - [ ] Experiências sem vagas ou indisponíveis devem ser sinalizadas na listagem.
-- [ ] O sistema deve permitir que o usuário selecione uma experiência e direcione para sua própria página de detalhes.
+- [ ] Ao selecionar uma experiência, o visitante deve ser direcionado à página de detalhes da mesma experiência (US03).
+- [ ] Se não houver experiências cadastradas, o catálogo deve exibir um estado vazio e não apresentar itens selecionáveis.
+- [ ] O catálogo deve atender aos limites de carregamento definidos em [RNF03](8_requisitos.md#rnf03).
 
 ### DoR da história
 
@@ -86,8 +88,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] A página de cada experiência deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).
-- [ ] O sistema deve exibir uma opção para reservar, e bloqueá-la caso a experiência esteja indisponível ou sem vagas.
+- [ ] A página da experiência selecionada deve exibir sua descrição, roteiro, data, vagas disponíveis e valor.
+- [ ] Se a experiência estiver indisponível ou sem vagas, a página deve indicar essa situação e desabilitar a opção de reserva.
+- [ ] Se houver vagas e a experiência estiver disponível, a opção de reserva deve iniciar o fluxo da US08 para essa experiência.
 
 ### DoR da história
 
@@ -155,13 +158,13 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como cliente, quero autenticar-me no sistema informando minhas credenciais, para acessar minha conta de forma segura e utilizar as funcionalidades de compra de pacotes de ecoturismo.
+> Como usuário com conta cadastrada (cliente ou voluntário), quero autenticar-me no sistema informando minhas credenciais na conta única, para acessar com segurança minha área logada e utilizar as funcionalidades de ecoturismo e voluntariado.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.
-- [ ] Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.
-- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial.
+- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (`RN02`, usando o mesmo fluxo de login de `US17`).
+- [ ] Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro ("Credenciais inválidas"), sem informar qual dado está incorreto.
+- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (`next`, como reserva ou oportunidade).
 
 ### DoR da história
 
@@ -179,12 +182,12 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como cliente, quero encerrar minha sessão ativa no sistema, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.
+> Como usuário autenticado (cliente ou voluntário), quero encerrar minha sessão ativa na conta única, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.
-- [ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.
+- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (`Minha Conta`).
+- [ ] Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT *stateless*) e retornar para a página inicial ou página de login.
 - [ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.
 
 ### DoR da história
@@ -207,10 +210,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve permitir que o cliente autenticado selecione uma experiência com vaga disponível e informe os dados da reserva.
-- [ ] Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.
-- [ ] O sistema deve impedir a reserva quando não houver vagas suficientes e retornar uma mensagem de erro.
-- [ ] O sistema deve impedir reservas concorrentes para a mesma vaga (overbooking).
+- [ ] O cliente autenticado deve conseguir selecionar uma experiência disponível, informar a quantidade de vagas desejada e concluir a criação da reserva; em seguida, deve ser direcionado à revisão da reserva (US09).
+- [ ] Se o usuário não estiver autenticado, o sistema deve direcioná-lo ao login e, após autenticação bem-sucedida, retomar a reserva da experiência selecionada.
+- [ ] Se não houver vagas suficientes no momento da confirmação, o sistema não deve criar a reserva e deve informar que a disponibilidade mudou.
+- [ ] Em tentativas concorrentes pela última vaga, no máximo uma reserva pode ser criada, conforme [RNF02](8_requisitos.md#rnf02).
 
 ### DoR da história
 
@@ -232,9 +235,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] Antes do pagamento, o sistema deve exibir um resumo da reserva com experiência, data, quantidade, valores e condições.
-- [ ] O sistema deve permitir que o cliente volte e altere os dados da reserva antes de confirmá-la.
-- [ ] O sistema só deve prosseguir para o pagamento após a confirmação explícita dos dados pelo cliente.
+- [ ] Antes do pagamento, o sistema deve exibir a experiência, a data, a quantidade de vagas, o valor unitário e o valor total da reserva.
+- [ ] Se o cliente voltar para alterar a experiência ou a quantidade, o resumo deve refletir os dados e valores atualizados.
+- [ ] Se a experiência deixar de ter vagas suficientes antes da confirmação, o sistema deve impedir o avanço ao pagamento e informar o cliente.
+- [ ] O sistema só deve iniciar o pagamento da US10 após a confirmação explícita do resumo pelo cliente.
 
 ### DoR da história
 
@@ -332,7 +336,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve verificar o preenchimento dos campos obrigatórios da oportunidade (habilidades requeridas, duração, disponibilidade e projeto associado).
-- [ ] O sistema deve permitir que o gestor selecione, no cadastro, os critérios usados para filtrar os candidatos no funil.
+- [ ] O gestor deve poder configurar os critérios opcionais de triagem da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas ([RN04](8_requisitos.md#rn04)).
 - [ ] O cadastro de oportunidades deve ser permitido apenas ao gestor autenticado.
 - [ ] O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva.
 
@@ -356,8 +360,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] A página de cada oportunidade deve conter todas as informações sobre a atividade de voluntariado (projeto associado, atividades planejadas, duração, disponibilidade e habilidades requeridas).
-- [ ] O sistema deve exibir uma opção para se candidatar, e bloqueá-la caso a oportunidade não esteja disponível ou não esteja aceitando candidatos.
+- [ ] A página da oportunidade selecionada deve exibir o projeto associado, as atividades planejadas, a duração, a disponibilidade e as habilidades requeridas, conforme [RF22](8_requisitos.md#rf22).
+- [ ] Se a oportunidade estiver aberta, a página deve oferecer acesso ao fluxo de candidatura da US16.
+- [ ] Se a oportunidade estiver indisponível ou encerrada, a página deve indicar essa situação e desabilitar a candidatura.
 
 ### DoR da história
 
@@ -375,16 +380,16 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como interessado em atuar como voluntário, quero criar um perfil informando minhas habilidades, experiências, áreas de interesse e disponibilidade, para apresentar ao IBRADA como posso contribuir com seus projetos.
+> Como interessado em atuar como voluntário (com conta de cliente já autenticada ou realizando meu cadastro único), quero criar o perfil complementar de voluntário informando escolaridade, apresentação e áreas de interesse, para apresentar ao IBRADA como posso contribuir com seus projetos.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve verificar o preenchimento dos campos obrigatórios.
-- [ ] A senha do cadastro deve ter no mínimo 8 caracteres, contendo um caractere maiúsculo, um número e um caractere especial.
-- [ ] O sistema deve verificar se o email já foi registrado.
-- [ ] O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.
-- [ ] Durante o cadastro, o sistema deve permitir se cadastrar como voluntário, selecionar palavras-chave de habilidades e registrar experiências, interesses e disponibilidade, conforme [RF23](8_requisitos.md#rf23) e a [ata de 11/10/2026](../atas-reuniao/unidade-2/11-10.md).
-- [ ] Caso o usuário já possua um login salvo de um acesso anterior, o sistema deve autenticá-lo automaticamente ao concluir o perfil de voluntário e direcioná-lo à página principal; caso contrário, deve direcioná-lo à página de login, como no cadastro de cliente ([US04](#us04-cadastrar-se-como-cliente)).
+- [ ] **Jornada do cliente já autenticado:** quem já possui conta única (`CLIENTE`) deve poder criar apenas o perfil complementar de voluntário na mesma conta em `Minha Conta` (`#perfil-voluntario`), sem novo cadastro de conta, senha, e-mail único ou aceite inicial de criação de conta; caso já possua perfil de voluntário, o sistema deve impedir criação duplicada e exibir o perfil existente.
+- [ ] **Dados e validações do perfil de voluntário:** no perfil complementar, `nível de escolaridade`, `situação da formação` e `apresentação, experiências e disponibilidade` são obrigatórios; `áreas de interesse` (palavras-chave/categorias) e `outras habilidades` são opcionais.
+- [ ] **Jornada da pessoa sem conta:** durante o cadastro único (`US04`/`US23`), o visitante pode marcar a opção de cadastrar-se também como voluntário, aplicando-se as validações da conta (`nome`, `e-mail` único, `telefone`, `data de nascimento`, `cidade`, `estado`, `senha` forte com hash e aceite LGPD) em conjunto com os dados do perfil de voluntário.
+- [ ] **Validação e retorno de erro:** o sistema deve verificar os campos obrigatórios do perfil e retornar mensagem de erro caso a criação não seja concluída com sucesso.
+- [ ] **Sessão após concluir o perfil:** quando o perfil complementar é criado por cliente já autenticado em `Minha Conta`, a sessão ativa é atualizada com o novo token/papel sem exigir novo login; quando o cadastro único com opção de voluntário é concluído por pessoa sem conta no formulário público, o usuário é direcionado à página de login (`/login`), sem autenticação automática.
+- [ ] **Retorno à oportunidade durante a candidatura:** quando a criação do perfil complementar for iniciada a partir de uma oportunidade por usuário autenticado (`US16`), o sistema deve retornar automaticamente à página da oportunidade após salvar o perfil em `Minha Conta`.
 
 ### DoR da história
 
@@ -427,13 +432,13 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como voluntário cadastrado, quero autenticar-me com minhas credenciais, para acessar com segurança meu perfil e as funcionalidades destinadas aos voluntários.
+> Como usuário com conta cadastrada e perfil de voluntário, quero autenticar-me com minhas credenciais na conta única, para acessar com segurança meu perfil e as funcionalidades destinadas aos voluntários.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.
-- [ ] Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.
-- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial.
+- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (`RN02`, usando o mesmo fluxo de login de `US06`).
+- [ ] Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro ("Credenciais inválidas"), sem informar qual dado está incorreto.
+- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta, restringindo rotas administrativas a `GESTOR` conforme `RNF04`) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (`next`, como oportunidade de voluntariado).
 
 ### DoR da história
 
@@ -456,9 +461,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.
-- [ ] O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade.
+- [ ] O sistema deve avaliar automaticamente os critérios da oportunidade e exibir o resultado em **Vaga e Triagem** para apoiar a análise do gestor; candidaturas que não atendem aos critérios permanecem visíveis na etapa atual, com os motivos disponíveis ao gestor ([RN04](8_requisitos.md#rn04)).
 - [ ] Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.
 - [ ] O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.
+- [ ] Se ainda não houver candidaturas para a oportunidade, o sistema deve exibir uma lista vazia com essa informação.
 
 ### DoR da história
 
@@ -480,9 +486,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve permitir o preenchimento dos dados de identificação e contato da organização e do representante interessado.
-- [ ] O sistema deve disponibilizar uma seção de texto livre para que o usuário possa descrever o tipo de parceria que queira sugerir ou trabalhar.
-- [ ] Deve haver um botão para enviar a proposta. O botão deve ser bloqueado caso algum campo de identificação não seja preenchido.
+- [ ] O formulário deve coletar identificação e contato da organização e do representante, além da data, do tipo e da área da parceria, conforme [RF33](8_requisitos.md#rf33).
+- [ ] O formulário deve disponibilizar um campo de texto para descrever a proposta de parceria.
+- [ ] O envio deve ser bloqueado enquanto algum campo obrigatório de identificação ou contato estiver vazio.
+- [ ] Após o envio válido, o sistema deve confirmar o recebimento da solicitação e disponibilizá-la na lista da US20; se o envio falhar, deve informar que a solicitação não foi registrada.
 
 ### DoR da história
 
@@ -504,8 +511,9 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve disponibilizar um ambiente com uma lista com as propostas enviadas para os gestores. Deve ser possível selecionar um item da lista para sua própria seção.
-- [ ] Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta).
+- [ ] O gestor autenticado deve visualizar a lista de solicitações recebidas; se não houver solicitações, o sistema deve exibir um estado vazio.
+- [ ] Ao selecionar uma solicitação, o sistema deve exibir, para o mesmo registro, a identificação e o contato da organização e do representante, a data, o tipo, a área e o texto da proposta.
+- [ ] O acesso à lista e aos detalhes deve ser restrito a gestores autenticados, conforme [RNF04](8_requisitos.md#rnf04).
 
 ### DoR da história
 
@@ -527,9 +535,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve exibir uma lista de todas as oportunidades de voluntariado abertas.
-- [ ] Cada item da lista deve exibir informações resumidas como nome, duração e disponibilidade.
-- [ ] O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção.
+- [ ] O sistema deve listar somente oportunidades abertas para candidatura.
+- [ ] Cada item deve exibir o nome da oportunidade, sua duração e sua disponibilidade.
+- [ ] Ao selecionar uma oportunidade, o usuário deve ser direcionado aos detalhes da mesma oportunidade (US14).
+- [ ] Se não houver oportunidades abertas, o sistema deve exibir “Não há oportunidades abertas no momento” e um botão “Criar perfil de voluntário” que direcione ao cadastro da US15.
 
 ### DoR da história
 
@@ -547,12 +556,12 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 **História de usuário**
 
-> Como voluntário autenticado, quero encerrar minha sessão, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.
+> Como usuário autenticado com perfil de voluntário, quero encerrar minha sessão ativa na conta única, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.
-- [ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.
+- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (`Minha Conta`).
+- [ ] Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT *stateless*) e retornar para a página inicial ou página de login.
 - [ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.
 
 ### DoR da história

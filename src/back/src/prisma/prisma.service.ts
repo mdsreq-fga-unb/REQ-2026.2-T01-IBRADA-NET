@@ -1,6 +1,6 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '../generated/prisma/client.js';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { createMariaDbAdapter } from './mariadb-adapter.js';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
@@ -9,7 +9,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     if (!databaseUrl) {
       throw new Error('DATABASE_URL não definida: configure a conexão com o banco.');
     }
-    const adapter = new PrismaMariaDb(databaseUrl);
+    const adapter = createMariaDbAdapter(databaseUrl);
     super({ adapter });
   }
 

@@ -1,6 +1,6 @@
 # Rastreabilidade do Produto
 
-Esta página reúne, em um só lugar, como os itens do planejamento se relacionam para as histórias do **MVP**. Cada nível do backlog se liga a um nível dos objetivos e requisitos do produto, e as páginas das User Stories apontam para os itens já existentes na documentação, sem repetir suas descrições.
+Esta página reúne, em um só lugar, como os itens do planejamento se relacionam para as histórias do **MVP**. Cada nível do backlog se liga a um nível dos objetivos e requisitos do produto, e as páginas das [User Stories](#mapa-interativo) apontam para os itens já existentes na documentação, sem repetir suas descrições.
 
 Os níveis e suas relações (Tema → OE, Épico → CP, User Story → RF) estão descritos na seção [10.1.1 do Backlog](../documento-visao/10_backlog.md#1011-composicao-e-rastreabilidade-do-backlog).
 
@@ -53,12 +53,12 @@ Na entrega, **19 das 24 histórias então consideradas estavam implementadas**; 
 
 | Como foi demonstrada em 15/11 | Histórias |
 | :--- | :--- |
-| Integrada, de ponta a ponta | US04, US06, US07, US21, US23 (US04 com ressalva) |
-| Integrada, por rota direta | US14 |
-| Tela com dados fictícios | US02, US03, US15 |
-| Resultado de testes de back-end, sem tela | US11, US12 |
-| Implementada, não demonstrada | US05, US13, US16, US17, US18, US19, US20, US22 |
-| Não implementada | US24, US01, US08, US09, US10 |
+| Integrada, de ponta a ponta | [US04](#mapa-interativo), [US06](#mapa-interativo), [US07](#mapa-interativo), [US21](#mapa-interativo), [US23](#mapa-interativo) (US04 com ressalva) |
+| Integrada, por rota direta | [US14](#mapa-interativo) |
+| Tela com dados fictícios | [US02](#mapa-interativo), [US03](#mapa-interativo), [US15](#mapa-interativo) |
+| Resultado de testes de back-end, sem tela | [US11](#mapa-interativo), [US12](#mapa-interativo) |
+| Implementada, não demonstrada | [US05](#mapa-interativo), [US13](#mapa-interativo), [US16](#mapa-interativo), [US17](#mapa-interativo), [US18](#mapa-interativo), [US19](#mapa-interativo), [US20](#mapa-interativo), [US22](#mapa-interativo) |
+| Não implementada | [US24](#mapa-interativo), [US01](#mapa-interativo), [US08](#mapa-interativo), [US09](#mapa-interativo), [US10](#mapa-interativo) |
 
 A única jornada demonstrada de ponta a ponta foi a do **cliente**: cadastro com aceite de termos, login e logout, sem dependências além da conta criada no próprio fluxo. O voluntário viu a lista de oportunidades e os detalhes da vaga por rota direta; as telas de gestor não foram demonstradas. A conclusão do MVP “em aproximadamente duas semanas”, registrada na ata, era uma previsão daquela reunião.
 
@@ -68,15 +68,15 @@ Com a integração da `developer` à `main` ([PR #136](https://github.com/mdsreq
 
 | Situação | Histórias | O que falta |
 | :--- | :--- | :--- |
-| Concluídas (checklist completo) | US01, US02, US03, US04, US05, US06, US07, US08, US14, US16, US17, US18, US21, US22, US23, US24 | — |
-| Validadas, com uma caixa do DoD por marcar | US12, US19, US20 | Aceite ([#65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/65), [#44](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44)); documentação ([#45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45)) |
-| Falta um critério de aceitação | US11, US13, US15 | Mensagem de sucesso ao salvar ([#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64), [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66)); login automático, com redação confirmada nesta tarefa e aceite funcional pendente ([#42](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42)) |
-| Em andamento | US09, US10 | Resumo e confirmação da reserva ([#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62)); encaminhamento ao PagSeguro e status do pagamento ([#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63)) |
-
-O MVP será considerado completo quando as 25 histórias tiverem critérios e DoD atendidos ou com exceção registrada, a reserva e o pagamento (US09, US10) forem demonstrados ao cliente e o sistema estiver publicado no ambiente acordado em 29/11.
+| Concluídas (checklist completo) | [US01](#mapa-interativo), [US02](#mapa-interativo), [US03](#mapa-interativo), [US04](#mapa-interativo), [US05](#mapa-interativo), [US06](#mapa-interativo), [US07](#mapa-interativo), [US08](#mapa-interativo), [US14](#mapa-interativo), [US16](#mapa-interativo), [US17](#mapa-interativo), [US18](#mapa-interativo), [US21](#mapa-interativo), [US22](#mapa-interativo), [US23](#mapa-interativo), [US24](#mapa-interativo) | — |
+| Validadas, com uma caixa do DoD por marcar | [US12](#mapa-interativo), [US19](#mapa-interativo), [US20](#mapa-interativo) | Aceite ([#65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/65), [#44](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44)); documentação ([#45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45)) |
+| Falta um critério de aceitação | [US11](#mapa-interativo), [US13](#mapa-interativo), [US15](#mapa-interativo) | Mensagem de sucesso ao salvar ([#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64), [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66)); login automático, com redação em revisão ([#42](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42)) |
+| Em andamento | [US09](#mapa-interativo), [US10](#mapa-interativo) | Resumo e confirmação da reserva ([#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62)); encaminhamento ao PagSeguro e status do pagamento ([#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63)) |
 
 !!! note "US28 e complementos sincronizados"
     A US28 já integra o backlog e o cronograma; sua página reproduz o mapa e a issue #126, sem presumir aceite funcional. As contagens das entregas anteriores foram preservadas como histórico. As tabelas de status acima registram as versões avaliadas; complementos da issue #118 exigem evidência própria e não herdam automaticamente o aceite anterior.
+
+Quanto aos requisitos não funcionais transversais e de integração do MVP, o **[RNF07](../documento-visao/8_requisitos.md#rnf07)** (disponibilidade mínima de 98% aferida por monitoramento externo a cada 5 minutos) não é comprovado por demonstração pontual ou teste local, permanecendo pendente/registrado como exceção ao DoD nas histórias vinculadas (`US01`, `US02`, `US03`, `US14`, `US16`, `US19`, `US20`, `US21` e `US24`) até a publicação do ambiente apropriado e a apuração contínua; da mesma forma, o **[RNF05](../documento-visao/8_requisitos.md#rnf05)** (processamento idempotente de notificações de pagamento) permanece pendente de verificação integrada com o provedor externo na `US10`, pois a existência de back-end ou teste isolado não comprova o comportamento com o gateway. O detalhamento por RNF e suas evidências constam nas páginas dos incrementos [2](../evidencias/ciclos/ciclo2.md#estado-dos-rnfs-no-incremento), [3](../evidencias/ciclos/ciclo3.md#estado-dos-rnfs-no-incremento) e [4](../evidencias/ciclos/ciclo4.md#estado-dos-rnfs-no-incremento). Já **[RNF06](../documento-visao/8_requisitos.md#rnf06)** e **[RNF10](../documento-visao/8_requisitos.md#rnf10)** permanecem fora do MVP (aplicáveis apenas ao produto completo).
 
 ## Referências fora do MVP
 
@@ -84,8 +84,8 @@ Os vínculos abaixo reproduzem o [backlog geral](../documento-visao/10_backlog.m
 
 | Tema | Épico | CP de origem | Histórias → RF |
 | --- | --- | --- | --- |
-| <span id="t05"></span>T05 — Gestão e Transparência de Projetos | <span id="ep10"></span>EP10 — Gestão de projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US25](../user-stories/fora-do-mvp.md) → RF01; [US26](../user-stories/fora-do-mvp.md) → RF02; [US27](../user-stories/fora-do-mvp.md) → RF03 |
-| T05 | <span id="ep11"></span>EP11 — Transparência e impacto dos projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US29](../user-stories/fora-do-mvp.md) → RF04 |
-| T03 — Voluntariado | <span id="ep12"></span>EP12 — Gestão de acesso administrativo | [CP4](../documento-visao/2_solucao.md#cp4) | [US32](../user-stories/fora-do-mvp.md) → [RF20](../documento-visao/8_requisitos.md#rf20) |
-| <span id="t06"></span>T06 — Notificações e Engajamento | <span id="ep13"></span>EP13 — Preferências de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US34](../user-stories/fora-do-mvp.md) → RF30 |
-| T06 | <span id="ep14"></span>EP14 — Gestão e monitoramento de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US35](../user-stories/fora-do-mvp.md) → RF31; [US36](../user-stories/fora-do-mvp.md) → RF32 |
+| <span id="t05"></span>T05 — Gestão e Transparência de Projetos | <span id="ep10"></span>EP10 — Gestão de projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US25](#mapa-interativo) → RF01; [US26](#mapa-interativo) → RF02; [US27](#mapa-interativo) → RF03 |
+| T05 | <span id="ep11"></span>EP11 — Transparência e impacto dos projetos | [CP1](../documento-visao/2_solucao.md#cp1) | [US29](#mapa-interativo) → RF04 |
+| T03 — Voluntariado | <span id="ep12"></span>EP12 — Gestão de acesso administrativo | [CP4](../documento-visao/2_solucao.md#cp4) | [US32](#mapa-interativo) → [RF20](../documento-visao/8_requisitos.md#rf20) |
+| <span id="t06"></span>T06 — Notificações e Engajamento | <span id="ep13"></span>EP13 — Preferências de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US34](#mapa-interativo) → RF30 |
+| T06 | <span id="ep14"></span>EP14 — Gestão e monitoramento de notificações | [CP5](../documento-visao/2_solucao.md#cp5) | [US35](#mapa-interativo) → RF31; [US36](#mapa-interativo) → RF32 |

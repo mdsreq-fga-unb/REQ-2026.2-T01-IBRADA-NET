@@ -79,3 +79,19 @@ A Unidade 2 representou um momento de diálogo, evolução e compromisso, na qua
 - Causa e Consequências: Os protótipos iniciais não representavam adequadamente o design visual do site, o que tornou o fluxo de atividades difícil de compreender e prejudicou o entendimento por parte do cliente.
 - Mudanças Adotadas: Foram realizados protótipos de média fidelidade para melhor visualização.
 - Evidência: Reuniões com o cliente da unidade 3.
+
+## 11.4 Unidade 4
+
+### Limitação de Tempo para Validação
+
+- Dificuldade encontrada: Validar implementações com a disponibilidade limitante do cliente
+- Causa e Consequências: Como esta unidade é extremamente curta, houve apenas uma oportunidade de reunião com o cliente para validar implementação. Devido as dificuldades de integração que a equipe teve e o horário limitante que o cliente tem disponível para video-chamada, não foi possível validar todas as implementações em uma reunião.
+- Mudanças Adotadas: Reunião assíncrona de validação com o cliente. Foi realizado videos de demonstração das funcionalidades e enviado um formulário para validação.
+- Evidência: Explicação na [Ata 29/11](../atas-reuniao/unidade-3/29-11.md).
+
+### Finalização do Projeto
+
+- Dificuldade encontrada: Finalizar as ultimas funcionalidade pendentes e fazer o deploy inicial do produto.
+- Causa e Consequências: O tempo limitante e inexperiência da equipe nas ferramentas utilizadas dificultou em entregar o produto em produção no tempo planejado. Foi planejado utilizar a mesma hospedagem do site atual da instituição, mas não foi possível devido aos seus baixos recursos.
+- Mundaças Adotadas: Hospedagem em um serviço gratuito até que a instituição consiga contratar algum serviço de hospedagem adequada, trabalho de implementação e pares.
+- Evidências: Pull request durante unidade 4, [Ata 29/11](../atas-reuniao/unidade-3/29-11.md) e a entrega do produto em um site.
