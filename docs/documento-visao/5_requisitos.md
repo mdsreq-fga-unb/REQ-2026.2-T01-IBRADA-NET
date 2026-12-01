@@ -38,13 +38,15 @@
 === "Análise e Consenso: "
     Análise e Consenso feita de forma constante por meio de reuniões de negociação e alinhamento com os representantes do IBRADA (stakeholders) para avaliar quais funcionalidades farão parte do prótotipo trabalhado. 
     - **Checklists de Qualidade de Requisitos:** Listas de controle técnico aplicadas internamente para inspecionar clareza, testabilidade, verificabilidade etc. dos requisitos levantados durante o planejamento.
+    - **Priorização MoSCoW:** Técnica primária para classificar os requisitos em Must, Should, Could, Won't Have, garantindo um rápido consenso com o IBRADA sobre o que é essencial para compor o portal nas primeiras iterações.
+    - **Matriz de Priorização 2x2 (Valor de Negócio vs. Esforço Técnico):** Plotagem gráfica para visualização das funcionalidades, permitindo identificar as candidatas ideais para cada incremento de entrega.
 
 
 === "Representação de Requisitos:"
     - **Mockups e Protótipos de Baixa Fidelidade:** Esboços visuais e wireframes de telas para materialização de soluções estéticas e dinâmicas de interface. Essas técnicas e ferramentas permitem o uso de documentação simplificada e direta, trazendo mais eficiência ao desenvolvimento e ao processo de validação com os representantes do IBRADA (stakeholders).
 
 === "Verificação e Validação de Requisitos:"
-    - **Oficinas de [Validação Baseadas em Protótipos](../evidencias/oficina-validação.md) (Prototype Walkthroughs):** Sessões de navegação assistida e walkthroughs onde apresentamos o design das soluções interativas diretamente aos representantes do IBRADA para obtenção de feedback imediato.
+    - **Oficinas de [Validação Baseadas em Protótipos](../evidencias/oficina-validacao.md) (Prototype Walkthroughs):** Sessões de navegação assistida e walkthroughs onde apresentamos o design das soluções interativas diretamente aos representantes do IBRADA para obtenção de feedback imediato.
 
 
 === "Organização e Atualização de Requisitos:"
@@ -55,13 +57,14 @@
 
 === "Elicitação e Descoberta:"
     - **Retorno de testes, integrações e cliente:** qualquer comportamento não previsto será registrado em uma Issue ou ata, com evidência, origem e requisito afetado.
+    - "**Testes Exploratórios:** Investigação prática direcionada no código e no fluxo de execução da aplicação, focada em alguma funcionalidade, para descobrir potenciais bugs, desvendar contratos de APIs de terceiros etc.
 
 === "Análise e Consenso:"
     - **Análise de impacto:** a equipe classificará o achado como requisito novo, alteração, defeito ou esclarecimento e avaliará impacto em escopo, dependências, segurança e esforço.
     - **Decisão registrada:** aceitar, rejeitar ou postergar será decidido pela equipe e, quando envolver escopo, prioridade ou regra de negócio, validado pelo representante autorizado do IBRADA. A decisão, justificativa, responsável e data ficarão registrados.
 
 === "Declaração de Requisitos:"
-    - **Atualização dos artefatos:** achados aceitos serão descritos como RF, RNF, RN, história ou critério de aceitação e refletidos no catálogo, backlog, matriz de rastreabilidade e história afetada antes da implementação.
+    - **Atualização dos artefatos:** achados aceitos serão descritos como RNF, RN, história de usuário ou critério de aceitação. A mudança é formalizada e refletida no catálogo, backlog, matriz de rastreabilidade e história afetada antes da implementação.
 
 === "Verificação e Validação de Requisitos:"
     - **Checklists de Qualidade de Requisitos:** Listas de controle técnico aplicadas internamente para inspecionar clareza, testabilidade, completude técnica, verificabilidade e ausência de acoplamento com soluções específicas de design.
@@ -135,7 +138,7 @@
     <tr>
       <td>Análise e Consenso</td>
       <td>Priorização de requisitos</td>
-      <td>Checklists de Qualidade de Requisitos + matriz de decisão de prioridade</td>
+      <td>Checklists de Qualidade de Requisitos, matriz de priorização e priorização MoSCoW </td>
       <td>Inspeção da qualidade e registro da prioridade com valor, esforço, dependências, justificativa, responsável e aprovação do cliente quando aplicável.</td>
     </tr>
     <tr>
@@ -202,3 +205,20 @@
 </table>
 
 *Tabela 5: Atividades em cada fase do RAD*
+
+## 5.3 Resultados das técnicas aplicadas
+
+A tabela relaciona cada técnica ao objeto analisado, aos achados e às decisões ou alterações que dela resultaram. Uma mesma reunião pode apoiar mais de uma técnica. As alterações de requisitos decorrentes estão registradas no [processo de atualização](../planejamento/atualizacao.md).
+
+| Técnica | Objeto analisado | Achados | Decisões e alterações | Registro |
+| :--- | :--- | :--- | :--- | :--- |
+| Entrevistas e reuniões | Contexto, dores e expectativas do IBRADA | Site com informações dispersas; dificuldade de captar voluntários, recursos e clientes; tempo perdido com explicações manuais repetitivas | Características de produto CP1 a CP6 ([seção 2.3](2_solucao.md#23-caracteristicas-de-produto-mapeadas-com-os-objetivos-especificos-do-produto)) | Atas de [24/08](../atas-reuniao/unidade-1/24-08.md) e [06/09](../atas-reuniao/unidade-1/06-09.md) |
+| Reuniões de validação de funcionalidades | Características de produto e requisitos funcionais derivados | Ajustes e novas necessidades nas funcionalidades propostas | Catálogo de requisitos funcionais ([seção 8](8_requisitos.md)) | Atas de [21/09](../atas-reuniao/unidade-2/21-09.md) e [28/09](../atas-reuniao/unidade-2/28-09.md) |
+| Priorização MoSCoW e matriz de valor × esforço | Requisitos funcionais | Necessidade de considerar a frequência de uso no valor de negócio | Recorte do MVP; edição de pacotes, gestão de projetos e notificações fora do MVP; "pacote" no lugar de "experiência"; RNF06 e RNF10 fora do MVP | Atas de [04/10](../atas-reuniao/unidade-2/04-10.md) e [11/10](../atas-reuniao/unidade-2/11-10.md); [seção 10.2](10_backlog.md#102-priorizacao-do-backlog-e-mvp) |
+| Análise de domínio | Seleção de voluntários, reserva, pagamento e atendimento | Seleção depende de avaliação humana; risco de overbooking; necessidade de gateway externo | Funil automático com avaliação manual ([RN04](8_requisitos.md#rn04)); reserva com transação ACID e retenção de 30 minutos; pagamento pelo PagSeguro ([RN03](8_requisitos.md#rn03)); atendimento pelo WhatsApp ([RN01](8_requisitos.md#rn01)) | [Análise de domínio](../evidencias/analise-dominio.md) |
+| Oficinas de validação com protótipos | Protótipos de baixa e média fidelidade dos fluxos do MVP | Identidade visual divergente; venda paralela no Supertur com risco de overbooking; necessidade de uma conta para comprar e se voluntariar | Vermelho institucional e logomarca; Supertur apenas como vitrine; cadastro único com perfil complementar de voluntário; edição de pacotes e contas de gestor tratadas por procedimento provisório | Atas de [01/11](../atas-reuniao/unidade-3/01-11.md) e [08/11](../atas-reuniao/unidade-3/08-11.md); [oficinas](../evidencias/oficina-validacao.md) |
+| Validação de funcionalidades implementadas | Funcionalidades integradas em demonstração ao cliente | Mensagens de sucesso ausentes; vaga pausada exibida de forma diferente do critério; descrição ausente no compartilhamento; erro na revisão da reserva | Ajuste do critério da US14; pendências registradas por história; status por história nas páginas dos incrementos | Atas de [15/11](../atas-reuniao/unidade-3/15-11.md), [22/11](../atas-reuniao/unidade-3/22-11.md) e [29/11](../atas-reuniao/unidade-3/29-11.md) |
+| Checklists de qualidade (DoR e DoD) | Histórias selecionadas para cada incremento | Estimativas sem registro; critérios sem caixa marcada; validações sem ata | Registro de DoR e DoD por história e exceções ao DoD | Páginas dos incrementos [2](../evidencias/ciclos/ciclo2.md), [3](../evidencias/ciclos/ciclo3.md) e [4](../evidencias/ciclos/ciclo4.md) |
+| Atualização e auditoria de artefatos | Mapa de rastreabilidade, issues, histórias e catálogos | Numeração antiga de regras; critérios divergentes entre mapa e issues; uso de "experiência" | Vínculos de RN corrigidos; critérios sincronizados; nomenclatura atualizada | [Processo de atualização](../planejamento/atualizacao.md#auditoria-por-ciclo) |
+| Brainstorming | Soluções para divulgação e captação | Não há registro próprio dos resultados | Registro não localizado; a técnica deve passar a ter seus resultados anotados em ata ou na página do incremento | — |
+

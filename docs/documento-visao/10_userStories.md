@@ -1,5 +1,8 @@
 # User Stories do Produto
 
+!!! warning "Registro histórico"
+    Esta página preserva a versão anterior das histórias. A versão vigente dos critérios de aceitação e dos vínculos está no [mapa de rastreabilidade](../planejamento/rastreabilidade.md#mapa-interativo), conforme a [estratégia de atualização](../planejamento/atualizacao.md).
+
 Este documento apresenta as histórias de usuário do produto, distinguindo as histórias selecionadas para o MVP daquelas planejadas para entregas posteriores. Cada história possui identificação própria, requisito funcional de origem, nome, tema e épico relacionados, além de espaços destinados aos critérios de aceitação e à verificação da Definition of Ready (DoR).
 
 As histórias são declaradas preferencialmente no formato:
@@ -24,7 +27,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF05 |
+| Requisito de origem | [RF05](8_requisitos.md#rf05) |
 | Tema | T01 — Atendimento e Triagem |
 | Épico | EP01 — Triagem e direcionamento |
 
@@ -34,10 +37,10 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] Sem exigir cadastro, a primeira etapa deve apresentar a pergunta “Quem é você?” e as opções do protótipo: participar de trilhas/ecoturismo comunitário, ser voluntário, propor parceria ou apoio como organização, buscar apoio técnico/regularização fundiária como agricultor ou comunidade, e outras dúvidas institucionais.
-- [ ] O visitante deve conseguir avançar pelo formulário respondendo às perguntas obrigatórias; ao concluir, o sistema deve armazenar as respostas enviadas.
-- [ ] Após o envio, o sistema deve encaminhar a solicitação conforme [RN01](8_requisitos.md#rn01) e [RN02](8_requisitos.md#rn02): abrir o WhatsApp do IBRADA com mensagem pré-configurada ou encaminhar a solicitação ao departamento pertinente.
-- [ ] Se uma resposta obrigatória estiver ausente, o sistema deve impedir o envio e identificar a pergunta pendente; se o armazenamento ou encaminhamento falhar, deve informar que a triagem não foi concluída.
+- [ ] O sistema deve apresentar um formulário de triagem guiado, com campos simplificados, que possa ser concluído sem cadastro.
+- [ ] O sistema deve identificar o tipo de solicitação e o perfil do visitante a partir das respostas e armazenar os dados informados.
+- [ ] Após o envio, o sistema deve encaminhar o visitante ao WhatsApp do IBRADA, com mensagem pré-configurada correspondente às respostas e direcionamento ao departamento pertinente, conforme [RN01](8_requisitos.md#rn01).
+- [ ] O sistema deve retornar uma mensagem de erro caso a triagem não possa ser concluída ou algum campo obrigatório não seja preenchido.
 
 ### DoR da história
 
@@ -49,7 +52,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF06 |
+| Requisito de origem | [RF06](8_requisitos.md#rf06) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP02 — Descoberta de experiências e pacotes |
 
@@ -59,7 +62,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve exibir uma lista das experiências de ecoturismo com nome, descrição, data, vagas disponíveis e valor.
+- [ ] O sistema deve exibir uma lista dos pacotes de ecoturismo com nome, descrição, data, vagas disponíveis e valor.
 - [ ] Experiências sem vagas ou indisponíveis devem ser sinalizadas na listagem.
 - [ ] Ao selecionar uma experiência, o visitante deve ser direcionado à página de detalhes da mesma experiência (US03).
 - [ ] Se não houver experiências cadastradas, o catálogo deve exibir um estado vazio e não apresentar itens selecionáveis.
@@ -75,13 +78,13 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF07 |
+| Requisito de origem | [RF07](8_requisitos.md#rf07) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP02 — Descoberta de experiências e pacotes |
 
 **História de usuário**
 
-> Como visitante, quero visualizar as informações detalhadas de um pacote de ecoturismo selecionado, para planejar minha participação com precisão.
+> Como visitante, quero visualizar as informações detalhadas de um pacote de ecoturismo selecionado, para planejar minha participação com precisão e poder compartilha-lá.
 
 ### Critérios de aceitação
 
@@ -99,7 +102,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF08 |
+| Requisito de origem | [RF08](8_requisitos.md#rf08) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP03 — Conta do cliente |
 
@@ -125,7 +128,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF09 |
+| Requisito de origem | [RF09](8_requisitos.md#rf09) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP03 — Conta do cliente |
 
@@ -138,6 +141,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 - [ ] O sistema deve verificar se os dados preenchidos obedecem às regras de seu campo antes do salvamento.
 - [ ] O sistema deve retornar uma mensagem de erro caso a edição não seja concluída e uma mensagem de sucesso caso os dados sejam salvos.
 
+<!--
 ### DoR da história
 
 - [ ] Atende integralmente à DoR da Seção 9.1 e ao checklist definido no início deste documento.
@@ -148,19 +152,19 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF10 |
+| Requisito de origem | [RF10](8_requisitos.md#rf10) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP03 — Conta do cliente |
 
 **História de usuário**
 
-> Como cliente, quero autenticar-me no sistema informando minhas credenciais, para acessar minha conta de forma segura e utilizar as funcionalidades de compra de pacotes de ecoturismo.
+> Como usuário com conta cadastrada (cliente ou voluntário), quero autenticar-me no sistema informando minhas credenciais na conta única, para acessar com segurança minha área logada e utilizar as funcionalidades de ecoturismo e voluntariado.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.
-- [ ] Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.
-- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial.
+- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (`RN02`, usando o mesmo fluxo de login de `US17`).
+- [ ] Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro ("Credenciais inválidas"), sem informar qual dado está incorreto.
+- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (`next`, como reserva ou oportunidade).
 
 ### DoR da história
 
@@ -172,19 +176,18 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF11 |
+| Requisito de origem | [RF11](8_requisitos.md#rf11) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP03 — Conta do cliente |
 
 **História de usuário**
 
-> Como cliente, quero encerrar minha sessão ativa no sistema, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.
+> Como usuário autenticado (cliente ou voluntário), quero encerrar minha sessão ativa na conta única, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.
-- [ ] Se o usuário cancelar a confirmação, a sessão deve permanecer ativa.
-- [ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.
+- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (`Minha Conta`).
+- [ ] Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT *stateless*) e retornar para a página inicial ou página de login.
 - [ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.
 
 ### DoR da história
@@ -197,7 +200,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF12 |
+| Requisito de origem | [RF12](8_requisitos.md#rf12) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP04 — Reserva e pagamento |
 
@@ -222,7 +225,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF13 |
+| Requisito de origem | [RF13](8_requisitos.md#rf13) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP04 — Reserva e pagamento |
 
@@ -247,7 +250,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF14 |
+| Requisito de origem | [RF14](8_requisitos.md#rf14) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP04 — Reserva e pagamento |
 
@@ -260,9 +263,8 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 - [ ] O sistema deve encaminhar o cliente ao gateway de pagamento externo para realizar o pagamento da reserva.
 - [ ] O sistema deve exibir o status do pagamento retornado pelo gateway (aprovado, pendente ou recusado).
 - [ ] Caso o pagamento seja aprovado, o sistema deve confirmar a reserva e disponibilizar o comprovante da transação.
-- [ ] Caso o pagamento esteja pendente, o sistema deve exibir esse status e não apresentar a reserva como confirmada até receber a confirmação do provedor.
-- [ ] Caso o pagamento seja recusado ou ocorra uma falha, o sistema não deve confirmar a reserva e deve informar que o pagamento não foi concluído.
-- [ ] Notificações repetidas do provedor não devem duplicar a atualização do pagamento ou da reserva, conforme [RNF05](8_requisitos.md#rnf05).
+- [ ] Caso o pagamento falhe ou seja recusado, o sistema não deve confirmar a vaga e deve retornar uma mensagem de erro.
+- [ ] O sistema deve atualizar a reserva correspondente ao receber a notificação de pagamento do provedor e impedir que notificações repetidas sejam processadas em duplicidade, conforme [RNF05](8_requisitos.md#rnf05).
 
 ### DoR da história
 
@@ -270,17 +272,17 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ---
 
-## US11 — Cadastrar experiência de ecoturismo
+## US11 — Cadastrar pacote de ecoturismo
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF15 |
+| Requisito de origem | [RF15](8_requisitos.md#rf15) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP05 — Gestão de experiências e pacotes |
 
 **História de usuário**
 
-> Como gestor do IBRADA, quero cadastrar novas experiências de ecoturismo, informando seus roteiros, datas, valores e disponibilidade, para oferecê-las aos clientes interessados.
+> Como gestor do IBRADA, quero cadastrar novos pacotes de ecoturismo, informando seus roteiros, datas, valores e disponibilidade, para oferecê-los aos clientes interessados.
 
 ### Critérios de aceitação
 
@@ -299,7 +301,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF17 |
+| Requisito de origem | [RF17](8_requisitos.md#rf17) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP05 — Gestão de experiências e pacotes |
 
@@ -323,7 +325,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF18 |
+| Requisito de origem | [RF18](8_requisitos.md#rf18) |
 | Tema | T03 — Voluntariado |
 | Épico | EP08 — Gestão de oportunidades e candidatos |
 
@@ -334,7 +336,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve verificar o preenchimento dos campos obrigatórios da oportunidade (habilidades requeridas, duração, disponibilidade e projeto associado).
-- [ ] O sistema deve permitir que o gestor selecione, no cadastro, os critérios usados para filtrar os candidatos no funil.
+- [ ] O gestor deve poder configurar os critérios opcionais de triagem da oportunidade: experiência na área, escolaridade mínima e habilidades exigidas ([RN04](8_requisitos.md#rn04)).
 - [ ] O cadastro de oportunidades deve ser permitido apenas ao gestor autenticado.
 - [ ] O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva.
 
@@ -348,7 +350,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF22 |
+| Requisito de origem | [RF22](8_requisitos.md#rf22) |
 | Tema | T03 — Voluntariado |
 | Épico | EP07 — Descoberta e candidatura |
 
@@ -372,22 +374,22 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF23 |
+| Requisito de origem | [RF23](8_requisitos.md#rf23) |
 | Tema | T03 — Voluntariado |
 | Épico | EP06 — Conta e perfil do voluntário |
 
 **História de usuário**
 
-> Como interessado em atuar como voluntário, quero criar um perfil informando minhas habilidades, experiências, áreas de interesse e disponibilidade, para apresentar ao IBRADA como posso contribuir com seus projetos.
+> Como interessado em atuar como voluntário (com conta de cliente já autenticada ou realizando meu cadastro único), quero criar o perfil complementar de voluntário informando escolaridade, apresentação e áreas de interesse, para apresentar ao IBRADA como posso contribuir com seus projetos.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve verificar o preenchimento dos campos obrigatórios.
-- [ ] A senha do cadastro deve ter no mínimo 8 caracteres, contendo um caractere maiúsculo, um número e um caractere especial.
-- [ ] O sistema deve verificar se o email já foi registrado.
-- [ ] O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.
-- [ ] Durante o cadastro, o sistema deve permitir se cadastrar como voluntário e registrar habilidades e interesses do usuário.
-- [ ] Caso o usuário já possua um login salvo de um acesso anterior, o sistema deve autenticá-lo automaticamente ao concluir o perfil de voluntário e direcioná-lo à página principal; caso contrário, deve direcioná-lo à página de login, como no cadastro de cliente (US04).
+- [ ] **Jornada do cliente já autenticado:** quem já possui conta única (`CLIENTE`) deve poder criar apenas o perfil complementar de voluntário na mesma conta em `Minha Conta` (`#perfil-voluntario`), sem novo cadastro de conta, senha, e-mail único ou aceite inicial de criação de conta; caso já possua perfil de voluntário, o sistema deve impedir criação duplicada e exibir o perfil existente.
+- [ ] **Dados e validações do perfil de voluntário:** no perfil complementar, `nível de escolaridade`, `situação da formação` e `apresentação, experiências e disponibilidade` são obrigatórios; `áreas de interesse` (palavras-chave/categorias) e `outras habilidades` são opcionais.
+- [ ] **Jornada da pessoa sem conta:** durante o cadastro único (`US04`/`US23`), o visitante pode marcar a opção de cadastrar-se também como voluntário, aplicando-se as validações da conta (`nome`, `e-mail` único, `telefone`, `data de nascimento`, `cidade`, `estado`, `senha` forte com hash e aceite LGPD) em conjunto com os dados do perfil de voluntário.
+- [ ] **Validação e retorno de erro:** o sistema deve verificar os campos obrigatórios do perfil e retornar mensagem de erro caso a criação não seja concluída com sucesso.
+- [ ] **Sessão após concluir o perfil:** quando o perfil complementar é criado por cliente já autenticado em `Minha Conta`, a sessão ativa é atualizada com o novo token/papel sem exigir novo login; quando o cadastro único com opção de voluntário é concluído por pessoa sem conta no formulário público, o usuário é direcionado à página de login (`/login`), sem autenticação automática.
+- [ ] **Retorno à oportunidade durante a candidatura:** quando a criação do perfil complementar for iniciada a partir de uma oportunidade por usuário autenticado (`US16`), o sistema deve retornar automaticamente à página da oportunidade após salvar o perfil em `Minha Conta`.
 
 ### DoR da história
 
@@ -399,7 +401,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF25 |
+| Requisito de origem | [RF25](8_requisitos.md#rf25) |
 | Tema | T03 — Voluntariado |
 | Épico | EP07 — Descoberta e candidatura |
 
@@ -424,19 +426,19 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF26 |
+| Requisito de origem | [RF26](8_requisitos.md#rf26) |
 | Tema | T03 — Voluntariado |
 | Épico | EP06 — Conta e perfil do voluntário |
 
 **História de usuário**
 
-> Como voluntário cadastrado, quero autenticar-me com minhas credenciais, para acessar com segurança meu perfil e as funcionalidades destinadas aos voluntários.
+> Como usuário com conta cadastrada e perfil de voluntário, quero autenticar-me com minhas credenciais na conta única, para acessar com segurança meu perfil e as funcionalidades destinadas aos voluntários.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.
-- [ ] Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.
-- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial.
+- [ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (`RN02`, usando o mesmo fluxo de login de `US06`).
+- [ ] Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro ("Credenciais inválidas"), sem informar qual dado está incorreto.
+- [ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta, restringindo rotas administrativas a `GESTOR` conforme `RNF04`) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (`next`, como oportunidade de voluntariado).
 
 ### DoR da história
 
@@ -448,7 +450,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF28 |
+| Requisito de origem | [RF28](8_requisitos.md#rf28) |
 | Tema | T03 — Voluntariado |
 | Épico | EP08 — Gestão de oportunidades e candidatos |
 
@@ -459,8 +461,8 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] O sistema deve exibir ao gestor os candidatos de uma oportunidade agrupados por etapa do funil.
-- [ ] O sistema deve filtrar os candidatos aptos de acordo com os critérios definidos no cadastro da oportunidade, conforme [RN05](8_requisitos.md#rn05).
-- [ ] Cada candidato deve exibir as habilidades, experiências e disponibilidade informadas em seu perfil.
+- [ ] O sistema deve avaliar automaticamente os critérios da oportunidade e exibir o resultado em **Vaga e Triagem** para apoiar a análise do gestor; candidaturas que não atendem aos critérios permanecem visíveis na etapa atual, com os motivos disponíveis ao gestor ([RN04](8_requisitos.md#rn04)).
+- [ ] Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.
 - [ ] O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.
 - [ ] Se ainda não houver candidaturas para a oportunidade, o sistema deve exibir uma lista vazia com essa informação.
 
@@ -474,7 +476,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF33 |
+| Requisito de origem | [RF33](8_requisitos.md#rf33) |
 | Tema | T04 — Parcerias Institucionais |
 | Épico | EP09 — Solicitação e análise de parcerias |
 
@@ -499,7 +501,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF34 |
+| Requisito de origem | [RF34](8_requisitos.md#rf34) |
 | Tema | T04 — Parcerias Institucionais |
 | Épico | EP09 — Solicitação e análise de parcerias |
 
@@ -523,7 +525,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF21 |
+| Requisito de origem | [RF21](8_requisitos.md#rf21) |
 | Tema | T03 — Voluntariado |
 | Épico | EP07 — Descoberta e candidatura |
 
@@ -548,19 +550,18 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF27 |
+| Requisito de origem | [RF27](8_requisitos.md#rf27) |
 | Tema | T03 — Voluntariado |
 | Épico | EP06 — Conta e perfil do voluntário |
 
 **História de usuário**
 
-> Como voluntário autenticado, quero encerrar minha sessão, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.
+> Como usuário autenticado com perfil de voluntário, quero encerrar minha sessão ativa na conta única, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.
 
 ### Critérios de aceitação
 
-- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.
-- [ ] Se o usuário cancelar a confirmação, a sessão deve permanecer ativa.
-- [ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.
+- [ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (`Minha Conta`).
+- [ ] Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT *stateless*) e retornar para a página inicial ou página de login.
 - [ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.
 
 ### DoR da história
@@ -573,7 +574,7 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF29 |
+| Requisito de origem | [RF29](8_requisitos.md#rf29) |
 | Temas | T02 — Ecoturismo e Reservas; T03 — Voluntariado |
 | Épicos | EP03 — Conta do cliente; EP06 — Conta e perfil do voluntário |
 
@@ -584,8 +585,8 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 ### Critérios de aceitação
 
 - [ ] Durante o cadastro, o sistema deve exibir uma opção para ver os termos de uso de dados pessoais.
-- [ ] O usuário deve aceitar explicitamente o termo durante o cadastro; o sistema deve registrar a data, a hora e a versão aceita, conforme [RF29](8_requisitos.md#rf29).
-- [ ] Se o usuário não aceitar o termo, o sistema deve bloquear o cadastro e não registrar um consentimento.
+- [ ] O sistema deve permitir que o usuário aceite explicitamente os termos de uso de dados pessoais durante o cadastro e registrar data, hora e versão do termo aceito, conforme [RF29](8_requisitos.md#rf29).
+- [ ] O sistema deve bloquear o cadastro de uma nova conta caso os termos de uso de dados pessoais não sejam aceitos.
 
 ### DoR da história
 
@@ -593,17 +594,17 @@ Os critérios de cada história estão na seção da própria história, abaixo,
 
 ---
 
-## US24 — Compartilhar experiência de ecoturismo
+## US24 — Compartilhar pacote de ecoturismo
 
 | Campo | Relação |
 | --- | --- |
-| Requisito de origem | RF36 |
+| Requisito de origem | [RF36](8_requisitos.md#rf36) |
 | Tema | T02 — Ecoturismo e Reservas |
 | Épico | EP02 — Descoberta de experiências e pacotes |
 
 **História de usuário**
 
-> Como visitante, quero compartilhar uma experiência de ecoturismo, para apresentá-la a outras pessoas interessadas.
+> Como visitante, quero compartilhar um pacote de ecoturismo, para apresentá-lo a outras pessoas interessadas.
 
 ### Critérios de aceitação
 

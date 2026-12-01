@@ -17,6 +17,61 @@ import {
 
 const MAX_SLUG_ATTEMPTS = 5;
 
+// Fotos e vídeos vêm junto do pacote, na ordem da galeria (a primeira foto é a capa).
+const INCLUDE_MIDIAS = { midias: { orderBy: { ordem: 'asc' as const } } };
+
+type MidiaRow = { tipo: string; url: string };
+
+// Separa as mídias do banco em listas de URLs de fotos e de vídeos.
+function separarMidias(midias?: MidiaRow[] | null) {
+  const lista = midias ?? [];
+  return {
+    photos: lista.filter((m) => m.tipo === 'FOTO').map((m) => m.url),
+    videos: lista.filter((m) => m.tipo === 'VIDEO').map((m) => m.url),
+  };
+}
+
+type Lista = unknown;
+
+function comoLista(valor: Lista): string[] {
+  return Array.isArray(valor) ? valor.filter((v): v is string => typeof v === 'string') : [];
+}
+
+type DadosReais = {
+  location: string | null;
+  community: string | null;
+  biome: string | null;
+  difficulty: string | null;
+  meetingPoint: string | null;
+  meetingTime: string | null;
+  includedItems: unknown;
+  rules: unknown;
+  clothingTips: unknown;
+  communityImpact: string | null;
+  guideName: string | null;
+  guideRole: string | null;
+  maxPerBooking: number;
+};
+
+// Informações reais do pacote (US02/US03), sem valores inventados: o que não foi cadastrado vai vazio.
+function dadosReais(exp: DadosReais) {
+  return {
+    location: exp.location,
+    community: exp.community,
+    biome: exp.biome,
+    difficulty: exp.difficulty,
+    meetingPoint: exp.meetingPoint,
+    meetingTime: exp.meetingTime,
+    includedItems: comoLista(exp.includedItems),
+    rules: comoLista(exp.rules),
+    clothingTips: comoLista(exp.clothingTips),
+    communityImpact: exp.communityImpact,
+    guideName: exp.guideName,
+    guideRole: exp.guideRole,
+    maxPerBooking: exp.maxPerBooking,
+  };
+}
+
 // P2002 = violação de restrição única no Prisma.
 function isUniqueViolation(error: unknown): boolean {
   return typeof error === 'object' && error !== null && (error as { code?: string }).code === 'P2002';
@@ -29,17 +84,18 @@ export class ExperienciasService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * US02: Lista pública de experiências de ecoturismo no catálogo.
-   * Calcula as vagas disponíveis (availableSeats = capacity até o ciclo 9),
+   * US02: Lista pública de pacotes de ecoturismo no catálogo.
+   * Expõe as vagas disponíveis atuais (availableSeats),
    * sinaliza se está indisponível ou sem vagas e formata o preço com precisão monetária.
    */
   async findAllPublic() {
     const experiencias = await this.prisma.experiencia.findMany({
       orderBy: { startsAt: 'asc' },
+      include: INCLUDE_MIDIAS,
     });
 
     return experiencias.map((exp) => {
-      const availableSeats = exp.capacity;
+      const availableSeats = Math.max(0, exp.availableSeats);
       const isSoldOut = availableSeats <= 0;
       const priceDecimal = exp.price.toString();
       const priceCents = decimalStringToCents(priceDecimal);
@@ -61,10 +117,28 @@ export class ExperienciasService {
         availableSeats,
         isAvailable: exp.isAvailable,
         isSoldOut,
+        ...dadosReais(exp),
+        ...separarMidias(exp.midias),
         createdAt: exp.createdAt,
         updatedAt: exp.updatedAt,
       };
     });
+  }
+
+  /**
+   * US11/US12: lista do gestor. Igual ao catálogo, mais o gestor que cadastrou o pacote
+   * (nome e id). Essa informação nunca vai para a rota pública.
+   */
+  async findAllGestor() {
+    const [lista, autores] = await Promise.all([
+      this.findAllPublic(),
+      this.prisma.experiencia.findMany({
+        select: { id: true, createdBy: { select: { id: true, name: true } } },
+      }),
+    ]);
+    const porId = new Map(autores.map((a) => [a.id, a.createdBy]));
+
+    return lista.map((exp) => ({ ...exp, createdBy: porId.get(exp.id) ?? null }));
   }
 
   /**
@@ -74,13 +148,14 @@ export class ExperienciasService {
   async findBySlug(slug: string) {
     const exp = await this.prisma.experiencia.findUnique({
       where: { slug },
+      include: INCLUDE_MIDIAS,
     });
 
     if (!exp) {
-      throw new NotFoundException(`Experiência com o slug '${slug}' não encontrada.`);
+      throw new NotFoundException(`Pacote com o slug '${slug}' não encontrado.`);
     }
 
-    const availableSeats = exp.capacity;
+    const availableSeats = Math.max(0, exp.availableSeats);
     const isSoldOut = availableSeats <= 0;
     const priceDecimal = exp.price.toString();
     const priceCents = decimalStringToCents(priceDecimal);
@@ -102,17 +177,19 @@ export class ExperienciasService {
       availableSeats,
       isAvailable: exp.isAvailable,
       isSoldOut,
+      ...dadosReais(exp),
+      ...separarMidias(exp.midias),
       createdAt: exp.createdAt,
       updatedAt: exp.updatedAt,
     };
   }
 
   /**
-   * US11: Cadastro de nova experiência de ecoturismo por gestor.
+   * US11: Cadastro de nova pacote de ecoturismo por gestor.
    * Valida regras de negócio: startsAt < endsAt, capacity > 0,
    * converte o preço com precisão decimal exata e gera slug único.
    */
-  async create(dto: CreateExperienciaDto) {
+  async create(dto: CreateExperienciaDto, createdById?: string) {
     const startsAt = new Date(dto.startsAt);
     const endsAt = new Date(dto.endsAt);
 
@@ -149,8 +226,30 @@ export class ExperienciasService {
             startsAt,
             endsAt,
             capacity: dto.capacity,
+            availableSeats: dto.capacity,
             isAvailable: dto.isAvailable,
+            location: dto.location,
+            community: dto.community?.trim() || null,
+            biome: dto.biome,
+            difficulty: dto.difficulty,
+            meetingPoint: dto.meetingPoint,
+            meetingTime: dto.meetingTime,
+            includedItems: dto.includedItems,
+            rules: dto.rules ?? [],
+            clothingTips: dto.clothingTips ?? [],
+            communityImpact: dto.communityImpact?.trim() || null,
+            guideName: dto.guideName?.trim() || null,
+            guideRole: dto.guideRole?.trim() || null,
+            maxPerBooking: dto.maxPerBooking ?? 6,
+            createdById: createdById ?? null,
+            midias: {
+              create: [
+                ...dto.photos.map((url, i) => ({ tipo: 'FOTO' as const, url, ordem: i })),
+                ...(dto.videos ?? []).map((url, i) => ({ tipo: 'VIDEO' as const, url, ordem: i })),
+              ],
+            },
           },
+          include: INCLUDE_MIDIAS,
         });
         break;
       } catch (error) {
@@ -163,25 +262,29 @@ export class ExperienciasService {
     }
 
     if (!created) {
-      throw new ConflictException('Não foi possível gerar um slug único para a experiência.');
+      throw new ConflictException('Não foi possível gerar um slug único para o pacote.');
     }
 
     const priceDecimal = created.price.toString();
     const priceCents = decimalStringToCents(priceDecimal);
     const priceFormatted = centsToFormattedBrl(priceCents);
 
-    this.logger.log(`Nova experiência criada com sucesso: ${created.title} (slug: ${created.slug})`);
+    this.logger.log(`Novo pacote criado com sucesso: ${created.title} (slug: ${created.slug})`);
+
+    const { midias, ...createdSemMidias } = created;
 
     return {
-      message: 'Experiência cadastrada com sucesso!',
+      message: 'Pacote cadastrado com sucesso!',
       data: {
-        ...created,
+        ...createdSemMidias,
+        ...dadosReais(created),
+        ...separarMidias(midias),
         price: Number(created.price),
         priceDecimal,
         priceCents,
         priceFormatted,
-        availableSeats: created.capacity,
-        isSoldOut: created.capacity <= 0,
+        availableSeats: created.availableSeats,
+        isSoldOut: created.availableSeats <= 0,
       },
     };
   }
@@ -196,26 +299,33 @@ export class ExperienciasService {
     });
 
     if (!exists) {
-      throw new NotFoundException(`Experiência com ID '${id}' não encontrada.`);
+      throw new NotFoundException(`Pacote com ID '${id}' não encontrado.`);
     }
 
     const updated = await this.prisma.experiencia.update({
       where: { id },
       data: { isAvailable: dto.isAvailable },
+      include: INCLUDE_MIDIAS,
     });
+
+    const { midias, ...updatedSemMidias } = updated;
 
     const priceDecimal = updated.price.toString();
     const priceCents = decimalStringToCents(priceDecimal);
     const priceFormatted = centsToFormattedBrl(priceCents);
 
     this.logger.log(
-      `Disponibilidade da experiência '${updated.title}' alterada para: ${updated.isAvailable}`,
+      `Disponibilidade do pacote '${updated.title}' alterada para: ${updated.isAvailable}`,
     );
 
     return {
       message: `Disponibilidade atualizada para ${updated.isAvailable ? 'disponível' : 'indisponível'} com sucesso!`,
       data: {
-        ...updated,
+        ...updatedSemMidias,
+        ...dadosReais(updated),
+        ...separarMidias(midias),
+        availableSeats: Math.max(0, updated.availableSeats),
+        isSoldOut: updated.availableSeats <= 0,
         price: Number(updated.price),
         priceDecimal,
         priceCents,
@@ -232,7 +342,7 @@ export class ExperienciasService {
     title: string,
     startFrom = 1,
   ): Promise<{ slug: string; suffix: number }> {
-    const baseSlug = slugify(title) || 'experiencia';
+    const baseSlug = slugify(title) || 'pacote';
     let suffix = startFrom;
     let slug = suffix === 1 ? baseSlug : `${baseSlug}-${suffix}`;
 
