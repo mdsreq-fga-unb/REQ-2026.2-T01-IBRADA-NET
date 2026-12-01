@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, CreditCard, Loader2, ShieldCheck, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { API_URL } from "@/lib/api";
 
 function CheckoutSimuladoContent() {
   const router = useRouter();
@@ -26,7 +27,7 @@ function CheckoutSimuladoContent() {
 
   const simularRetornoGateway = async (aprovado: boolean) => {
     setEnviando(true);
-    const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
+    const apiUrl = API_URL;
     const statusGateway = aprovado ? "PAID" : "DECLINED";
     const chargeId = `CHAR_DEMO_${Date.now()}`;
 
