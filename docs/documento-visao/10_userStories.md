@@ -17,7 +17,7 @@ Uma história que não cumpra algum item aplicável deve permanecer em refinamen
 
 ## Critérios de aceitação das histórias
 
-Os critérios de cada história estão na seção da própria história, abaixo, e na respectiva página em [Planejamento e Escopo](../user-stories/us01.md), junto com os vínculos de rastreabilidade. Os critérios vêm das issues do GitHub quando elas existem; nas demais histórias foram escritos no mesmo formato. Regras de negócio e requisitos não funcionais relacionados continuam aplicáveis, conforme o catálogo.
+Os critérios de cada história estão na seção da própria história, abaixo, e na respectiva página em [Planejamento e Escopo](../planejamento/rastreabilidade.md#mapa-interativo), junto com os vínculos de rastreabilidade. Os critérios vêm das issues do GitHub quando elas existem; nas demais histórias foram escritos no mesmo formato. Regras de negócio e requisitos não funcionais relacionados continuam aplicáveis, conforme o catálogo.
 
 ---
 

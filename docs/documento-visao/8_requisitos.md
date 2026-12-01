@@ -50,7 +50,7 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 ## 8.2 Lista de Regras de Negócio
 
 !!! info "Fonte vigente das regras de negócio"
-    Esta seção define a numeração e o significado vigentes das regras. O [backlog](10_backlog.md), as [histórias de usuário](../user-stories/us01.md) e o [mapa de rastreabilidade](../planejamento/rastreabilidade.md) devem referenciar este catálogo. As [alterações](../planejamento/atualizacao.md) e as atas preservam o histórico e não substituem as definições abaixo. RN04 identifica a filtragem de candidatos; RN05 identifica o envio de notificações por e-mail, da CP5, fora do MVP.
+    Esta seção define a numeração e o significado vigentes das regras. O [backlog](10_backlog.md), as [histórias de usuário](../planejamento/rastreabilidade.md#mapa-interativo) e o [mapa de rastreabilidade](../planejamento/rastreabilidade.md) devem referenciar este catálogo. As [alterações](../planejamento/atualizacao.md) e as atas preservam o histórico e não substituem as definições abaixo. RN04 identifica a filtragem de candidatos; RN05 identifica o envio de notificações por e-mail, da CP5, fora do MVP.
 
 | ID | Nome | Descrição | Relação |
 | :--- | :--- | :--- | :---: |

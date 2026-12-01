@@ -52,6 +52,7 @@
 |16/11/2026|3.0 |Entrega da Unidade 3 c/ Vídeo|Toda a Equipe|
 |28/11/2026|3.1 |Atualização de Requisitos, Criação da US28, RN06, RN07, RN08|Gabriel|
 |30/11/2026|3.2 |Alterações no cronograma: status demonstra trabalho feito|Gabriel|
+|30/11/2026|3.3 |Novos Diagramas|Gabriel|
 
 *Tabela 1: Tabela de versionamento*
 
