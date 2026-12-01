@@ -1,4 +1,4 @@
-/* Gerado a partir da documentação (catálogos 8.x, 2.x e páginas de User Stories). */
+/* Fonte vigente das histórias do MVP. Propagação: node scripts/sincronizar-historias.cjs */
 window.MAPA_DATA = {
  "oe": {
   "OE1": {
@@ -67,7 +67,8 @@ window.MAPA_DATA = {
    "tema": "T01",
    "cp": "CP2",
    "rn": [
-    "RN01", "RN09"
+    "RN01",
+    "RN09"
    ],
    "rnf": [
     "RNF01",
@@ -375,7 +376,13 @@ window.MAPA_DATA = {
    ],
    "issue": 58,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US19",
@@ -395,13 +402,17 @@ window.MAPA_DATA = {
     "O sistema deve disponibilizar uma seção de texto livre para que o usuário possa descrever o tipo de parceria que queira sugerir ou trabalhar.",
     "Deve haver um botão para enviar a proposta, bloqueado enquanto nome da instituição, responsável, e-mail ou proposta não forem preenchidos; CNPJ e telefone são opcionais.",
     "Caso o registro não possa ser salvo, o sistema deve informar a falha ao usuário com uma mensagem de erro.",
-    "Ao enviar uma solicitação de parceria, o sistema deve salvá-la no estado \"Nova\"."
+    "Ao enviar uma solicitação de parceria, o sistema deve salvá-la no estado \"Nova Solicitação\"."
    ],
-   "feitos": [0, 1],
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
    "issue": 44,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44",
-   "adaptado": false,
-   "rf": "RF33"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US20",
@@ -420,12 +431,16 @@ window.MAPA_DATA = {
     "O sistema deve disponibilizar um ambiente com uma lista com as propostas enviadas para os gestores. Deve ser possível selecionar um item da lista para sua própria seção.",
     "Caso não haja registros, o sistema deve informar que a lista está vazia.",
     "Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta).",
-    "O sistema deve permitir que o gestor altere livremente o estado da solicitação (Nova, Em Análise, Respondida ou Arquivada)."
+    "O sistema deve permitir que o gestor altere livremente o estado da solicitação (Nova Solicitação, Em Análise, Respondida ou Arquivada)."
    ],
    "issue": 45,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45",
-   "adaptado": false,
-   "rf": "RF34"
+   "feitos": [
+    0,
+    1,
+    2
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US02",
@@ -446,10 +461,15 @@ window.MAPA_DATA = {
     "O catálogo deve carregar em até 3 segundos em condições normais de conexão (RNF03).",
     "O sistema deve permitir que o usuário selecione um pacote e direcione para sua própria página de detalhes."
    ],
-   "feitos": [0, 1],
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
    "issue": 59,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/59",
-   "adaptado": false
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US03",
@@ -466,12 +486,17 @@ window.MAPA_DATA = {
    "historia": "Como visitante, quero visualizar as informações detalhadas de um pacote de ecoturismo selecionado, para planejar minha participação com precisão.",
    "criterios": [
     "A página de cada pacote deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).",
-    "O sistema deve exibir uma opção para reservar, e bloqueá-la caso o pacote esteja indisponível ou sem vagas."
+    "A página deve exibir: galeria de fotos, descrição do roteiro, ponto e horário de encontro, nível de dificuldade, recomendações de vestuário e itens inclusos.",
+    "O sistema deve exibir uma opção para reservar, e bloqueá-la caso o pacote esteja indisponível ou sem vagas.",
+    "Deve conter botão de compartilhamento rápido em redes e WhatsApp (US24)."
    ],
-   "feitos": [0],
+   "feitos": [
+    0,
+    2
+   ],
    "issue": 60,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/60",
-   "adaptado": false
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US24",
@@ -493,7 +518,12 @@ window.MAPA_DATA = {
    ],
    "issue": 69,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/69",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US08",
@@ -507,9 +537,9 @@ window.MAPA_DATA = {
    "cicloUrl": "documento-visao/6_cronograma/#ic4",
    "valorNegocio": "4 / 2,22",
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
-   "historia": "Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para gerar minha vaga temporária na experiência desejada a ser confirmada após o pagamento.",
+   "historia": "Como cliente, quero realizar a reserva de um pacote de ecoturismo selecionado, para reter temporariamente minhas vagas enquanto concluo o pagamento dentro do prazo informado.",
    "criterios": [
-    "O sistema deve permitir que o cliente autenticado selecione um pacote com vaga disponível e informe os dados da reserva.",
+    "O sistema deve permitir que o cliente autenticado selecione um pacote com data válida e vaga disponível e informe os dados da reserva.",
     "Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.",
     "O sistema deve verificar a disponibilidade de vagas via transação ACID no banco de dados, bloqueando concorrência (overbooking). Caso não haja vagas deve retornar mensagem de erro.",
     "Havendo vagas, registrar reserva Pendente e iniciar cronômetro de 30 minutos de retenção temporária das vagas.",
@@ -518,7 +548,14 @@ window.MAPA_DATA = {
    ],
    "issue": 61,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/61",
-   "adaptado": false
+   "feitos": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US09",
@@ -541,7 +578,13 @@ window.MAPA_DATA = {
    ],
    "issue": 62,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US10",
@@ -565,7 +608,14 @@ window.MAPA_DATA = {
    ],
    "issue": 63,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US11",
@@ -581,15 +631,17 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como gestor do IBRADA, quero cadastrar novos pacotes de ecoturismo, informando seus roteiros, datas, valores e disponibilidade, para oferecê-los aos clientes interessados.",
    "criterios": [
-    "O sistema deve verificar o preenchimento dos campos obrigatórios do pacote (roteiro, datas, valores e disponibilidade).",
-    "O cadastro de pacotes deve ser permitido apenas ao gestor autenticado.",
+    "O sistema deve verificar o preenchimento dos campos obrigatórios do pacote (roteiro, fotos de divulgação, datas, valores e disponibilidade).",
+    "O acesso ao formulário é restrito a gestores autenticados (RNF04). O cadastro de pacotes deve ser permitido apenas ao gestor autenticado.",
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso o pacote seja salvo.",
     "O pacote cadastrado deve aparecer no catálogo conforme sua disponibilidade."
    ],
-   "feitos": [0, 1, 2, 3],
+   "feitos": [
+    3
+   ],
    "issue": 64,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64",
-   "adaptado": false
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US12",
@@ -607,12 +659,17 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve permitir que o gestor autenticado marque um pacote como disponível ou indisponível.",
     "Pacotes indisponíveis devem ser sinalizados no catálogo e não devem aceitar novas reservas.",
-    "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário."
+    "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário.",
+    "Reservas já pagas e confirmadas devem permanecer válidas e registradas; ao tornar o pacote indisponível, as reservas pendentes devem ser canceladas e seus registros preservados, conforme RN07."
    ],
-   "feitos": [0, 2],
+   "feitos": [
+    0,
+    1,
+    2
+   ],
    "issue": 65,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/65",
-   "adaptado": false
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US04",
@@ -629,16 +686,24 @@ window.MAPA_DATA = {
    "historia": "Como visitante da plataforma, quero me cadastrar como cliente de ecoturismo, para criar uma conta pessoal e acessar as funcionalidades de compra de pacotes de ecoturismo.",
    "criterios": [
     "O sistema deve verificar o preenchimento dos campos obrigatórios.",
+    "O formulário deve exigir nome completo, e-mail válido, telefone de contato e senha.",
     "A senha do cadastro deve ter no mínimo 8 caracteres, contendo um caractere maiúsculo, um número e um caractere especial.",
+    "A senha deve ser criptografada com algoritmo de hash seguro antes de qualquer persistência (RNF08).",
+    "O envio do cadastro deve ser bloqueado enquanto o usuário não marcar o aceite explícito dos termos de uso e privacidade (US23)",
     "O sistema deve verificar se o email já foi registrado.",
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.",
     "O sistema deve direcionar o usuário para a página de login após o cadastro."
    ],
-   "feitos": [0, 1, 2, 3, 4],
+   "feitos": [
+    0,
+    2,
+    5,
+    6,
+    7
+   ],
    "issue": 37,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/37",
-   "adaptado": false,
-   "rf": "RF08"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US05",
@@ -654,13 +719,20 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como cliente, quero visualizar e editar meus dados pessoais registrados, para manter minhas informações corretas e atualizadas durante o uso dos serviços da plataforma.",
    "criterios": [
+    "O sistema deve permitir que o cliente edite seus dados pessoais, incluindo e-mail e senha.",
     "O sistema deve verificar se os dados preenchidos obedecem às regras de seu campo antes do salvamento.",
+    "O sistema deve impedir que o cliente altere o e-mail para um endereço já em uso por outro usuário (RN02).",
+    "Alterações de senha devem exigir a confirmação da senha atual.",
+    "Dados sensíveis não devem ser expostos na URL nem gravados em texto claro em logs (RNF08).",
     "O sistema deve retornar uma mensagem de erro caso a edição não seja concluída e uma mensagem de sucesso caso os dados sejam salvos."
    ],
    "issue": 38,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/38",
-   "adaptado": false,
-   "rf": "RF09"
+   "feitos": [
+    1,
+    5
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US06",
@@ -677,14 +749,17 @@ window.MAPA_DATA = {
    "historia": "Como cliente, quero autenticar-me no sistema informando minhas credenciais, para acessar minha conta de forma segura e utilizar as funcionalidades de compra de pacotes de ecoturismo.",
    "criterios": [
     "O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.",
-    "Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.",
+    "Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica (\"E-mail ou senha inválidos\"), sem informar qual dos dados está incorreto.",
+    "Em caso de sucesso, deve ser gerada uma sessão autenticada segura com tempo de expiração determinado.",
     "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [
+    0,
+    3
+   ],
    "issue": 39,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/39",
-   "adaptado": false,
-   "rf": "RF10"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US07",
@@ -701,14 +776,17 @@ window.MAPA_DATA = {
    "historia": "Como cliente, quero encerrar minha sessão ativa no sistema, para proteger minha conta e impedir acessos não autorizados no dispositivo utilizado.",
    "criterios": [
     "O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.",
-    "Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.",
+    "O botão de logout deve estar visível e acessível em todas as telas da área logada do cliente.",
+    "Após a confirmação, o sistema deve encerrar a sessão ativa no dispositivo e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [
+    0,
+    3
+   ],
    "issue": 40,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/40",
-   "adaptado": false,
-   "rf": "RF11"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US23",
@@ -728,11 +806,14 @@ window.MAPA_DATA = {
     "O sistema deve permitir que o usuário aceite explicitamente os termos de uso de dados pessoais durante o cadastro e registrar data, hora e versão do termo aceito, conforme RF29.",
     "O sistema deve bloquear o cadastro de uma nova conta caso os termos de uso de dados pessoais não sejam aceitos."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [
+    0,
+    1,
+    2
+   ],
    "issue": 48,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/48",
-   "adaptado": true,
-   "rf": "RF29"
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US15",
@@ -749,7 +830,11 @@ window.MAPA_DATA = {
    "historia": "Como interessado em atuar como voluntário, quero criar um perfil informando minhas habilidades, experiências, áreas de interesse e disponibilidade, para apresentar ao IBRADA como posso contribuir com seus projetos.",
    "criterios": [
     "O sistema deve verificar o preenchimento dos campos obrigatórios.",
+    "No perfil de voluntário, nível e situação da escolaridade e a apresentação (experiências e disponibilidade) são obrigatórios; áreas de interesse e outras habilidades são opcionais.",
+    "Quem já possui conta de cliente deve poder criar o perfil de voluntário na mesma conta (em Minha Conta), sem novo cadastro; quem já é voluntário não deve ser levado de novo ao cadastro.",
     "A senha do cadastro deve ter no mínimo 8 caracteres, contendo um caractere maiúsculo, um número e um caractere especial.",
+    "Deve exigir a aceitação obrigatória dos termos de privacidade e LGPD (US23).",
+    "As senhas devem ser armazenadas exclusivamente via hash seguro (RNF08).",
     "O sistema deve verificar se o email já foi registrado.",
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.",
     "Durante o cadastro, o sistema deve permitir se cadastrar como voluntário, selecionar palavras-chave de habilidades e registrar experiências, interesses e disponibilidade, conforme RF23 e a ata de 11/10/2026.",
@@ -757,8 +842,14 @@ window.MAPA_DATA = {
    ],
    "issue": 42,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42",
-   "adaptado": true,
-   "rf": "RF23"
+   "feitos": [
+    0,
+    3,
+    6,
+    7,
+    8
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US17",
@@ -776,13 +867,18 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.",
     "Caso a autenticação falhe, o sistema deve bloquear o acesso e retornar uma mensagem de erro.",
+    "Mensagens de credenciais inválidas devem ser genéricas para mitigar ataques de enumeração.",
+    "O sistema deve permitir acesso às funcionalidades de voluntariado conforme o perfil da conta e negar acesso aos painéis de gestão quando o usuário não possuir o papel de gestor (RNF04).",
     "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [
+    0,
+    1,
+    4
+   ],
    "issue": 43,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/43",
-   "adaptado": false,
-   "rf": "RF26"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US22",
@@ -802,11 +898,14 @@ window.MAPA_DATA = {
     "Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.",
     "Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [
+    0,
+    1,
+    2
+   ],
    "issue": 47,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47",
-   "adaptado": false,
-   "rf": "RF27"
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US14",
@@ -822,13 +921,14 @@ window.MAPA_DATA = {
    "valorNegocioUrl": "documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp",
    "historia": "Como visitante da plataforma, quero visualizar as informações detalhadas de uma oportunidade de voluntariado selecionada, para conhecer o projeto associado, a duração, a disponibilidade e as habilidades requeridas.",
    "criterios": [
-    "A página de cada oportunidade deve conter todas as informações sobre a atividade de voluntariado (projeto associado, atividades planejadas, duração, disponibilidade e habilidades requeridas).",
-    "O sistema deve exibir uma opção para se candidatar. Oportunidades pausadas pelo gestor deixam de ser exibidas na listagem pública, em vez de aparecer com a opção bloqueada."
+    "A página de cada oportunidade deve conter todas as informações sobre a atividade de voluntariado (projeto associado, atividades planejadas, duração, disponibilidade, local de atuação e habilidades requeridas).",
+    "O sistema deve exibir uma opção para se candidatar. Oportunidades pausadas pelo gestor deixam de ser exibidas na listagem pública, em vez de aparecer com a opção bloqueada (ata de 22/11).",
+    "Se o visitante não estiver logado como voluntário, o botão deve redirecioná-lo ao fluxo de autenticação/cadastro (US15/US17), preservando o redirecionamento de volta para a vaga."
    ],
    "issue": 41,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/41",
-   "adaptado": false,
-   "rf": "RF22"
+   "feitos": [],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US16",
@@ -845,13 +945,20 @@ window.MAPA_DATA = {
    "historia": "Como voluntário, quero me candidatar a oportunidades abertas de voluntariado que se encaixem no meu perfil, para que o gestor visualize meu interesse em participar do projeto.",
    "criterios": [
     "O sistema deve permitir a candidatura apenas a voluntários autenticados, direcionando os demais à página de login.",
+    "Se o usuário autenticado ainda não tiver perfil de voluntário, o sistema deve levá-lo a completar o perfil e, ao concluir, voltar à oportunidade.",
     "O sistema deve permitir que o voluntário se candidate a uma oportunidade aberta e registrar a candidatura.",
-    "O sistema deve impedir candidatura duplicada ou para oportunidade fechada, retornando uma mensagem de erro.",
-    "O sistema deve exibir uma mensagem de sucesso após o envio da candidatura."
+    "O sistema deve impedir candidatura duplicada ou para oportunidade encerrada, retornando uma mensagem de erro.",
+    "O sistema deve exibir uma mensagem de sucesso após o envio da candidatura e indicar, na página da oportunidade, que o voluntário já se candidatou.",
+    "Ao confirmar a candidatura, o sistema deve registrar a submissão no status inicial de \"Inscrito\" no funil da vaga (US18)."
    ],
    "issue": 67,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/67",
-   "adaptado": false
+   "feitos": [
+    0,
+    2,
+    3
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US21",
@@ -869,12 +976,18 @@ window.MAPA_DATA = {
    "criterios": [
     "O sistema deve exibir uma lista de todas as oportunidades de voluntariado abertas.",
     "Cada item da lista deve exibir informações resumidas como nome, duração e disponibilidade.",
-    "O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção."
+    "A página deve oferecer filtros por área de atuação e formato, além de busca textual pelo título da vaga.",
+    "O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção.",
+    "Se não houver vagas abertas, exibir uma mensagem acolhedora convidando o visitante a cadastrar seu perfil de interesse (US15)."
    ],
    "issue": 46,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/46",
-   "adaptado": false,
-   "rf": "RF21"
+   "feitos": [
+    0,
+    1,
+    3
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US13",
@@ -891,13 +1004,19 @@ window.MAPA_DATA = {
    "historia": "Como gestor, quero cadastrar oportunidades de voluntariado, definindo habilidades requeridas, duração, disponibilidade e projeto associado, para divulgar as vagas disponíveis e atrair voluntários com o perfil adequado às necessidades de cada ação.",
    "criterios": [
     "O sistema deve verificar o preenchimento dos campos obrigatórios da oportunidade (habilidades requeridas, duração, disponibilidade e projeto associado).",
-    "O sistema deve permitir que o gestor selecione, no cadastro, os critérios usados para filtrar os candidatos no funil.",
+    "O gestor deve poder selecionar tags de critérios objetivos (ex.: \"Experiência em campo\", \"Conhecimento em botânica/agroecologia\", \"Disponibilidade aos finais de semana\") que alimentarão o funil da oportunidade (RN04).",
     "O cadastro de oportunidades deve ser permitido apenas ao gestor autenticado.",
-    "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva."
+    "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso a oportunidade seja salva.",
+    "O sistema deve validar todos os campos obrigatórios e permitir salvar a oportunidade como \"Rascunho\" ou \"Publicada\", mediante ação explícita de publicação do gestor.",
+    "Oportunidades com status \"Publicada\" devem ficar imediatamente disponíveis para visualização pública (US21)."
    ],
    "issue": 66,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66",
-   "adaptado": false
+   "feitos": [
+    0,
+    2
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US18",
@@ -922,7 +1041,15 @@ window.MAPA_DATA = {
    ],
    "issue": 68,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/68",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US28",
@@ -939,13 +1066,16 @@ window.MAPA_DATA = {
    "historia": "Como gestor, quero habilitar ou desabilitar a disponibilidade de oportunidades de voluntariado, para controlar quando as oportunidades estaram disponíveis para candidatura.",
    "criterios": [
     "O sistema deve permitir que o gestor autenticado marque uma oportunidade como aberta ou fechada.",
-    "Candidaturas fechadas não devem permitir novas candidaturas.",
+    "Oportunidades fechadas não devem permitir novas candidaturas.",
     "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário."
    ],
-   "feitos": [0, 2],
+   "feitos": [
+    0,
+    2
+   ],
    "issue": 126,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/126",
-   "adaptado": false
+   "sincronizacaoIssue": "pendente"
   }
  ]
 };
