@@ -5,6 +5,7 @@
     var root = document.getElementById("mapa-rastreabilidade");
     var D = window.MAPA_DATA;
     var CHECKLISTS = window.MAPA_CHECKLISTS;
+    var DATA_CONSULTA = D && D.dataConsulta || "30/11/2026";
     if (!root || !D || !CHECKLISTS || root.dataset.ready) return;
     root.dataset.ready = "1";
     var BASE = root.getAttribute("data-base") || "../../";
@@ -121,7 +122,7 @@
       '<div class="mapa-chips"><span class="mapa-chips-t">Requisitos não funcionais</span><span id="mapa-rnfs"></span></div>' +
       '<div class="mapa-chips"><span class="mapa-chips-t">Ciclos</span><span id="mapa-ciclos"></span></div>' +
       '<p class="mapa-dica">Passe o mouse para ver o caminho de cada item; clique para abrir os detalhes e consultar os critérios vigentes e as marcações das issues.</p>' +
-      '<p class="mapa-dica" id="mapa-sync-status" role="status">Marcações da consulta registrada em 30/11/2026; não equivalem a aceite do cliente.</p>';
+      '<p class="mapa-dica" id="mapa-sync-status" role="status">Marcações da consulta registrada em ' + esc(DATA_CONSULTA) + '; não equivalem a aceite do cliente.</p>';
 
     var map = $("#mapa-map");
     var heads = COLS.map(function (c) { return '<div class="mapa-h" style="left:' + X[c] + 'px;width:' + W[c] + 'px">' + LABEL[c] + "</div>"; }).join("");
@@ -324,7 +325,7 @@
         progress();
         if (sel && dr.classList.contains("open")) open(sel);
       }).catch(function () {
-        $("#mapa-sync-status").textContent = "GitHub indisponível. Mantidas as marcações da consulta de 30/11/2026; elas não equivalem a aceite do cliente.";
+        $("#mapa-sync-status").textContent = "GitHub indisponível. Mantidas as marcações da consulta de " + DATA_CONSULTA + "; elas não equivalem a aceite do cliente.";
       });
     }
     syncIssues();
