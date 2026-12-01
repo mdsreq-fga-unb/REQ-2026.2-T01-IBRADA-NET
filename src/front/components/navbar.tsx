@@ -157,7 +157,7 @@ export function SiteHeader() {
             onClick={openTriage}
             aria-haspopup="dialog"
             aria-controls="triagem-modal"
-            className="hidden h-10 bg-accent px-4 text-accent-foreground hover:bg-accent/90 sm:inline-flex"
+            className="hidden h-10 bg-[#e31b1b] px-4 text-accent-foreground hover:bg-[#e31b1b]/90 sm:inline-flex"
           >
             <MessageCircle data-icon="inline-start" />
             Atendimento / Triagem
@@ -210,7 +210,7 @@ export function SiteHeader() {
               size="lg"
               aria-haspopup="dialog"
               aria-controls="triagem-modal"
-              className="h-11 bg-accent text-accent-foreground hover:bg-accent/90"
+              className="h-11 bg-[#e31b1b] text-accent-foreground hover:bg-[#e31b1b]/90"
               onClick={() => {
                 abrirTriagemAoFecharMenu.current = true
                 setMenuOpen(false)
