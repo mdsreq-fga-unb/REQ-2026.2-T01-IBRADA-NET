@@ -54,6 +54,10 @@
 |29/11/2026|3.2 |Ajusta RN01 e RN02|Cauã|
 |30/11/2026|3.3 |Alterações no cronograma: status demonstra trabalho feito|Gabriel|
 |30/11/2026|3.4 |Ajusta RNFs|Cauã|
+|30/11/2026|3.5 |Ajustes em rastreabilidade|Cauã|
+|30/11/2026|3.6 |Ajustes em UserStorys|Cauã|
+
+
 
 
 *Tabela 1: Tabela de versionamento*
