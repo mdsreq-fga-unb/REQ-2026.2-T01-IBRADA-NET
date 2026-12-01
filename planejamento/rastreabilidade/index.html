@@ -2894,18 +2894,20 @@
 <p>Os níveis e suas relações (Tema → OE, Épico → CP, User Story → RF) estão descritos na seção <a href="../../documento-visao/10_backlog/#1011-composicao-e-rastreabilidade-do-backlog">10.1.1 do Backlog</a>.</p>
 <div class="admonition info">
 <p class="admonition-title">Escopo desta página</p>
-<p>O mapa interativo e a visão consolidada apresentam apenas as 24 histórias dentro do MVP. As 12 histórias restantes estão listadas em <a href="../../user-stories/fora-do-mvp/">User Stories fora do MVP</a>, sem critérios de aceitação por enquanto. RF20 → US32 → EP12 → CP4 permanece fora do mapa interativo porque não integra o MVP; RF36 → US24 → EP02 → CP3 integra o MVP e aparece no mapa e na tabela.</p>
+<p>O mapa interativo e a visão consolidada apresentam as 25 histórias atualmente incluídas no MVP, incluindo US28/RF38 já acrescentada ao backlog e ao cronograma. As 12 histórias restantes estão listadas em <a href="../../user-stories/fora-do-mvp/">User Stories fora do MVP</a>, sem critérios de aceitação por enquanto. RF20 → US32 → EP12 → CP4 permanece fora do mapa interativo porque não integra o MVP; RF36 → US24 → EP02 → CP3 integra o MVP e aparece no mapa e na tabela.</p>
 </div>
 <h2 id="mapa-interativo">Mapa Interativo</h2>
 <p>Navegue pelo caminho <strong>Objetivo → Tema → Épico → User Story</strong>. Clique em qualquer item para abrir os detalhes, inclusive características de produto, regras de negócio e requisitos não funcionais.</p>
 <div class="admonition note">
 <p class="admonition-title">Sobre os critérios de aceitação</p>
-<p>Os critérios são sincronizados automaticamente a partir das issues vinculadas no GitHub de cada história.</p>
+<p>O mapa (<code>mapa/dados.js</code>) é a fonte vigente do texto dos critérios. As issues registram marcações de execução, lidas por seção (critérios, DoR e DoD) e texto correspondente, sem associação por posição. Critérios novos, alterados ou ambíguos não herdam marcações. As páginas das histórias são propagadas por <code>node scripts/sincronizar-historias.cjs</code>; <code>--check</code> confere a correspondência.</p>
 </div>
 <div id="mapa-rastreabilidade" data-base="../../"></div>
 
 <p><link rel="stylesheet" href="../mapa/mapa.css"></p>
 <script src="../mapa/dados.js"></script>
+
+<script src="../mapa/checklists.js"></script>
 
 <script src="../mapa/mapa.js"></script>
 
@@ -2989,9 +2991,9 @@
 <h2 id="regras-de-negocio-e-requisitos-nao-funcionais">Regras de Negócio e Requisitos Não Funcionais</h2>
 <p>As regras de negócio e os requisitos não funcionais de cada épico já estão na tabela do <a href="../../documento-visao/10_backlog/">Backlog do Produto</a>, e sua relação com as características de produto está nos catálogos <a href="../../documento-visao/8_requisitos/#82-lista-de-regras-de-negocio">8.2</a> e <a href="../../documento-visao/8_requisitos/#83-lista-de-requisitos-nao-funcionais">8.3</a>. As User Stories herdam os vínculos do seu épico, e o mapa acima mostra, ao clicar em uma RN ou RNF, quais histórias dependem dela. O catálogo é a fonte vigente dos identificadores: RN04 trata da filtragem de candidatos; RN05 trata de notificações por e-mail da CP5 e não se vincula às histórias do MVP. Os dados do mapa devem ser mantidos em conformidade com essa fonte.</p>
 <h2 id="situacao-do-mvp">Situação do MVP</h2>
-<p>O recorte do MVP tem 24 histórias (<a href="../../documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp">backlog</a>). Esta seção registra o que estava implementado e demonstrado em cada entrega; o detalhe por história, com DoR e DoD, está nas páginas dos incrementos <a href="../../evidencias/ciclos/ciclo2/#definition-of-done">2</a>, <a href="../../evidencias/ciclos/ciclo3/#definition-of-done">3</a> e <a href="../../evidencias/ciclos/ciclo4/#definition-of-done">4</a>. Os níveis de objeto avaliado seguem a <a href="../../documento-visao/9_dor_dod/#93-registro-da-situacao-das-entregas">seção 9.3</a>.</p>
+<p>O recorte vigente do MVP tem 25 histórias, incluindo a US28 (<a href="../../documento-visao/10_backlog/#102-priorizacao-do-backlog-e-mvp">backlog</a>). Esta seção registra o que estava implementado e demonstrado em cada entrega; o detalhe por história, com DoR e DoD, está nas páginas dos incrementos <a href="../../evidencias/ciclos/ciclo2/#definition-of-done">2</a>, <a href="../../evidencias/ciclos/ciclo3/#definition-of-done">3</a> e <a href="../../evidencias/ciclos/ciclo4/#definition-of-done">4</a>. Os níveis de objeto avaliado seguem a <a href="../../documento-visao/9_dor_dod/#93-registro-da-situacao-das-entregas">seção 9.3</a>.</p>
 <h3 id="entrega-da-unidade-3-17112026">Entrega da Unidade 3 (17/11/2026)</h3>
-<p>Na entrega, <strong>19 das 24 histórias estavam implementadas</strong>; faltavam a US24 e as do Incremento 4, iniciado em 19/11. A evidência de demonstração é a reunião de <a href="../../atas-reuniao/unidade-3/15-11/">15/11</a>, a última com o cliente antes da entrega:</p>
+<p>Na entrega, <strong>19 das 24 histórias então consideradas estavam implementadas</strong>; faltavam a US24 e as do Incremento 4, iniciado em 19/11. A evidência de demonstração é a reunião de <a href="../../atas-reuniao/unidade-3/15-11/">15/11</a>, a última com o cliente antes da entrega:</p>
 <table>
 <thead>
 <tr>
@@ -3027,8 +3029,8 @@
 </tbody>
 </table>
 <p>A única jornada demonstrada de ponta a ponta foi a do <strong>cliente</strong>: cadastro com aceite de termos, login e logout, sem dependências além da conta criada no próprio fluxo. O voluntário viu a lista de oportunidades e os detalhes da vaga por rota direta; as telas de gestor não foram demonstradas. A conclusão do MVP “em aproximadamente duas semanas”, registrada na ata, era uma previsão daquela reunião.</p>
-<h3 id="situacao-atual-30112026">Situação atual (30/11/2026)</h3>
-<p>Com a integração da <code>developer</code> à <code>main</code> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/136">PR #136</a>), a evidência combina as atas de <a href="../../atas-reuniao/unidade-3/22-11/">22/11</a> e <a href="../../atas-reuniao/unidade-3/29-11/#7-complemento-a-ata">29/11</a> com os checklists das issues:</p>
+<h3 id="situacao-registrada-em-30112026-antes-da-sincronizacao-da-118">Situação registrada em 30/11/2026, antes da sincronização da #118</h3>
+<p>Com a integração da <code>developer</code> à <code>main</code> (<a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/pull/136">PR #136</a>), a evidência combina as atas de <a href="../../atas-reuniao/unidade-3/22-11/">22/11</a> e <a href="../../atas-reuniao/unidade-3/29-11/#7-complemento-a-ata">29/11</a> com os checklists das issues. O quadro abaixo preserva o resultado daquela consulta e não atesta os critérios complementados nesta revisão:</p>
 <table>
 <thead>
 <tr>
@@ -3060,7 +3062,10 @@
 </tr>
 </tbody>
 </table>
-<p>O MVP será considerado completo quando as 24 histórias tiverem critérios e DoD atendidos ou com exceção registrada, a reserva e o pagamento (US09, US10) forem demonstrados ao cliente e o sistema estiver publicado no ambiente acordado em 29/11.</p>
+<div class="admonition note">
+<p class="admonition-title">US28 e complementos sincronizados</p>
+<p>A US28 já integra o backlog e o cronograma; sua página reproduz o mapa e a issue #126, sem presumir aceite funcional. As contagens das entregas anteriores foram preservadas como histórico. As tabelas de status acima registram as versões avaliadas; complementos da issue #118 exigem evidência própria e não herdam automaticamente o aceite anterior.</p>
+</div>
 <p>Quanto aos requisitos não funcionais transversais e de integração do MVP, o <strong><a href="../../documento-visao/8_requisitos/#rnf07">RNF07</a></strong> (disponibilidade mínima de 98% aferida por monitoramento externo a cada 5 minutos) não é comprovado por demonstração pontual ou teste local, permanecendo pendente/registrado como exceção ao DoD nas histórias vinculadas (<code>US01</code>, <code>US02</code>, <code>US03</code>, <code>US14</code>, <code>US16</code>, <code>US19</code>, <code>US20</code>, <code>US21</code> e <code>US24</code>) até a publicação do ambiente apropriado e a apuração contínua; da mesma forma, o <strong><a href="../../documento-visao/8_requisitos/#rnf05">RNF05</a></strong> (processamento idempotente de notificações de pagamento) permanece pendente de verificação integrada com o provedor externo na <code>US10</code>, pois a existência de back-end ou teste isolado não comprova o comportamento com o gateway. O detalhamento por RNF e suas evidências constam nas páginas dos incrementos <a href="../../evidencias/ciclos/ciclo2/#estado-dos-rnfs-no-incremento">2</a>, <a href="../../evidencias/ciclos/ciclo3/#estado-dos-rnfs-no-incremento">3</a> e <a href="../../evidencias/ciclos/ciclo4/#estado-dos-rnfs-no-incremento">4</a>. Já <strong><a href="../../documento-visao/8_requisitos/#rnf06">RNF06</a></strong> e <strong><a href="../../documento-visao/8_requisitos/#rnf10">RNF10</a></strong> permanecem fora do MVP (aplicáveis apenas ao produto completo).</p>
 <h2 id="referencias-fora-do-mvp">Referências fora do MVP</h2>
 <p>Os vínculos abaixo reproduzem o <a href="../../documento-visao/10_backlog/">backlog geral</a> e a <a href="../../user-stories/fora-do-mvp/">lista de histórias fora do MVP</a>. Eles permitem consultar os itens posteriores sem incluí-los no mapa do MVP.</p>

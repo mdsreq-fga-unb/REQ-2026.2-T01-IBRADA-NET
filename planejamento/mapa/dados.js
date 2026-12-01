@@ -1,4 +1,4 @@
-/* Gerado a partir da documentação (catálogos 8.x, 2.x e páginas de User Stories). */
+/* Fonte vigente das histórias do MVP, conferida com a main em 01/12/2026. */
 window.MAPA_DATA = {
  "oe": {
   "OE1": {
@@ -67,7 +67,8 @@ window.MAPA_DATA = {
    "tema": "T01",
    "cp": "CP2",
    "rn": [
-    "RN01", "RN09"
+    "RN01",
+    "RN09"
    ],
    "rnf": [
     "RNF01",
@@ -375,7 +376,13 @@ window.MAPA_DATA = {
    ],
    "issue": 58,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/58",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US19",
@@ -400,8 +407,7 @@ window.MAPA_DATA = {
    "feitos": [1],
    "issue": 44,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/44",
-   "adaptado": false,
-   "rf": "RF33"
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US20",
@@ -424,8 +430,13 @@ window.MAPA_DATA = {
    ],
    "issue": 45,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/45",
-   "adaptado": false,
-   "rf": "RF34"
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US02",
@@ -446,10 +457,14 @@ window.MAPA_DATA = {
     "O catálogo deve carregar em até 3 segundos, pelo menos 95% das medições, em conexões de 15 mbps ou mais (RNF03).",
     "O sistema deve permitir que o usuário selecione um pacote e direcione para sua própria página de detalhes."
    ],
-   "feitos": [0, 1],
+   "feitos": [
+    0,
+    1,
+    3
+   ],
    "issue": 59,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/59",
-   "adaptado": false
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US03",
@@ -468,10 +483,13 @@ window.MAPA_DATA = {
     "A página de cada pacote deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).",
     "O sistema deve exibir uma opção para reservar, e bloqueá-la caso o pacote esteja indisponível ou sem vagas."
    ],
-   "feitos": [0],
+   "feitos": [
+    0,
+    1
+   ],
    "issue": 60,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/60",
-   "adaptado": false
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US24",
@@ -493,7 +511,12 @@ window.MAPA_DATA = {
    ],
    "issue": 69,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/69",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US08",
@@ -518,7 +541,15 @@ window.MAPA_DATA = {
    ],
    "issue": 61,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/61",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US09",
@@ -541,7 +572,13 @@ window.MAPA_DATA = {
    ],
    "issue": 62,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/62",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US10",
@@ -565,7 +602,14 @@ window.MAPA_DATA = {
    ],
    "issue": 63,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/63",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US11",
@@ -586,10 +630,14 @@ window.MAPA_DATA = {
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja concluído e uma mensagem de sucesso caso o pacote seja salvo.",
     "O pacote cadastrado deve aparecer no catálogo conforme sua disponibilidade."
    ],
-   "feitos": [0, 1, 2, 3],
+   "feitos": [
+    0,
+    1,
+    3
+   ],
    "issue": 64,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/64",
-   "adaptado": false
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US12",
@@ -609,10 +657,14 @@ window.MAPA_DATA = {
     "Pacotes indisponíveis devem ser sinalizados no catálogo e não devem aceitar novas reservas.",
     "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário."
    ],
-   "feitos": [0, 2],
+   "feitos": [
+    0,
+    1,
+    2
+   ],
    "issue": 65,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/65",
-   "adaptado": false
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US04",
@@ -634,11 +686,16 @@ window.MAPA_DATA = {
     "O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.",
     "O sistema deve direcionar o usuário para a página de login após o cadastro."
    ],
-   "feitos": [0, 1, 2, 3, 4],
+   "feitos": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
    "issue": 37,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/37",
-   "adaptado": false,
-   "rf": "RF08"
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US05",
@@ -659,8 +716,11 @@ window.MAPA_DATA = {
    ],
    "issue": 38,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/38",
-   "adaptado": false,
-   "rf": "RF09"
+   "feitos": [
+    0,
+    1
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US06",
@@ -680,11 +740,10 @@ window.MAPA_DATA = {
     "Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro (\"Credenciais inválidas\"), sem informar qual dado está incorreto.",
     "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (next, como reserva ou oportunidade)."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [],
    "issue": 39,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/39",
-   "adaptado": false,
-   "rf": "RF10"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US07",
@@ -707,8 +766,7 @@ window.MAPA_DATA = {
    "feitos": [0, 2, 3],
    "issue": 40,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/40",
-   "adaptado": false,
-   "rf": "RF11"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US23",
@@ -731,8 +789,7 @@ window.MAPA_DATA = {
    "feitos": [0],
    "issue": 48,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/48",
-   "adaptado": true,
-   "rf": "RF29"
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US15",
@@ -757,8 +814,8 @@ window.MAPA_DATA = {
    ],
    "issue": 42,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42",
-   "adaptado": true,
-   "rf": "RF23"
+   "feitos": [],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US17",
@@ -778,11 +835,10 @@ window.MAPA_DATA = {
     "Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro (\"Credenciais inválidas\"), sem informar qual dado está incorreto.",
     "Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta, restringindo rotas administrativas a GESTOR conforme RNF04) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (next, como oportunidade de voluntariado)."
    ],
-   "feitos": [0, 1, 2],
+   "feitos": [],
    "issue": 43,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/43",
-   "adaptado": false,
-   "rf": "RF26"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US22",
@@ -805,8 +861,7 @@ window.MAPA_DATA = {
    "feitos": [0, 2, 3],
    "issue": 47,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47",
-   "adaptado": false,
-   "rf": "RF27"
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US14",
@@ -827,8 +882,11 @@ window.MAPA_DATA = {
    ],
    "issue": 41,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/41",
-   "adaptado": false,
-   "rf": "RF22"
+   "feitos": [
+    0,
+    1
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US16",
@@ -851,7 +909,12 @@ window.MAPA_DATA = {
    ],
    "issue": 67,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/67",
-   "adaptado": false
+   "feitos": [
+    0,
+    1,
+    3
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US21",
@@ -874,8 +937,12 @@ window.MAPA_DATA = {
    ],
    "issue": 46,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/46",
-   "adaptado": false,
-   "rf": "RF21"
+   "feitos": [
+    0,
+    1,
+    2
+   ],
+   "sincronizacaoIssue": "alinhada"
   },
   {
    "id": "US13",
@@ -898,7 +965,11 @@ window.MAPA_DATA = {
    ],
    "issue": 66,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/66",
-   "adaptado": false
+   "feitos": [
+    0,
+    2
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US18",
@@ -923,7 +994,14 @@ window.MAPA_DATA = {
    ],
    "issue": 68,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/68",
-   "adaptado": false
+   "feitos": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sincronizacaoIssue": "pendente"
   },
   {
    "id": "US28",
@@ -943,10 +1021,15 @@ window.MAPA_DATA = {
     "Candidaturas fechadas não devem permitir novas candidaturas.",
     "O sistema deve retornar uma mensagem de sucesso caso a alteração seja salva e uma mensagem de erro caso contrário."
    ],
-   "feitos": [0, 2],
+   "feitos": [
+    0,
+    1,
+    2
+   ],
    "issue": 126,
    "issueUrl": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/126",
-   "adaptado": false
+   "sincronizacaoIssue": "alinhada"
   }
- ]
+ ],
+ "dataConsulta": "01/12/2026"
 };

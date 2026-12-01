@@ -4,7 +4,9 @@
   function initMapa() {
     var root = document.getElementById("mapa-rastreabilidade");
     var D = window.MAPA_DATA;
-    if (!root || !D || root.dataset.ready) return;
+    var CHECKLISTS = window.MAPA_CHECKLISTS;
+    var DATA_CONSULTA = D && D.dataConsulta || "30/11/2026";
+    if (!root || !D || !CHECKLISTS || root.dataset.ready) return;
     root.dataset.ready = "1";
     var BASE = root.getAttribute("data-base") || "../../";
 
@@ -119,7 +121,8 @@
       '<div class="mapa-chips"><span class="mapa-chips-t">Regras de negócio</span><span id="mapa-rns"></span></div>' +
       '<div class="mapa-chips"><span class="mapa-chips-t">Requisitos não funcionais</span><span id="mapa-rnfs"></span></div>' +
       '<div class="mapa-chips"><span class="mapa-chips-t">Ciclos</span><span id="mapa-ciclos"></span></div>' +
-      '<p class="mapa-dica">Passe o mouse para ver o caminho de cada item; clique para abrir os detalhes e acompanhar os critérios sincronizados com o GitHub.</p>';
+      '<p class="mapa-dica">Passe o mouse para ver o caminho de cada item; clique para abrir os detalhes e consultar os critérios vigentes e as marcações das issues.</p>' +
+      '<p class="mapa-dica" id="mapa-sync-status" role="status">Marcações da consulta registrada em ' + esc(DATA_CONSULTA) + '; não equivalem a aceite do cliente.</p>';
 
     var map = $("#mapa-map");
     var heads = COLS.map(function (c) { return '<div class="mapa-h" style="left:' + X[c] + 'px;width:' + W[c] + 'px">' + LABEL[c] + "</div>"; }).join("");
@@ -183,7 +186,7 @@
     }
     function progress() {
       var t = 0, d = 0; D.us.forEach(function (u) { t += u.criterios.length; d += doneCount(u); });
-      $("#mapa-prog-txt").textContent = "Critérios verificados: " + d + " de " + t;
+      $("#mapa-prog-txt").textContent = "Critérios marcados na issue: " + d + " de " + t;
       $("#mapa-prog-bar").style.width = (t ? 100 * d / t : 0) + "%";
     }
     progress();
@@ -218,13 +221,13 @@
           u.criterios.map(function (c, i) {
             return '<li><label><input type="checkbox" disabled' + (isDone(u, i) ? " checked" : "") + "><span>" + esc(c) + "</span></label></li>";
           }).join("") + "</ul>" +
-          '<span class="mapa-src">' + (u.issue ? 'Fonte: <a href="' + u.issueUrl + '" target="_blank" rel="noopener">issue #' + u.issue + "</a>" + (u.adaptado ? " (último critério reformulado)" : "") : "Critérios escritos no formato das issues; a história ainda não tem issue própria.") + "</span>" +
-          "<h4>DoR (Definition of Ready)</h4>" + renderCheck(DOR_ITENS, dorPorUs[u.id]) +
-          "<h4>DoD (Definition of Done)</h4>" + renderCheck(DOD_ITENS, dodPorUs[u.id]) +
+          '<span class="mapa-src">Fonte vigente: mapa de rastreabilidade. <a href="' + u.issueUrl + '" target="_blank" rel="noopener">Issue #' + u.issue + '</a>: registro de execução' + (u.sincronizacaoIssue === 'pendente' ? ' (atualização do texto aguardando autorização)' : '') + '.</span>' +
+          '<p>As marcações registram declarações da issue e não substituem evidências de implementação, verificação ou validação.</p>' +
+          "<h4>DoR (registro da issue)</h4>" + renderCheck(DOR_ITENS, dorPorUs[u.id]) +
+          "<h4>DoD (registro da issue)</h4>" + renderCheck(DOD_ITENS, dodPorUs[u.id]) +
           '<h4>Protótipo</h4><div class="mapa-proto"><img src="' + BASE + 'assets/prototipos/' + u.id.toLowerCase() + '.png" alt="Protótipo da ' + u.id + '" onerror="this.parentNode.classList.add(\'vazio\');this.remove()"><span>Espaço reservado para a captura do protótipo.</span></div>' +
           "<h4>Regras de negócio</h4>" + (rn.length ? chipsOf(rn) : '<p class="mapa-nada">Nenhuma regra de negócio específica.</p>') +
           "<h4>Requisitos não funcionais</h4>" + chipsOf(rnf);
-          //'<p class="mapa-pagina"><a href="' + BASE + "user-stories/" + u.id.toLowerCase() + '/">Abrir a página desta história →</a></p>';
       } else if (D.oe[id]) {
         k = "Objetivo específico"; t = id + " — " + D.oe[id].curto;
         h = "<p>" + esc(D.oe[id].texto) + "</p><h4>Temas</h4>" + chipsOf(D.temaOrder.filter(function (x) { return D.temas[x].oe === id; })) +
@@ -287,39 +290,43 @@
     map.addEventListener("mouseover", function (e) { var n = e.target.closest(".mapa-node"); var id = n ? n.dataset.id : null; if (id !== hover) { hover = id; applyHl(); } });
     map.addEventListener("mouseleave", function () { hover = null; applyHl(); });
 
+    function carregarIssues(pagina, acumuladas) {
+      return fetch("https://api.github.com/repos/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues?state=all&per_page=100&page=" + pagina)
+        .then(function (res) {
+          if (!res.ok) throw new Error("Falha na consulta das issues");
+          return res.json();
+        }).then(function (itens) {
+          if (!Array.isArray(itens)) throw new Error("Resposta de issues inválida");
+          var todas = acumuladas.concat(itens);
+          return itens.length === 100 ? carregarIssues(pagina + 1, todas) : todas;
+        });
+    }
+
     function syncIssues() {
-      fetch("https://api.github.com/repos/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues?state=all&per_page=100")
-        .then(function (res) { return res.ok ? res.json() : []; })
-        .then(function (items) {
-          var porNumero = {};
-          items.forEach(function (it) { porNumero[it.number] = it; });
-
-          D.us.forEach(function (u) {
-            var it = u.issue ? porNumero[u.issue] : null;
-            if (!it) return;
-            var matches = (it.body || "").match(/^\s*[-*]\s+\[([ xX])\]/gm) || [];
-            var nCrit = u.criterios.length;
-            var nDor = DOR_ITENS.length;
-            var nDod = DOD_ITENS.length;
-
-            function indicesMarcados(lista) {
-              var out = [];
-              lista.forEach(function (m, idx) { if (/\[[xX]\]/.test(m)) out.push(idx); });
-              return out;
-            }
-
-            feitosPorUs[u.id] = indicesMarcados(matches.slice(0, nCrit));
-            dorPorUs[u.id] = indicesMarcados(matches.slice(nCrit, nCrit + nDor));
-            dodPorUs[u.id] = indicesMarcados(matches.slice(nCrit + nDor, nCrit + nDor + nDod));
-
-            var r = map.querySelector('.mapa-node[data-id="' + u.id + '"] .mapa-ring');
-            if (r) r.outerHTML = ring(u);
-          });
-
-          progress();
-          if (sel && dr.classList.contains("open")) open(sel);
-        })
-        .catch(function () {});
+      carregarIssues(1, []).then(function (items) {
+        var porNumero = {}, divergentes = [], ausentes = [];
+        items.forEach(function (it) { if (!it.pull_request) porNumero[it.number] = it; });
+        D.us.forEach(function (u) {
+          var it = porNumero[u.issue];
+          if (!it) { ausentes.push(u.id); return; }
+          var status = CHECKLISTS.sincronizar(it.body, u.criterios, DOR_ITENS, DOD_ITENS);
+          u.sincronizacaoIssue = status.divergente ? "pendente" : "alinhada";
+          feitosPorUs[u.id] = status.criterios;
+          dorPorUs[u.id] = status.dor;
+          dodPorUs[u.id] = status.dod;
+          if (status.divergente) divergentes.push(u.id);
+          var r = map.querySelector('.mapa-node[data-id="' + u.id + '"] .mapa-ring');
+          if (r) r.outerHTML = ring(u);
+        });
+        var aviso = "Marcações lidas por seção e texto; não equivalem a aceite do cliente.";
+        if (divergentes.length) aviso += " Texto da issue divergente: " + divergentes.join(", ") + ". Critérios novos ou alterados ficam sem marcação.";
+        if (ausentes.length) aviso += " Sem resposta para: " + ausentes.join(", ") + ". Mantidas as marcações da consulta registrada.";
+        $("#mapa-sync-status").textContent = aviso;
+        progress();
+        if (sel && dr.classList.contains("open")) open(sel);
+      }).catch(function () {
+        $("#mapa-sync-status").textContent = "GitHub indisponível. Mantidas as marcações da consulta de " + DATA_CONSULTA + "; elas não equivalem a aceite do cliente.";
+      });
     }
     syncIssues();
   }
