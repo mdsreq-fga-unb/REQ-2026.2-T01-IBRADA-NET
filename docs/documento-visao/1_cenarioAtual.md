@@ -57,7 +57,7 @@
 |30/11/2026|3.5 |Ajustes em rastreabilidade|Cauã|
 |30/11/2026|3.6 |Ajustes em UserStorys|Cauã|
 
-
+|30/11/2026| |Adição de lições aprendidas da unidade 4|Gabriel|
 
 
 *Tabela 1: Tabela de versionamento*
