@@ -3060,7 +3060,7 @@
 </table>
 <p><strong>História de usuário</strong></p>
 <blockquote>
-<p>Como visitante da plataforma, quero responder a um formulário de triagem guiado e simplificado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.</p>
+<p>Como visitante da plataforma, quero responder a um formulário de triagem guiado, para ser encaminhado ao setor ou fluxo de comunicação adequado à minha necessidade.</p>
 </blockquote>
 <h3 id="criterios-de-aceitacao">Critérios de aceitação</h3>
 <ul>
@@ -3105,7 +3105,9 @@
 <ul>
 <li>[ ] O sistema deve exibir uma lista dos pacotes de ecoturismo com nome, descrição, data, vagas disponíveis e valor.</li>
 <li>[ ] Experiências sem vagas ou indisponíveis devem ser sinalizadas na listagem.</li>
-<li>[ ] O sistema deve permitir que o usuário selecione uma experiência e direcione para sua própria página de detalhes.</li>
+<li>[ ] Ao selecionar uma experiência, o visitante deve ser direcionado à página de detalhes da mesma experiência (US03).</li>
+<li>[ ] Se não houver experiências cadastradas, o catálogo deve exibir um estado vazio e não apresentar itens selecionáveis.</li>
+<li>[ ] O catálogo deve atender aos limites de carregamento definidos em <a href="../8_requisitos/#rnf03">RNF03</a>.</li>
 </ul>
 <h3 id="dor-da-historia_1">DoR da história</h3>
 <ul>
@@ -3141,8 +3143,9 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_2">Critérios de aceitação</h3>
 <ul>
-<li>[ ] A página de cada experiência deve conter todas as informações sobre o pacote de ecoturismo (descrição, roteiro, data, vagas disponíveis e valor).</li>
-<li>[ ] O sistema deve exibir uma opção para reservar, e bloqueá-la caso a experiência esteja indisponível ou sem vagas.</li>
+<li>[ ] A página da experiência selecionada deve exibir sua descrição, roteiro, data, vagas disponíveis e valor.</li>
+<li>[ ] Se a experiência estiver indisponível ou sem vagas, a página deve indicar essa situação e desabilitar a opção de reserva.</li>
+<li>[ ] Se houver vagas e a experiência estiver disponível, a opção de reserva deve iniciar o fluxo da US08 para essa experiência.</li>
 </ul>
 <h3 id="dor-da-historia_2">DoR da história</h3>
 <ul>
@@ -3332,10 +3335,10 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_7">Critérios de aceitação</h3>
 <ul>
-<li>[ ] O sistema deve permitir que o cliente autenticado selecione uma experiência com vaga disponível e informe os dados da reserva.</li>
-<li>[ ] Caso o usuário não esteja autenticado, o sistema deve direcioná-lo à página de login antes de prosseguir com a reserva.</li>
-<li>[ ] O sistema deve impedir a reserva quando não houver vagas suficientes e retornar uma mensagem de erro.</li>
-<li>[ ] O sistema deve impedir reservas concorrentes para a mesma vaga (overbooking).</li>
+<li>[ ] O cliente autenticado deve conseguir selecionar uma experiência disponível, informar a quantidade de vagas desejada e concluir a criação da reserva; em seguida, deve ser direcionado à revisão da reserva (US09).</li>
+<li>[ ] Se o usuário não estiver autenticado, o sistema deve direcioná-lo ao login e, após autenticação bem-sucedida, retomar a reserva da experiência selecionada.</li>
+<li>[ ] Se não houver vagas suficientes no momento da confirmação, o sistema não deve criar a reserva e deve informar que a disponibilidade mudou.</li>
+<li>[ ] Em tentativas concorrentes pela última vaga, no máximo uma reserva pode ser criada, conforme <a href="../8_requisitos/#rnf02">RNF02</a>.</li>
 </ul>
 <h3 id="dor-da-historia_7">DoR da história</h3>
 <ul>
@@ -3371,9 +3374,10 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_8">Critérios de aceitação</h3>
 <ul>
-<li>[ ] Antes do pagamento, o sistema deve exibir um resumo da reserva com experiência, data, quantidade, valores e condições.</li>
-<li>[ ] O sistema deve permitir que o cliente volte e altere os dados da reserva antes de confirmá-la.</li>
-<li>[ ] O sistema só deve prosseguir para o pagamento após a confirmação explícita dos dados pelo cliente.</li>
+<li>[ ] Antes do pagamento, o sistema deve exibir a experiência, a data, a quantidade de vagas, o valor unitário e o valor total da reserva.</li>
+<li>[ ] Se o cliente voltar para alterar a experiência ou a quantidade, o resumo deve refletir os dados e valores atualizados.</li>
+<li>[ ] Se a experiência deixar de ter vagas suficientes antes da confirmação, o sistema deve impedir o avanço ao pagamento e informar o cliente.</li>
+<li>[ ] O sistema só deve iniciar o pagamento da US10 após a confirmação explícita do resumo pelo cliente.</li>
 </ul>
 <h3 id="dor-da-historia_8">DoR da história</h3>
 <ul>
@@ -3565,8 +3569,9 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_13">Critérios de aceitação</h3>
 <ul>
-<li>[ ] A página de cada oportunidade deve conter todas as informações sobre a atividade de voluntariado (projeto associado, atividades planejadas, duração, disponibilidade e habilidades requeridas).</li>
-<li>[ ] O sistema deve exibir uma opção para se candidatar, e bloqueá-la caso a oportunidade não esteja disponível ou não esteja aceitando candidatos.</li>
+<li>[ ] A página da oportunidade selecionada deve exibir o projeto associado, as atividades planejadas, a duração, a disponibilidade e as habilidades requeridas, conforme <a href="../8_requisitos/#rf22">RF22</a>.</li>
+<li>[ ] Se a oportunidade estiver aberta, a página deve oferecer acesso ao fluxo de candidatura da US16.</li>
+<li>[ ] Se a oportunidade estiver indisponível ou encerrada, a página deve indicar essa situação e desabilitar a candidatura.</li>
 </ul>
 <h3 id="dor-da-historia_13">DoR da história</h3>
 <ul>
@@ -3724,6 +3729,7 @@
 <li>[ ] O sistema deve avaliar automaticamente os critérios da oportunidade e exibir o resultado em <strong>Vaga e Triagem</strong> para apoiar a análise do gestor; candidaturas que não atendem aos critérios permanecem visíveis na etapa atual, com os motivos disponíveis ao gestor (<a href="../8_requisitos/#rn04">RN04</a>).</li>
 <li>[ ] Cada candidato deve exibir as informações de seu perfil (habilidades, experiências e disponibilidade) para a análise do gestor.</li>
 <li>[ ] O acesso ao funil de candidatos deve ser permitido apenas ao gestor autenticado.</li>
+<li>[ ] Se ainda não houver candidaturas para a oportunidade, o sistema deve exibir uma lista vazia com essa informação.</li>
 </ul>
 <h3 id="dor-da-historia_17">DoR da história</h3>
 <ul>
@@ -3759,9 +3765,10 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_18">Critérios de aceitação</h3>
 <ul>
-<li>[ ] O sistema deve permitir o preenchimento dos dados de identificação e contato da organização e do representante interessado.</li>
-<li>[ ] O sistema deve disponibilizar uma seção de texto livre para que o usuário possa descrever o tipo de parceria que queira sugerir ou trabalhar.</li>
-<li>[ ] Deve haver um botão para enviar a proposta. O botão deve ser bloqueado caso algum campo de identificação não seja preenchido.</li>
+<li>[ ] O formulário deve coletar identificação e contato da organização e do representante, além da data, do tipo e da área da parceria, conforme <a href="../8_requisitos/#rf33">RF33</a>.</li>
+<li>[ ] O formulário deve disponibilizar um campo de texto para descrever a proposta de parceria.</li>
+<li>[ ] O envio deve ser bloqueado enquanto algum campo obrigatório de identificação ou contato estiver vazio.</li>
+<li>[ ] Após o envio válido, o sistema deve confirmar o recebimento da solicitação e disponibilizá-la na lista da US20; se o envio falhar, deve informar que a solicitação não foi registrada.</li>
 </ul>
 <h3 id="dor-da-historia_18">DoR da história</h3>
 <ul>
@@ -3797,8 +3804,9 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_19">Critérios de aceitação</h3>
 <ul>
-<li>[ ] O sistema deve disponibilizar um ambiente com uma lista com as propostas enviadas para os gestores. Deve ser possível selecionar um item da lista para sua própria seção.</li>
-<li>[ ] Após selecionar um item da lista, o sistema deve direcionar o gestor para a seção da proposta com todas as informações registradas (identificação, contato e proposta).</li>
+<li>[ ] O gestor autenticado deve visualizar a lista de solicitações recebidas; se não houver solicitações, o sistema deve exibir um estado vazio.</li>
+<li>[ ] Ao selecionar uma solicitação, o sistema deve exibir, para o mesmo registro, a identificação e o contato da organização e do representante, a data, o tipo, a área e o texto da proposta.</li>
+<li>[ ] O acesso à lista e aos detalhes deve ser restrito a gestores autenticados, conforme <a href="../8_requisitos/#rnf04">RNF04</a>.</li>
 </ul>
 <h3 id="dor-da-historia_19">DoR da história</h3>
 <ul>
@@ -3834,9 +3842,10 @@
 </blockquote>
 <h3 id="criterios-de-aceitacao_20">Critérios de aceitação</h3>
 <ul>
-<li>[ ] O sistema deve exibir uma lista de todas as oportunidades de voluntariado abertas.</li>
-<li>[ ] Cada item da lista deve exibir informações resumidas como nome, duração e disponibilidade.</li>
-<li>[ ] O sistema deve permitir que o usuário selecione a oportunidade e direcione para sua própria seção.</li>
+<li>[ ] O sistema deve listar somente oportunidades abertas para candidatura.</li>
+<li>[ ] Cada item deve exibir o nome da oportunidade, sua duração e sua disponibilidade.</li>
+<li>[ ] Ao selecionar uma oportunidade, o usuário deve ser direcionado aos detalhes da mesma oportunidade (US14).</li>
+<li>[ ] Se não houver oportunidades abertas, o sistema deve exibir “Não há oportunidades abertas no momento” e um botão “Criar perfil de voluntário” que direcione ao cadastro da US15.</li>
 </ul>
 <h3 id="dor-da-historia_20">DoR da história</h3>
 <ul>
