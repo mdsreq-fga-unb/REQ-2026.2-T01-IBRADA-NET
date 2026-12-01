@@ -2834,22 +2834,25 @@
 </table>
 <h2 id="historia-de-usuario">História de usuário</h2>
 <blockquote>
-<p>Como interessado em atuar como voluntário, quero criar um perfil informando minhas habilidades, experiências, áreas de interesse e disponibilidade, para apresentar ao IBRADA como posso contribuir com seus projetos.</p>
+<p>Como interessado em atuar como voluntário (com conta de cliente já autenticada ou realizando meu cadastro único), quero criar o perfil complementar de voluntário informando escolaridade, apresentação e áreas de interesse, para apresentar ao IBRADA como posso contribuir com seus projetos.</p>
 </blockquote>
 <h2 id="criterios-de-aceitacao">Critérios de aceitação</h2>
 <ul>
-<li>[ ] O sistema deve verificar o preenchimento dos campos obrigatórios.</li>
-<li>[ ] No perfil de voluntário, nível e situação da escolaridade e a apresentação (experiências e disponibilidade) são obrigatórios; áreas de interesse e outras habilidades são opcionais.</li>
-<li>[ ] Quem já possui conta de cliente deve poder criar o perfil de voluntário na mesma conta (em Minha Conta), sem novo cadastro; quem já é voluntário não deve ser levado de novo ao cadastro.</li>
-<li>[ ] A senha do cadastro deve ter no mínimo 8 caracteres, contendo um caractere maiúsculo, um número e um caractere especial.</li>
-<li>[ ] Deve exigir a aceitação obrigatória dos termos de privacidade e LGPD (US23).</li>
-<li>[ ] As senhas devem ser armazenadas exclusivamente via hash seguro (RNF08).</li>
-<li>[ ] O sistema deve verificar se o email já foi registrado.</li>
-<li>[ ] O sistema deve retornar uma mensagem de erro caso o cadastro não seja realizado com sucesso.</li>
-<li>[ ] Durante o cadastro, o sistema deve permitir se cadastrar como voluntário, selecionar palavras-chave de habilidades e registrar experiências, interesses e disponibilidade, conforme RF23 e a ata de 11/10/2026.</li>
-<li>[ ] Caso o usuário já possua um login salvo de um acesso anterior, o sistema deve autenticá-lo automaticamente ao concluir o perfil de voluntário e direcioná-lo à página principal; caso contrário, deve direcioná-lo à página de login, como no cadastro de cliente (US04).</li>
+<li>[ ] <strong>Jornada do cliente já autenticado:</strong> quem já possui conta única (<code>CLIENTE</code>) deve poder criar apenas o perfil complementar de voluntário na mesma conta em <code>Minha Conta</code> (<code>#perfil-voluntario</code>), sem novo cadastro de conta, senha, e-mail único ou aceite inicial de criação de conta; caso já possua perfil de voluntário, o sistema deve impedir criação duplicada e exibir o perfil existente.</li>
+<li>[ ] <strong>Dados e validações do perfil de voluntário:</strong> no perfil complementar, <code>nível de escolaridade</code>, <code>situação da formação</code> e <code>apresentação, experiências e disponibilidade</code> são obrigatórios; <code>áreas de interesse</code> (palavras-chave/categorias) e <code>outras habilidades</code> são opcionais.</li>
+<li>[ ] <strong>Jornada da pessoa sem conta:</strong> durante o cadastro único (<a href="../us04/">US04</a>/<a href="../us23/">US23</a>), o visitante pode marcar a opção de cadastrar-se também como voluntário, aplicando-se as validações da conta (<code>nome</code>, <code>e-mail</code> único, <code>telefone</code>, <code>data de nascimento</code>, <code>cidade</code>, <code>estado</code>, <code>senha</code> forte com hash e aceite LGPD) em conjunto com os dados do perfil de voluntário.</li>
+<li>[ ] <strong>Validação e retorno de erro:</strong> o sistema deve verificar os campos obrigatórios do perfil e retornar mensagem de erro caso a criação não seja concluída com sucesso.</li>
+<li>[ ] <strong>Sessão após concluir o perfil:</strong> quando o perfil complementar é criado por cliente já autenticado em <code>Minha Conta</code>, a sessão ativa é atualizada com o novo token/papel sem exigir novo login; quando o cadastro único com opção de voluntário é concluído por pessoa sem conta no formulário público, o usuário é direcionado à página de login (<code>/login</code>), sem autenticação automática.</li>
+<li>[ ] <strong>Retorno à oportunidade durante a candidatura:</strong> quando a criação do perfil complementar for iniciada a partir de uma oportunidade por usuário autenticado (<a href="../us16/">US16</a>), o sistema deve retornar automaticamente à página da oportunidade após salvar o perfil em <code>Minha Conta</code>.</li>
 </ul>
-<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42">issue #42</a>. Critérios complementados na documentação conforme RF23 e ata de 11/10/2026 (palavras-chave de habilidades, experiências e disponibilidade); critérios sincronizados com o mapa de rastreabilidade e com a issue em 30/11/2026.</em></p>
+<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/42">issue #42</a>. Critérios revisados em 30/11/2026 para separar dados da conta (<a href="../us04/">US04</a>/<a href="../us23/">US23</a>) e dados do perfil de voluntário, diferenciar as jornadas com e sem conta e substituir a redação anterior sobre "login salvo de acesso anterior".</em></p>
+<div class="admonition note">
+<p class="admonition-title">Separação de validações e retorno à oportunidade na implementação</p>
+<ul>
+<li><strong>Conta vs. perfil:</strong> as validações de e-mail único (<code>RN02</code>), senha forte/hash (<code>RNF08</code>), dados pessoais e aceite LGPD (<code>US23</code>) pertencem ao cadastro da conta (<code>CreateUserDto</code> / <code>US04</code>), e não ao perfil complementar (<code>CreatePerfilVoluntarioDto</code> / <code>POST /users/me/perfil-voluntario</code>).</li>
+<li><strong>Retorno à oportunidade:</strong> quando o usuário autenticado sem perfil clica para se candidatar em <code>/voluntariado/[id]</code>, o front-end salva a rota em <code>sessionStorage</code> (<code>guardarRetornoCandidatura</code>), direciona para <code>/minha-conta#perfil-voluntario</code> e, ao salvar o perfil, retorna automaticamente à oportunidade (<code>consumirRetornoCandidatura</code>). Quando um visitante sem conta vai de <code>/login?next=...</code> para <code>/cadastro</code>, a preservação de <code>next</code> ainda não é propagada pelo formulário <code>/cadastro</code> (pendência conhecida de navegação; após o login manual, o parâmetro <code>next</code> reconduz à oportunidade).</li>
+</ul>
+</div>
 <h2 id="prototipo">Protótipo</h2>
 <!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US15](../assets/prototipos/us15.png) -->
 

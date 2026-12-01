@@ -2834,15 +2834,15 @@
 </table>
 <h2 id="historia-de-usuario">História de usuário</h2>
 <blockquote>
-<p>Como voluntário autenticado, quero encerrar minha sessão, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.</p>
+<p>Como usuário autenticado com perfil de voluntário, quero encerrar minha sessão ativa na conta única, para proteger minha conta contra acessos não autorizados no dispositivo utilizado.</p>
 </blockquote>
 <h2 id="criterios-de-aceitacao">Critérios de aceitação</h2>
 <ul>
-<li>[ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário.</li>
-<li>[ ] Após a confirmação, o sistema deve invalidar a sessão ativa e retornar para a página inicial ou página de login.</li>
+<li>[ ] O sistema deve solicitar confirmação antes de encerrar a sessão do usuário, mantendo a opção de sair acessível na navegação e na área logada (<code>Minha Conta</code>).</li>
+<li>[ ] Após a confirmação, o sistema deve encerrar a sessão ativa descartando o token JWT e os dados de sessão no cliente (sem revogação de estado no servidor, por ser JWT <em>stateless</em>) e retornar para a página inicial ou página de login.</li>
 <li>[ ] Após o encerramento, o sistema deve impedir acesso a regiões protegidas sem uma nova autenticação.</li>
 </ul>
-<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47">issue #47</a>.</em></p>
+<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/47">issue #47</a>. Regras de encerramento alinhadas com a <a href="../us07/">US07</a> pela decisão de conta única.</em></p>
 <h2 id="prototipo">Protótipo</h2>
 <!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US22](../assets/prototipos/us22.png) -->
 

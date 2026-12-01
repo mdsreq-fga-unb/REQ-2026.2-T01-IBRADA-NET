@@ -2830,17 +2830,19 @@
 </table>
 <h2 id="historia-de-usuario">História de usuário</h2>
 <blockquote>
-<p>Como cliente, quero autenticar-me no sistema informando minhas credenciais, para acessar minha conta de forma segura e utilizar as funcionalidades de compra de pacotes de ecoturismo.</p>
+<p>Como usuário com conta cadastrada (cliente ou voluntário), quero autenticar-me no sistema informando minhas credenciais na conta única, para acessar com segurança minha área logada e utilizar as funcionalidades de ecoturismo e voluntariado.</p>
 </blockquote>
 <h2 id="criterios-de-aceitacao">Critérios de aceitação</h2>
 <ul>
-<li>[ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta.</li>
-<li>[ ] Em caso de falha de autenticação, o sistema deve apresentar mensagem genérica ("E-mail ou senha inválidos"), sem informar qual dos dados está incorreto.</li>
-<li>[ ] Em caso de sucesso, deve ser gerada uma sessão segura (JWT/cookie HttpOnly) com tempo de expiração determinado.</li>
-<li>[ ] Tentativas sucessivas de falha de login devem ser registradas em log de auditoria (RNF04).</li>
-<li>[ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário e direcioná-lo à página inicial.</li>
+<li>[ ] O sistema deve verificar se as credenciais correspondem aos dados registrados da conta única (<code>RN02</code>, usando o mesmo fluxo de login de <a href="../us17/">US17</a>).</li>
+<li>[ ] Em caso de falha de autenticação, o sistema deve bloquear o acesso e apresentar mensagem genérica de erro ("Credenciais inválidas"), sem informar qual dado está incorreto.</li>
+<li>[ ] Caso as credenciais sejam válidas, o sistema deve autenticar o usuário emitindo sessão segura (token JWT com o papel da conta) e direcioná-lo à página inicial ou à página de origem informada no redirecionamento (<code>next</code>, como reserva ou oportunidade).</li>
 </ul>
-<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/39">issue #39</a>.</em></p>
+<p><em>Fonte: <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-IBRADA-NET/issues/39">issue #39</a>. Regras de autenticação alinhadas com a <a href="../us17/">US17</a> pela decisão de conta única (<a href="../../atas-reuniao/unidade-3/08-11/#52-telas-de-login-cadastro-geral-e-fluxo-de-autenticacao">ata de 08/11</a>).</em></p>
+<div class="admonition note">
+<p class="admonition-title">Conta única e perfil complementar</p>
+<p><code>US06</code> e <code>US17</code> compartilham a mesma tela (<code>/login</code>) e o mesmo endpoint (<code>POST /auth/login</code>). Caso uma conta <code>CLIENTE</code> tente se candidatar a uma vaga sem ter perfil de voluntário, o fluxo a direciona para completar o perfil em Minha Conta (<a href="../us15/">US15</a>).</p>
+</div>
 <h2 id="prototipo">Protótipo</h2>
 <!-- Inserir aqui a captura do protótipo, por exemplo: ![Protótipo da US06](../assets/prototipos/us06.png) -->
 
