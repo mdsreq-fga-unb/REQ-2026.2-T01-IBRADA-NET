@@ -151,6 +151,7 @@ nav:
   - Documentação: 
     - Glossário: documentacao/glossario.md
     - Classificação dos Requisitos: evidencias/classificacao-requisitos.md
+    - Deploy e Ambiente de Homologação: deploy/homologacao.md
     - Atividades:
       - Unidade 2:
         - Atividade 1: evidencias/atividade1.md

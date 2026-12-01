@@ -1,4 +1,4 @@
-import { api, getToken } from "@/lib/api";
+import { api, API_URL, getToken } from "@/lib/api";
 
 export type BookingStatus = "PENDING" | "CONFIRMED" | "CANCELED";
 export type PaymentStatus = "PENDING" | "PAID" | "FAILED" | "REFUNDED";
@@ -108,7 +108,7 @@ export async function cancelarReserva(bookingId: string, motivo?: string): Promi
  * Baixa o arquivo PDF do comprovante diretamente no dispositivo do usuário.
  */
 export async function baixarComprovantePdf(paymentId: string, bookingId: string): Promise<void> {
-  const baseUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
+  const baseUrl = API_URL;
   const token = getToken();
 
   const response = await fetch(`${baseUrl}/pagamentos/${encodeURIComponent(paymentId)}/comprovante`, {

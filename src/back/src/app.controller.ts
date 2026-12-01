@@ -11,4 +11,11 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  // Health check leve (sem banco): usado pelo Render e por cron externo para manter o serviço acordado.
+  @Public()
+  @Get('health')
+  health() {
+    return { status: 'ok' };
+  }
 }

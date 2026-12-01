@@ -79,6 +79,9 @@ A classificação desses requisitos e a apuração da declaração se econtra na
 | <span id="rnf09"></span>RNF09 | Usabilidade do formulário de triagem | O formulário de triagem inicial deve poder ser concluído, sem criação de conta, por pelo menos 90% dos usuários com baixa familiaridade digital em teste de usabilidade com o protótipo, considerando concluído quando o usuário chega ao encaminhamento adequado sem ajuda externa. | Usabilidade | CP2 |
 | <span id="rnf10"></span>RNF10 | Compatibilidade entre navegadores | O sistema deve apresentar paridade funcional e visual, sem quebras de layout, nas duas últimas versões estáveis do Chrome, Firefox, Safari e Edge. | Suportabilidade | Transversal (Todas as CPs) |
 
+!!! warning "Restrição de ambiente (RES01)"
+    O ambiente de homologação usado na apresentação roda em planos gratuitos (Vercel, Render e MySQL serverless) e serve **apenas para homologação acadêmica**. Nele, RNF03, RNF06 e RNF07 não são garantidos (hibernação e *cold start*); RNF02 e RNF08 são atendidos. A produção do cliente exigirá infraestrutura paga e mais segura. Detalhes em [Deploy e Ambiente de Homologação](../deploy/homologacao.md#res01).
+
 <span id="84-rastreabilidade"></span>
 
 ## 8.4 Matriz de Rastreabilidade
